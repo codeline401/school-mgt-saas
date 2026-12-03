@@ -125,7 +125,9 @@ export const ModelName = {
   SuiviSante: 'SuiviSante',
   OffreCantine: 'OffreCantine',
   AffectationCantine: 'AffectationCantine',
-  EleveAttachement: 'EleveAttachement'
+  EleveAttachement: 'EleveAttachement',
+  ConfigAttestationScolarite: 'ConfigAttestationScolarite',
+  AttestationScolarite: 'AttestationScolarite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1385,6 +1387,48 @@ export const EleveAttachementScalarFieldEnum = {
 } as const
 
 export type EleveAttachementScalarFieldEnum = (typeof EleveAttachementScalarFieldEnum)[keyof typeof EleveAttachementScalarFieldEnum]
+
+
+export const ConfigAttestationScolariteScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  titre: 'titre',
+  introduction: 'introduction',
+  classeAffiche: 'classeAffiche',
+  dateNaissance: 'dateNaissance',
+  lieuNaissance: 'lieuNaissance',
+  matricule: 'matricule',
+  periodeAffiche: 'periodeAffiche',
+  mentionSignature: 'mentionSignature',
+  mentionDirecteur: 'mentionDirecteur',
+  piedPage: 'piedPage',
+  formatPDF: 'formatPDF',
+  orientationPDF: 'orientationPDF',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConfigAttestationScolariteScalarFieldEnum = (typeof ConfigAttestationScolariteScalarFieldEnum)[keyof typeof ConfigAttestationScolariteScalarFieldEnum]
+
+
+export const AttestationScolariteScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  eleveId: 'eleveId',
+  numero: 'numero',
+  objet: 'objet',
+  type: 'type',
+  anneeScolaire: 'anneeScolaire',
+  periode: 'periode',
+  pdfNom: 'pdfNom',
+  pdfPath: 'pdfPath',
+  pdfMime: 'pdfMime',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AttestationScolariteScalarFieldEnum = (typeof AttestationScolariteScalarFieldEnum)[keyof typeof AttestationScolariteScalarFieldEnum]
 
 
 export const SortOrder = {

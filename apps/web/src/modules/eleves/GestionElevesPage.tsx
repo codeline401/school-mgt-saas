@@ -37,7 +37,8 @@ import { BulletinSection } from "./parcours/bulletins/components/BulletinSection
 import { ProgressionSection } from "./parcours/progression/components/ProgressionSection";
 import { SanteSection } from "./vie-scolaire/sante/components/SanteSection";
 import { TransportCantineSection } from "./vie-scolaire/cantine-transport/components/TransportCantineSection";
-import { PiecesJointesSection } from "./dossiers/components/PiecesJointesSection";
+import { PiecesJointesSection } from "./dossiers/piecesjointes/components/PiecesJointesSection";
+import { AttestationsSection } from "./dossiers/attestations/components/AttestationSection";
 
 type MainTab =
   | "informations"
@@ -144,7 +145,7 @@ const documentTabs: TabItem<DocumentSubTab>[] = [
   { value: "pieces", label: "Pièces jointes", icon: FileText },
   // { value: "fichiers", label: "Fichiers élèves", icon: School },
   // { value: "contrats", label: "Contrats", icon: BriefcaseBusiness },
-  // { value: "attestations", label: "Attestations", icon: ShieldCheck },
+  { value: "attestations", label: "Attestations", icon: ShieldCheck },
   // { value: "archives", label: "Archives", icon: BookOpen },
 ];
 
@@ -325,14 +326,8 @@ function GestionElevesPage() {
       //       description="Contrat d’inscription, conventions, engagements de participation et accords."
       //     />
       //   );
-      // case "attestations":
-      //   return (
-      //     <DevelopmentPlaceholder
-      //       icon={ShieldCheck}
-      //       title="Attestations"
-      //       description="Attestation de scolarité, de présence, de stage et autres documents officiels."
-      //     />
-      //   );
+      case "attestations":
+        return <AttestationsSection initialEleveId={eleveId} />;
       // case "archives":
       //   return (
       //     <DevelopmentPlaceholder

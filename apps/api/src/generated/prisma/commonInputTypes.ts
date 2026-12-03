@@ -1479,6 +1479,23 @@ export type EnumEleveAttachementStatusWithAggregatesFilter<$PrismaModel = never>
   _max?: Prisma.NestedEnumEleveAttachementStatusFilter<$PrismaModel>
 }
 
+export type EnumTypeAttestationScolariteFilter<$PrismaModel = never> = {
+  equals?: $Enums.TypeAttestationScolarite | Prisma.EnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  in?: $Enums.TypeAttestationScolarite[] | Prisma.ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TypeAttestationScolarite[] | Prisma.ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel> | $Enums.TypeAttestationScolarite
+}
+
+export type EnumTypeAttestationScolariteWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TypeAttestationScolarite | Prisma.EnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  in?: $Enums.TypeAttestationScolarite[] | Prisma.ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TypeAttestationScolarite[] | Prisma.ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTypeAttestationScolariteWithAggregatesFilter<$PrismaModel> | $Enums.TypeAttestationScolarite
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -2879,6 +2896,23 @@ export type NestedEnumEleveAttachementStatusWithAggregatesFilter<$PrismaModel = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumEleveAttachementStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumEleveAttachementStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumTypeAttestationScolariteFilter<$PrismaModel = never> = {
+  equals?: $Enums.TypeAttestationScolarite | Prisma.EnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  in?: $Enums.TypeAttestationScolarite[] | Prisma.ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TypeAttestationScolarite[] | Prisma.ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel> | $Enums.TypeAttestationScolarite
+}
+
+export type NestedEnumTypeAttestationScolariteWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TypeAttestationScolarite | Prisma.EnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  in?: $Enums.TypeAttestationScolarite[] | Prisma.ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TypeAttestationScolarite[] | Prisma.ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTypeAttestationScolariteWithAggregatesFilter<$PrismaModel> | $Enums.TypeAttestationScolarite
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel>
 }
 
 

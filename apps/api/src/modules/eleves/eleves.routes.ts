@@ -19,6 +19,7 @@ import regleRoutes from "./absences/regles/regle.routes.js";
 
 import noteRoutes from "./parcours/notes/note.routes.js";
 import factureRoutes from "./ecolages/factures/facture.routes.js";
+import attestationRoutes from "./dossiers/attestations/attestation.routes.js";
 // import santeRoutes from "./vie-scolaire/sante/sante.routes.js";
 
 const router = Router();
@@ -64,5 +65,6 @@ router.use("/vie-scolaire/sante", santeRoutes);
 router.use("/vie-scolaire/cantine/affectations", cantineAffectationRoutes);
 
 router.use("/dossiers/pieces-jointes", pjRoutes);
+router.use("/dossiers/attestations", attestationRoutes);
 
 export default router;

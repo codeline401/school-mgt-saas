@@ -646,3 +646,12 @@ export const EleveAttachementStatus = {
 } as const
 
 export type EleveAttachementStatus = (typeof EleveAttachementStatus)[keyof typeof EleveAttachementStatus]
+
+
+export const TypeAttestationScolarite = {
+  SCOLARITE: 'SCOLARITE',
+  SCOLARITE_INSCRIPTION: 'SCOLARITE_INSCRIPTION',
+  AUTRE: 'AUTRE'
+} as const
+
+export type TypeAttestationScolarite = (typeof TypeAttestationScolarite)[keyof typeof TypeAttestationScolarite]

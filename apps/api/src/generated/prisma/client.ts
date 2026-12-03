@@ -416,3 +416,13 @@ export type AffectationCantine = Prisma.AffectationCantineModel
  * 
  */
 export type EleveAttachement = Prisma.EleveAttachementModel
+/**
+ * Model ConfigAttestationScolarite
+ * 
+ */
+export type ConfigAttestationScolarite = Prisma.ConfigAttestationScolariteModel
+/**
+ * Model AttestationScolarite
+ * 
+ */
+export type AttestationScolarite = Prisma.AttestationScolariteModel

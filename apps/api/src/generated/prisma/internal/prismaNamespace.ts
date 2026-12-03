@@ -458,7 +458,9 @@ export const ModelName = {
   SuiviSante: 'SuiviSante',
   OffreCantine: 'OffreCantine',
   AffectationCantine: 'AffectationCantine',
-  EleveAttachement: 'EleveAttachement'
+  EleveAttachement: 'EleveAttachement',
+  ConfigAttestationScolarite: 'ConfigAttestationScolarite',
+  AttestationScolarite: 'AttestationScolarite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -474,7 +476,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "school" | "classe" | "professeur" | "dossierAdmission" | "contrat" | "remplacement" | "matiere" | "periode" | "note" | "document" | "creneauHoraire" | "appel" | "presence" | "justificationAbsence" | "billetEntree" | "notification" | "cahierTexte" | "devoir" | "quiz" | "question" | "soumission" | "reponse" | "bulletinTemplate" | "deliberationSession" | "deliberationDecision" | "examenSalle" | "examenSession" | "examenSurveillance" | "examenIncident" | "signature" | "chapitre" | "sousChapitre" | "batiment" | "salle" | "reservationSalle" | "articleStock" | "mouvementStock" | "equipement" | "pretEquipement" | "ticketMaintenance" | "interventionMaintenance" | "vehicule" | "chauffeur" | "route" | "affectationTransport" | "sortieScolaire" | "participantSortie" | "autorisationParent" | "eleve" | "historiqueClasse" | "adresse" | "professionEleve" | "droitInscription" | "ecolage" | "paiementEcolage" | "ecolageConfig" | "ecolageEcheance" | "ajournement" | "ajournementLigne" | "relancePaiement" | "parent" | "responsableEleve" | "niveau" | "section" | "option" | "affectationClasse" | "regleAlerte" | "palierAlerte" | "alerteDeclenchee" | "sanctionEleve" | "suiviSante" | "offreCantine" | "affectationCantine" | "eleveAttachement"
+    modelProps: "user" | "school" | "classe" | "professeur" | "dossierAdmission" | "contrat" | "remplacement" | "matiere" | "periode" | "note" | "document" | "creneauHoraire" | "appel" | "presence" | "justificationAbsence" | "billetEntree" | "notification" | "cahierTexte" | "devoir" | "quiz" | "question" | "soumission" | "reponse" | "bulletinTemplate" | "deliberationSession" | "deliberationDecision" | "examenSalle" | "examenSession" | "examenSurveillance" | "examenIncident" | "signature" | "chapitre" | "sousChapitre" | "batiment" | "salle" | "reservationSalle" | "articleStock" | "mouvementStock" | "equipement" | "pretEquipement" | "ticketMaintenance" | "interventionMaintenance" | "vehicule" | "chauffeur" | "route" | "affectationTransport" | "sortieScolaire" | "participantSortie" | "autorisationParent" | "eleve" | "historiqueClasse" | "adresse" | "professionEleve" | "droitInscription" | "ecolage" | "paiementEcolage" | "ecolageConfig" | "ecolageEcheance" | "ajournement" | "ajournementLigne" | "relancePaiement" | "parent" | "responsableEleve" | "niveau" | "section" | "option" | "affectationClasse" | "regleAlerte" | "palierAlerte" | "alerteDeclenchee" | "sanctionEleve" | "suiviSante" | "offreCantine" | "affectationCantine" | "eleveAttachement" | "configAttestationScolarite" | "attestationScolarite"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6028,6 +6030,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ConfigAttestationScolarite: {
+      payload: Prisma.$ConfigAttestationScolaritePayload<ExtArgs>
+      fields: Prisma.ConfigAttestationScolariteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ConfigAttestationScolariteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ConfigAttestationScolariteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>
+        }
+        findFirst: {
+          args: Prisma.ConfigAttestationScolariteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ConfigAttestationScolariteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>
+        }
+        findMany: {
+          args: Prisma.ConfigAttestationScolariteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>[]
+        }
+        create: {
+          args: Prisma.ConfigAttestationScolariteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>
+        }
+        createMany: {
+          args: Prisma.ConfigAttestationScolariteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ConfigAttestationScolariteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>[]
+        }
+        delete: {
+          args: Prisma.ConfigAttestationScolariteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>
+        }
+        update: {
+          args: Prisma.ConfigAttestationScolariteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>
+        }
+        deleteMany: {
+          args: Prisma.ConfigAttestationScolariteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ConfigAttestationScolariteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ConfigAttestationScolariteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>[]
+        }
+        upsert: {
+          args: Prisma.ConfigAttestationScolariteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConfigAttestationScolaritePayload>
+        }
+        aggregate: {
+          args: Prisma.ConfigAttestationScolariteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateConfigAttestationScolarite>
+        }
+        groupBy: {
+          args: Prisma.ConfigAttestationScolariteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConfigAttestationScolariteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ConfigAttestationScolariteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConfigAttestationScolariteCountAggregateOutputType> | number
+        }
+      }
+    }
+    AttestationScolarite: {
+      payload: Prisma.$AttestationScolaritePayload<ExtArgs>
+      fields: Prisma.AttestationScolariteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AttestationScolariteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AttestationScolariteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>
+        }
+        findFirst: {
+          args: Prisma.AttestationScolariteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AttestationScolariteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>
+        }
+        findMany: {
+          args: Prisma.AttestationScolariteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>[]
+        }
+        create: {
+          args: Prisma.AttestationScolariteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>
+        }
+        createMany: {
+          args: Prisma.AttestationScolariteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AttestationScolariteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>[]
+        }
+        delete: {
+          args: Prisma.AttestationScolariteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>
+        }
+        update: {
+          args: Prisma.AttestationScolariteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>
+        }
+        deleteMany: {
+          args: Prisma.AttestationScolariteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AttestationScolariteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AttestationScolariteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>[]
+        }
+        upsert: {
+          args: Prisma.AttestationScolariteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttestationScolaritePayload>
+        }
+        aggregate: {
+          args: Prisma.AttestationScolariteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAttestationScolarite>
+        }
+        groupBy: {
+          args: Prisma.AttestationScolariteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AttestationScolariteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AttestationScolariteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AttestationScolariteCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -7310,6 +7460,48 @@ export const EleveAttachementScalarFieldEnum = {
 export type EleveAttachementScalarFieldEnum = (typeof EleveAttachementScalarFieldEnum)[keyof typeof EleveAttachementScalarFieldEnum]
 
 
+export const ConfigAttestationScolariteScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  titre: 'titre',
+  introduction: 'introduction',
+  classeAffiche: 'classeAffiche',
+  dateNaissance: 'dateNaissance',
+  lieuNaissance: 'lieuNaissance',
+  matricule: 'matricule',
+  periodeAffiche: 'periodeAffiche',
+  mentionSignature: 'mentionSignature',
+  mentionDirecteur: 'mentionDirecteur',
+  piedPage: 'piedPage',
+  formatPDF: 'formatPDF',
+  orientationPDF: 'orientationPDF',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConfigAttestationScolariteScalarFieldEnum = (typeof ConfigAttestationScolariteScalarFieldEnum)[keyof typeof ConfigAttestationScolariteScalarFieldEnum]
+
+
+export const AttestationScolariteScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  eleveId: 'eleveId',
+  numero: 'numero',
+  objet: 'objet',
+  type: 'type',
+  anneeScolaire: 'anneeScolaire',
+  periode: 'periode',
+  pdfNom: 'pdfNom',
+  pdfPath: 'pdfPath',
+  pdfMime: 'pdfMime',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AttestationScolariteScalarFieldEnum = (typeof AttestationScolariteScalarFieldEnum)[keyof typeof AttestationScolariteScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -8322,6 +8514,20 @@ export type EnumEleveAttachementStatusFieldRefInput<$PrismaModel> = FieldRefInpu
 export type ListEnumEleveAttachementStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EleveAttachementStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'TypeAttestationScolarite'
+ */
+export type EnumTypeAttestationScolariteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TypeAttestationScolarite'>
+    
+
+
+/**
+ * Reference to a field of type 'TypeAttestationScolarite[]'
+ */
+export type ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TypeAttestationScolarite[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -8507,6 +8713,8 @@ export type GlobalOmitConfig = {
   offreCantine?: Prisma.OffreCantineOmit
   affectationCantine?: Prisma.AffectationCantineOmit
   eleveAttachement?: Prisma.EleveAttachementOmit
+  configAttestationScolarite?: Prisma.ConfigAttestationScolariteOmit
+  attestationScolarite?: Prisma.AttestationScolariteOmit
 }
 
 /* Types for Logging */
