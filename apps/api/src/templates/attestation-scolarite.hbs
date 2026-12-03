@@ -1,0 +1,98 @@
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @page { size:{{#if
+        formatPDF
+      }}{{formatPDF}}{{else}}A4{{/if}}; margin: 18mm; }
+                body { font-family: Arial, sans-serif; color: #172033; line-height: 1.65; }
+                .header { display: flex; justify-content: space-between; align-items: center; }
+                .header img { width: 70px; height: 70px; object-fit: contain; }
+                .title { text-align: center; margin: 38px 0 30px; text-decoration: underline; }
+                .school { text-align: center; font-weight: bold; }
+                .intro { margin: 30px 0 20px; text-align: justify; }
+                .info { margin: 8px 0; }
+                .date { margin-top: 30px; text-align: right; }
+                .signatures { display: flex; justify-content: space-between; margin-top: 80px; }
+                .signature { width: 45%; text-align: center; }
+                .footer { position: fixed; bottom: 0; width: 100%; text-align: center; font-size: 10px; }
+    </style>
+  </head>
+  <body>
+    {{#if school.logoUrl}}
+      <div class="header">
+        <img src="{{school.logoUrl}}" alt="Logo" />
+        <div>
+          <div class="school">{{school.nom}}</div>
+          {{#if school.adresse}}<div>{{school.adresse}}</div>{{/if}}
+          {{#if school.telephone}}<div>{{school.telephone}}</div>{{/if}}
+          {{#if school.numAutorisation}}<div>Autorisation :
+              {{school.numAutorisation}}</div>{{/if}}
+        </div>
+      </div>
+    {{else}}
+      <div class="school">{{school.nom}}</div>
+    {{/if}}
+
+    <h1 class="title">{{titre}}</h1>
+
+    <p class="intro">{{introduction}}</p>
+
+    <p><strong>Nous certifions que :</strong></p>
+    <p class="info">Nom et prénoms :
+      <strong>{{eleve.nom}} {{eleve.prenom}}</strong></p>
+
+    {{#if matriculeAffichee}}
+      <p class="info">Matricule : <strong>{{eleve.matricule}}</strong></p>
+    {{/if}}
+
+    {{#if dateNaissanceAffichee}}
+      {{#if eleve.dateNaissance}}
+        <p class="info">Né(e) le : <strong>{{eleve.dateNaissance}}</strong></p>
+      {{/if}}
+    {{/if}}
+
+    {{#if lieuNaissanceAffichee}}
+      {{#if eleve.lieuNaissance}}
+        <p class="info">Lieu de naissance :
+          <strong>{{eleve.lieuNaissance}}</strong></p>
+      {{/if}}
+    {{/if}}
+
+    {{#if classe}}
+      <p class="info">Est régulièrement inscrit(e) en classe de
+        <strong>{{classe}}</strong></p>
+    {{/if}}
+
+    <p class="info">Pour l’année scolaire <strong>{{anneeScolaire}}</strong></p>
+
+    {{#if periode}}
+      <p class="info">Période : <strong>{{periode}}</strong></p>
+    {{/if}}
+
+    {{#if noteExplicative}}
+      <p class="info">{{noteExplicative}}</p>
+    {{/if}}
+
+    <p>La présente attestation est délivrée pour servir et valoir ce que de
+      droit.</p>
+
+    <p class="date">Fait le {{dateGeneration}}</p>
+
+    {{#if mentionSignature}}
+      <div class="signatures">
+        {{#if mentionDirecteur}}
+          <div class="signature">
+            <strong>Le directeur</strong>
+          </div>
+        {{/if}}
+      </div>
+    {{/if}}
+
+    {{#if piedPage}}
+      <div class="footer">{{piedPage}}</div>
+    {{/if}}
+
+    <!-- N° {{numero}} -->
+  </body>
+</html>

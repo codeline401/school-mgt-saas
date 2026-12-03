@@ -77,6 +77,7 @@ model User {
   suiviSantes                        SuiviSante[]              @relation("SuivisSanteCrees")
   affectationCantines                AffectationCantine[]      @relation("AffectationsCantineCrees")
   eleveAttachements                  EleveAttachement[]        @relation("EleveAttachementsCrees")
+  attestationScolarites              AttestationScolarite[]    @relation("AttestationScolariteCrees")
 }
 
 // Modele SAAS
@@ -120,43 +121,45 @@ model School {
   examenSessions       ExamenSession[]
 
   // -- Périodes scolaires de l'école
-  periodes                 Periode[]
-  chapitres                Chapitre[]
-  batiments                Batiment[]
-  salles                   Salle[]
-  reservationSalles        ReservationSalle[]
-  articleStocks            ArticleStock[]
-  mouvementStocks          MouvementStock[]
-  equipements              Equipement[]
-  pretEquipements          PretEquipement[]
-  ticketMaintenances       TicketMaintenance[]
-  interventionMaintenances InterventionMaintenance[]
-  vehicules                Vehicule[]
-  chauffeurs               Chauffeur[]
-  routes                   Route[]
-  affectationTransports    AffectationTransport[]
-  sortieScolaires          SortieScolaire[]
-  participantSorties       ParticipantSortie[]
-  autorisationParents      AutorisationParent[]
-  droitInscriptions        DroitInscription[]
-  ecolages                 Ecolage[]
-  niveaus                  Niveau[]
-  sections                 Section[]
-  options                  Option[]
-  affectationClasses       AffectationClasse[]
-  paiementEcolages         PaiementEcolage[]
-  ecolageConfigs           EcolageConfig[]
-  ajournements             Ajournement[]
-  relancePaiements         RelancePaiement[]
-  justificationAbsences    JustificationAbsence[]
-  billetEntrees            BilletEntree[]
-  regleAlertes             RegleAlerte[]
-  alerteDeclenchees        AlerteDeclenchee[]
-  sanctionEleves           SanctionEleve[]
-  suiviSantes              SuiviSante[]
-  offreCantines            OffreCantine[]
-  affectationCantines      AffectationCantine[]
-  eleveAttachements        EleveAttachement[]
+  periodes                   Periode[]
+  chapitres                  Chapitre[]
+  batiments                  Batiment[]
+  salles                     Salle[]
+  reservationSalles          ReservationSalle[]
+  articleStocks              ArticleStock[]
+  mouvementStocks            MouvementStock[]
+  equipements                Equipement[]
+  pretEquipements            PretEquipement[]
+  ticketMaintenances         TicketMaintenance[]
+  interventionMaintenances   InterventionMaintenance[]
+  vehicules                  Vehicule[]
+  chauffeurs                 Chauffeur[]
+  routes                     Route[]
+  affectationTransports      AffectationTransport[]
+  sortieScolaires            SortieScolaire[]
+  participantSorties         ParticipantSortie[]
+  autorisationParents        AutorisationParent[]
+  droitInscriptions          DroitInscription[]
+  ecolages                   Ecolage[]
+  niveaus                    Niveau[]
+  sections                   Section[]
+  options                    Option[]
+  affectationClasses         AffectationClasse[]
+  paiementEcolages           PaiementEcolage[]
+  ecolageConfigs             EcolageConfig[]
+  ajournements               Ajournement[]
+  relancePaiements           RelancePaiement[]
+  justificationAbsences      JustificationAbsence[]
+  billetEntrees              BilletEntree[]
+  regleAlertes               RegleAlerte[]
+  alerteDeclenchees          AlerteDeclenchee[]
+  sanctionEleves             SanctionEleve[]
+  suiviSantes                SuiviSante[]
+  offreCantines              OffreCantine[]
+  affectationCantines        AffectationCantine[]
+  eleveAttachements          EleveAttachement[]
+  configAttestationScolaires ConfigAttestationScolarite[]
+  attestationScolarites      AttestationScolarite[]
 }
 
 model Classe {
@@ -1881,6 +1884,7 @@ model Eleve {
   suiviSantes           SuiviSante[]
   affectationCantines   AffectationCantine[]
   eleveAttachements     EleveAttachement[]
+  attestationScolarites AttestationScolarite[]
 
   // Contraintes & Index
   @@unique([schoolId, matricule])
@@ -2654,4 +2658,66 @@ model EleveAttachement {
   @@index([schoolId, eleveId, createdAt])
   @@index([schoolId, eleveId, archivedAt])
   @@index([eleveId, status])
+}
+
+// =========== MODULE - GESTION ELEVE - ATTESTATION ===================
+
+enum TypeAttestationScolarite {
+  SCOLARITE
+  SCOLARITE_INSCRIPTION
+  AUTRE
+}
+
+model ConfigAttestationScolarite {
+  id       String @id @default(uuid())
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  titre            String  @default("CERTIFICAT DE SCOLARITE")
+  introduction     String  @db.Text
+  classeAffiche    Boolean @default(true)
+  dateNaissance    Boolean @default(true)
+  lieuNaissance    Boolean @default(true)
+  matricule        Boolean @default(true)
+  periodeAffiche   Boolean @default(true)
+  mentionSignature Boolean @default(true)
+  mentionDirecteur Boolean @default(true)
+  piedPage         String? @db.Text
+  formatPDF        String  @default("A5")
+  orientationPDF   String  @default("paysage")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([schoolId]) // Chaque école ne peut avoir qu'une seule configuration d'attestation de scolarité
+}
+
+model AttestationScolarite {
+  id       String @id @default(uuid())
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  eleveId String
+  eleve   Eleve  @relation(fields: [eleveId], references: [id], onDelete: Cascade)
+
+  numero String
+  objet  TypeAttestationScolarite @default(SCOLARITE)
+  type   String                   @default("Certificat de scolarité")
+
+  anneeScolaire String
+  periode       String?
+
+  pdfNom  String
+  pdfPath String?
+  pdfMime String  @default("application/pdf")
+
+  createdById String
+  createdBy   User   @relation("AttestationScolariteCrees", fields: [createdById], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([schoolId, numero])
+  @@index([schoolId, eleveId, createdAt])
+  @@index([eleveId, anneeScolaire])
 }

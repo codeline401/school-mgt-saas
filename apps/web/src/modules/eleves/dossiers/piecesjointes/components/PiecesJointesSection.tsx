@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Archive, FilePlus2, Search } from "lucide-react";
 import type { FicheEleveComplete } from "@school-mgt/types";
-import ConfirmModal from "../../../../components/ConfirmModal";
-import { useAuthStore } from "../../../../store/authStore";
-import { StudentSearchSelect } from "../../informations/emergencyContact/components/StudentSearchSelect";
+import ConfirmModal from "../../../../../components/ConfirmModal";
+import { useAuthStore } from "../../../../../store/authStore";
+import { StudentSearchSelect } from "../../../informations/emergencyContact/components/StudentSearchSelect";
 import {
   useArchiveStudentAttachment,
   useRestoreStudentAttachment,

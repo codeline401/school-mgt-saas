@@ -430,6 +430,7 @@ export type EleveWhereInput = {
   suiviSantes?: Prisma.SuiviSanteListRelationFilter
   affectationCantines?: Prisma.AffectationCantineListRelationFilter
   eleveAttachements?: Prisma.EleveAttachementListRelationFilter
+  attestationScolarites?: Prisma.AttestationScolariteListRelationFilter
 }
 
 export type EleveOrderByWithRelationInput = {
@@ -491,6 +492,7 @@ export type EleveOrderByWithRelationInput = {
   suiviSantes?: Prisma.SuiviSanteOrderByRelationAggregateInput
   affectationCantines?: Prisma.AffectationCantineOrderByRelationAggregateInput
   eleveAttachements?: Prisma.EleveAttachementOrderByRelationAggregateInput
+  attestationScolarites?: Prisma.AttestationScolariteOrderByRelationAggregateInput
 }
 
 export type EleveWhereUniqueInput = Prisma.AtLeast<{
@@ -557,6 +559,7 @@ export type EleveWhereUniqueInput = Prisma.AtLeast<{
   suiviSantes?: Prisma.SuiviSanteListRelationFilter
   affectationCantines?: Prisma.AffectationCantineListRelationFilter
   eleveAttachements?: Prisma.EleveAttachementListRelationFilter
+  attestationScolarites?: Prisma.AttestationScolariteListRelationFilter
 }, "id" | "schoolId_matricule" | "schoolId_nom_prenom_dateNaissance">
 
 export type EleveOrderByWithAggregationInput = {
@@ -682,6 +685,7 @@ export type EleveCreateInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateInput = {
@@ -737,6 +741,7 @@ export type EleveUncheckedCreateInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUpdateInput = {
@@ -792,6 +797,7 @@ export type EleveUpdateInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateInput = {
@@ -847,6 +853,7 @@ export type EleveUncheckedUpdateInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateManyInput = {
@@ -1679,6 +1686,20 @@ export type EleveUpdateOneRequiredWithoutEleveAttachementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EleveUpdateToOneWithWhereWithoutEleveAttachementsInput, Prisma.EleveUpdateWithoutEleveAttachementsInput>, Prisma.EleveUncheckedUpdateWithoutEleveAttachementsInput>
 }
 
+export type EleveCreateNestedOneWithoutAttestationScolaritesInput = {
+  create?: Prisma.XOR<Prisma.EleveCreateWithoutAttestationScolaritesInput, Prisma.EleveUncheckedCreateWithoutAttestationScolaritesInput>
+  connectOrCreate?: Prisma.EleveCreateOrConnectWithoutAttestationScolaritesInput
+  connect?: Prisma.EleveWhereUniqueInput
+}
+
+export type EleveUpdateOneRequiredWithoutAttestationScolaritesNestedInput = {
+  create?: Prisma.XOR<Prisma.EleveCreateWithoutAttestationScolaritesInput, Prisma.EleveUncheckedCreateWithoutAttestationScolaritesInput>
+  connectOrCreate?: Prisma.EleveCreateOrConnectWithoutAttestationScolaritesInput
+  upsert?: Prisma.EleveUpsertWithoutAttestationScolaritesInput
+  connect?: Prisma.EleveWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EleveUpdateToOneWithWhereWithoutAttestationScolaritesInput, Prisma.EleveUpdateWithoutAttestationScolaritesInput>, Prisma.EleveUncheckedUpdateWithoutAttestationScolaritesInput>
+}
+
 export type EleveCreateWithoutUserInput = {
   id?: string
   matricule: number
@@ -1731,6 +1752,7 @@ export type EleveCreateWithoutUserInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutUserInput = {
@@ -1785,6 +1807,7 @@ export type EleveUncheckedCreateWithoutUserInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutUserInput = {
@@ -1849,6 +1872,7 @@ export type EleveCreateWithoutDeletedByInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutDeletedByInput = {
@@ -1903,6 +1927,7 @@ export type EleveUncheckedCreateWithoutDeletedByInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutDeletedByInput = {
@@ -2033,6 +2058,7 @@ export type EleveCreateWithoutSchoolInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutSchoolInput = {
@@ -2087,6 +2113,7 @@ export type EleveUncheckedCreateWithoutSchoolInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutSchoolInput = {
@@ -2167,6 +2194,7 @@ export type EleveCreateWithoutClasseInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutClasseInput = {
@@ -2221,6 +2249,7 @@ export type EleveUncheckedCreateWithoutClasseInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutClasseInput = {
@@ -2301,6 +2330,7 @@ export type EleveCreateWithoutAdmissionsInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutAdmissionsInput = {
@@ -2355,6 +2385,7 @@ export type EleveUncheckedCreateWithoutAdmissionsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutAdmissionsInput = {
@@ -2425,6 +2456,7 @@ export type EleveUpdateWithoutAdmissionsInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutAdmissionsInput = {
@@ -2479,6 +2511,7 @@ export type EleveUncheckedUpdateWithoutAdmissionsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutNotesInput = {
@@ -2533,6 +2566,7 @@ export type EleveCreateWithoutNotesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutNotesInput = {
@@ -2587,6 +2621,7 @@ export type EleveUncheckedCreateWithoutNotesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutNotesInput = {
@@ -2657,6 +2692,7 @@ export type EleveUpdateWithoutNotesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutNotesInput = {
@@ -2711,6 +2747,7 @@ export type EleveUncheckedUpdateWithoutNotesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutPresencesInput = {
@@ -2765,6 +2802,7 @@ export type EleveCreateWithoutPresencesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutPresencesInput = {
@@ -2819,6 +2857,7 @@ export type EleveUncheckedCreateWithoutPresencesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutPresencesInput = {
@@ -2889,6 +2928,7 @@ export type EleveUpdateWithoutPresencesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutPresencesInput = {
@@ -2943,6 +2983,7 @@ export type EleveUncheckedUpdateWithoutPresencesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutJustificationAbsencesInput = {
@@ -2997,6 +3038,7 @@ export type EleveCreateWithoutJustificationAbsencesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutJustificationAbsencesInput = {
@@ -3051,6 +3093,7 @@ export type EleveUncheckedCreateWithoutJustificationAbsencesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutJustificationAbsencesInput = {
@@ -3121,6 +3164,7 @@ export type EleveUpdateWithoutJustificationAbsencesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutJustificationAbsencesInput = {
@@ -3175,6 +3219,7 @@ export type EleveUncheckedUpdateWithoutJustificationAbsencesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutBilletEntreesInput = {
@@ -3229,6 +3274,7 @@ export type EleveCreateWithoutBilletEntreesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutBilletEntreesInput = {
@@ -3283,6 +3329,7 @@ export type EleveUncheckedCreateWithoutBilletEntreesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutBilletEntreesInput = {
@@ -3353,6 +3400,7 @@ export type EleveUpdateWithoutBilletEntreesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutBilletEntreesInput = {
@@ -3407,6 +3455,7 @@ export type EleveUncheckedUpdateWithoutBilletEntreesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutSoumissionsInput = {
@@ -3461,6 +3510,7 @@ export type EleveCreateWithoutSoumissionsInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutSoumissionsInput = {
@@ -3515,6 +3565,7 @@ export type EleveUncheckedCreateWithoutSoumissionsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutSoumissionsInput = {
@@ -3585,6 +3636,7 @@ export type EleveUpdateWithoutSoumissionsInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutSoumissionsInput = {
@@ -3639,6 +3691,7 @@ export type EleveUncheckedUpdateWithoutSoumissionsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutDeliberationDecisionsInput = {
@@ -3693,6 +3746,7 @@ export type EleveCreateWithoutDeliberationDecisionsInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutDeliberationDecisionsInput = {
@@ -3747,6 +3801,7 @@ export type EleveUncheckedCreateWithoutDeliberationDecisionsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutDeliberationDecisionsInput = {
@@ -3817,6 +3872,7 @@ export type EleveUpdateWithoutDeliberationDecisionsInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutDeliberationDecisionsInput = {
@@ -3871,6 +3927,7 @@ export type EleveUncheckedUpdateWithoutDeliberationDecisionsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutAffectationTransportsInput = {
@@ -3925,6 +3982,7 @@ export type EleveCreateWithoutAffectationTransportsInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutAffectationTransportsInput = {
@@ -3979,6 +4037,7 @@ export type EleveUncheckedCreateWithoutAffectationTransportsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutAffectationTransportsInput = {
@@ -4049,6 +4108,7 @@ export type EleveUpdateWithoutAffectationTransportsInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutAffectationTransportsInput = {
@@ -4103,6 +4163,7 @@ export type EleveUncheckedUpdateWithoutAffectationTransportsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutParticipantSortiesInput = {
@@ -4157,6 +4218,7 @@ export type EleveCreateWithoutParticipantSortiesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutParticipantSortiesInput = {
@@ -4211,6 +4273,7 @@ export type EleveUncheckedCreateWithoutParticipantSortiesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutParticipantSortiesInput = {
@@ -4281,6 +4344,7 @@ export type EleveUpdateWithoutParticipantSortiesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutParticipantSortiesInput = {
@@ -4335,6 +4399,7 @@ export type EleveUncheckedUpdateWithoutParticipantSortiesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutAutorisationParentsInput = {
@@ -4389,6 +4454,7 @@ export type EleveCreateWithoutAutorisationParentsInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutAutorisationParentsInput = {
@@ -4443,6 +4509,7 @@ export type EleveUncheckedCreateWithoutAutorisationParentsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutAutorisationParentsInput = {
@@ -4513,6 +4580,7 @@ export type EleveUpdateWithoutAutorisationParentsInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutAutorisationParentsInput = {
@@ -4567,6 +4635,7 @@ export type EleveUncheckedUpdateWithoutAutorisationParentsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutHistoriqueClassesInput = {
@@ -4621,6 +4690,7 @@ export type EleveCreateWithoutHistoriqueClassesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutHistoriqueClassesInput = {
@@ -4675,6 +4745,7 @@ export type EleveUncheckedCreateWithoutHistoriqueClassesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutHistoriqueClassesInput = {
@@ -4745,6 +4816,7 @@ export type EleveUpdateWithoutHistoriqueClassesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutHistoriqueClassesInput = {
@@ -4799,6 +4871,7 @@ export type EleveUncheckedUpdateWithoutHistoriqueClassesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutAdresseInput = {
@@ -4853,6 +4926,7 @@ export type EleveCreateWithoutAdresseInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutAdresseInput = {
@@ -4907,6 +4981,7 @@ export type EleveUncheckedCreateWithoutAdresseInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutAdresseInput = {
@@ -4977,6 +5052,7 @@ export type EleveUpdateWithoutAdresseInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutAdresseInput = {
@@ -5031,6 +5107,7 @@ export type EleveUncheckedUpdateWithoutAdresseInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutProfessionEleveInput = {
@@ -5085,6 +5162,7 @@ export type EleveCreateWithoutProfessionEleveInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutProfessionEleveInput = {
@@ -5139,6 +5217,7 @@ export type EleveUncheckedCreateWithoutProfessionEleveInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutProfessionEleveInput = {
@@ -5209,6 +5288,7 @@ export type EleveUpdateWithoutProfessionEleveInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutProfessionEleveInput = {
@@ -5263,6 +5343,7 @@ export type EleveUncheckedUpdateWithoutProfessionEleveInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutDroitInscriptionsInput = {
@@ -5317,6 +5398,7 @@ export type EleveCreateWithoutDroitInscriptionsInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutDroitInscriptionsInput = {
@@ -5371,6 +5453,7 @@ export type EleveUncheckedCreateWithoutDroitInscriptionsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutDroitInscriptionsInput = {
@@ -5441,6 +5524,7 @@ export type EleveUpdateWithoutDroitInscriptionsInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutDroitInscriptionsInput = {
@@ -5495,6 +5579,7 @@ export type EleveUncheckedUpdateWithoutDroitInscriptionsInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutEcolagesInput = {
@@ -5549,6 +5634,7 @@ export type EleveCreateWithoutEcolagesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutEcolagesInput = {
@@ -5603,6 +5689,7 @@ export type EleveUncheckedCreateWithoutEcolagesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutEcolagesInput = {
@@ -5673,6 +5760,7 @@ export type EleveUpdateWithoutEcolagesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutEcolagesInput = {
@@ -5727,6 +5815,7 @@ export type EleveUncheckedUpdateWithoutEcolagesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutPaiementEcolagesInput = {
@@ -5781,6 +5870,7 @@ export type EleveCreateWithoutPaiementEcolagesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutPaiementEcolagesInput = {
@@ -5835,6 +5925,7 @@ export type EleveUncheckedCreateWithoutPaiementEcolagesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutPaiementEcolagesInput = {
@@ -5905,6 +5996,7 @@ export type EleveUpdateWithoutPaiementEcolagesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutPaiementEcolagesInput = {
@@ -5959,6 +6051,7 @@ export type EleveUncheckedUpdateWithoutPaiementEcolagesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutAjournementsLignesInput = {
@@ -6013,6 +6106,7 @@ export type EleveCreateWithoutAjournementsLignesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutAjournementsLignesInput = {
@@ -6067,6 +6161,7 @@ export type EleveUncheckedCreateWithoutAjournementsLignesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutAjournementsLignesInput = {
@@ -6137,6 +6232,7 @@ export type EleveUpdateWithoutAjournementsLignesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutAjournementsLignesInput = {
@@ -6191,6 +6287,7 @@ export type EleveUncheckedUpdateWithoutAjournementsLignesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutParentInput = {
@@ -6245,6 +6342,7 @@ export type EleveCreateWithoutParentInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutParentInput = {
@@ -6299,6 +6397,7 @@ export type EleveUncheckedCreateWithoutParentInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutParentInput = {
@@ -6363,6 +6462,7 @@ export type EleveCreateWithoutResponsableInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutResponsableInput = {
@@ -6417,6 +6517,7 @@ export type EleveUncheckedCreateWithoutResponsableInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutResponsableInput = {
@@ -6513,6 +6614,7 @@ export type EleveCreateWithoutResponsableElevesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutResponsableElevesInput = {
@@ -6567,6 +6669,7 @@ export type EleveUncheckedCreateWithoutResponsableElevesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutResponsableElevesInput = {
@@ -6637,6 +6740,7 @@ export type EleveUpdateWithoutResponsableElevesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutResponsableElevesInput = {
@@ -6691,6 +6795,7 @@ export type EleveUncheckedUpdateWithoutResponsableElevesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutAffectationClassesInput = {
@@ -6745,6 +6850,7 @@ export type EleveCreateWithoutAffectationClassesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutAffectationClassesInput = {
@@ -6799,6 +6905,7 @@ export type EleveUncheckedCreateWithoutAffectationClassesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutAffectationClassesInput = {
@@ -6869,6 +6976,7 @@ export type EleveUpdateWithoutAffectationClassesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutAffectationClassesInput = {
@@ -6923,6 +7031,7 @@ export type EleveUncheckedUpdateWithoutAffectationClassesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutAlerteDeclencheesInput = {
@@ -6977,6 +7086,7 @@ export type EleveCreateWithoutAlerteDeclencheesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutAlerteDeclencheesInput = {
@@ -7031,6 +7141,7 @@ export type EleveUncheckedCreateWithoutAlerteDeclencheesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutAlerteDeclencheesInput = {
@@ -7101,6 +7212,7 @@ export type EleveUpdateWithoutAlerteDeclencheesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutAlerteDeclencheesInput = {
@@ -7155,6 +7267,7 @@ export type EleveUncheckedUpdateWithoutAlerteDeclencheesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutSanctionElevesInput = {
@@ -7209,6 +7322,7 @@ export type EleveCreateWithoutSanctionElevesInput = {
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutSanctionElevesInput = {
@@ -7263,6 +7377,7 @@ export type EleveUncheckedCreateWithoutSanctionElevesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutSanctionElevesInput = {
@@ -7333,6 +7448,7 @@ export type EleveUpdateWithoutSanctionElevesInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutSanctionElevesInput = {
@@ -7387,6 +7503,7 @@ export type EleveUncheckedUpdateWithoutSanctionElevesInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutSuiviSantesInput = {
@@ -7441,6 +7558,7 @@ export type EleveCreateWithoutSuiviSantesInput = {
   sanctionEleves?: Prisma.SanctionEleveCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutSuiviSantesInput = {
@@ -7495,6 +7613,7 @@ export type EleveUncheckedCreateWithoutSuiviSantesInput = {
   sanctionEleves?: Prisma.SanctionEleveUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutSuiviSantesInput = {
@@ -7565,6 +7684,7 @@ export type EleveUpdateWithoutSuiviSantesInput = {
   sanctionEleves?: Prisma.SanctionEleveUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutSuiviSantesInput = {
@@ -7619,6 +7739,7 @@ export type EleveUncheckedUpdateWithoutSuiviSantesInput = {
   sanctionEleves?: Prisma.SanctionEleveUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutAffectationCantinesInput = {
@@ -7673,6 +7794,7 @@ export type EleveCreateWithoutAffectationCantinesInput = {
   sanctionEleves?: Prisma.SanctionEleveCreateNestedManyWithoutEleveInput
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutAffectationCantinesInput = {
@@ -7727,6 +7849,7 @@ export type EleveUncheckedCreateWithoutAffectationCantinesInput = {
   sanctionEleves?: Prisma.SanctionEleveUncheckedCreateNestedManyWithoutEleveInput
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutAffectationCantinesInput = {
@@ -7797,6 +7920,7 @@ export type EleveUpdateWithoutAffectationCantinesInput = {
   sanctionEleves?: Prisma.SanctionEleveUpdateManyWithoutEleveNestedInput
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutAffectationCantinesInput = {
@@ -7851,6 +7975,7 @@ export type EleveUncheckedUpdateWithoutAffectationCantinesInput = {
   sanctionEleves?: Prisma.SanctionEleveUncheckedUpdateManyWithoutEleveNestedInput
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateWithoutEleveAttachementsInput = {
@@ -7905,6 +8030,7 @@ export type EleveCreateWithoutEleveAttachementsInput = {
   sanctionEleves?: Prisma.SanctionEleveCreateNestedManyWithoutEleveInput
   suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutEleveInput
 }
 
 export type EleveUncheckedCreateWithoutEleveAttachementsInput = {
@@ -7959,6 +8085,7 @@ export type EleveUncheckedCreateWithoutEleveAttachementsInput = {
   sanctionEleves?: Prisma.SanctionEleveUncheckedCreateNestedManyWithoutEleveInput
   suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
   affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutEleveInput
 }
 
 export type EleveCreateOrConnectWithoutEleveAttachementsInput = {
@@ -8029,6 +8156,7 @@ export type EleveUpdateWithoutEleveAttachementsInput = {
   sanctionEleves?: Prisma.SanctionEleveUpdateManyWithoutEleveNestedInput
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutEleveAttachementsInput = {
@@ -8083,6 +8211,243 @@ export type EleveUncheckedUpdateWithoutEleveAttachementsInput = {
   sanctionEleves?: Prisma.SanctionEleveUncheckedUpdateManyWithoutEleveNestedInput
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
+}
+
+export type EleveCreateWithoutAttestationScolaritesInput = {
+  id?: string
+  matricule: number
+  nom: string
+  prenom: string
+  genre?: $Enums.Genre | null
+  dateNaissance?: Date | string | null
+  lieuNaissance?: string | null
+  telephone?: string | null
+  photoUrl?: string | null
+  situationFinAnnee?: $Enums.StatutFinAnnee | null
+  situationFamiliale?: $Enums.SituationFamiliale | null
+  dateInscription?: Date | string | null
+  ecoleOrigine?: string | null
+  nationalite?: string | null
+  statut?: $Enums.StatutEleve
+  isRelationContact?: boolean
+  relationName?: string | null
+  relationTelephone?: string | null
+  remarque?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  adresse?: Prisma.AdresseCreateNestedOneWithoutEleveInput
+  professionEleve?: Prisma.ProfessionEleveCreateNestedOneWithoutEleveInput
+  responsable?: Prisma.ParentCreateNestedOneWithoutElevesInput
+  school: Prisma.SchoolCreateNestedOneWithoutElevesInput
+  classe?: Prisma.ClasseCreateNestedOneWithoutElevesInput
+  historiqueClasses?: Prisma.HistoriqueClasseCreateNestedManyWithoutEleveInput
+  parent?: Prisma.ParentCreateNestedOneWithoutElevesEnfantsInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutUserDeletingInput
+  admissions?: Prisma.DossierAdmissionCreateNestedManyWithoutEleveInput
+  notes?: Prisma.NoteCreateNestedManyWithoutEleveInput
+  presences?: Prisma.PresenceCreateNestedManyWithoutEleveInput
+  soumissions?: Prisma.SoumissionCreateNestedManyWithoutEleveInput
+  deliberationDecisions?: Prisma.DeliberationDecisionCreateNestedManyWithoutEleveInput
+  affectationTransports?: Prisma.AffectationTransportCreateNestedManyWithoutEleveInput
+  participantSorties?: Prisma.ParticipantSortieCreateNestedManyWithoutEleveInput
+  autorisationParents?: Prisma.AutorisationParentCreateNestedManyWithoutEleveInput
+  ecolages?: Prisma.EcolageCreateNestedManyWithoutEleveInput
+  droitInscriptions?: Prisma.DroitInscriptionCreateNestedManyWithoutEleveInput
+  user?: Prisma.UserCreateNestedOneWithoutElevesInput
+  responsableEleves?: Prisma.ResponsableEleveCreateNestedManyWithoutEleveInput
+  affectationClasses?: Prisma.AffectationClasseCreateNestedManyWithoutEleveInput
+  paiementEcolages?: Prisma.PaiementEcolageCreateNestedManyWithoutEleveInput
+  ajournementsLignes?: Prisma.AjournementLigneCreateNestedManyWithoutEleveInput
+  justificationAbsences?: Prisma.JustificationAbsenceCreateNestedManyWithoutEleveInput
+  billetEntrees?: Prisma.BilletEntreeCreateNestedManyWithoutEleveInput
+  alerteDeclenchees?: Prisma.AlerteDeclencheeCreateNestedManyWithoutEleveInput
+  sanctionEleves?: Prisma.SanctionEleveCreateNestedManyWithoutEleveInput
+  suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutEleveInput
+  affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutEleveInput
+  eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutEleveInput
+}
+
+export type EleveUncheckedCreateWithoutAttestationScolaritesInput = {
+  id?: string
+  matricule: number
+  nom: string
+  prenom: string
+  genre?: $Enums.Genre | null
+  dateNaissance?: Date | string | null
+  lieuNaissance?: string | null
+  telephone?: string | null
+  photoUrl?: string | null
+  situationFinAnnee?: $Enums.StatutFinAnnee | null
+  situationFamiliale?: $Enums.SituationFamiliale | null
+  dateInscription?: Date | string | null
+  ecoleOrigine?: string | null
+  nationalite?: string | null
+  responsableId?: string | null
+  statut?: $Enums.StatutEleve
+  isRelationContact?: boolean
+  relationName?: string | null
+  relationTelephone?: string | null
+  remarque?: string | null
+  schoolId: string
+  classeId?: string | null
+  parentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deletedById?: string | null
+  userId?: string | null
+  adresse?: Prisma.AdresseUncheckedCreateNestedOneWithoutEleveInput
+  professionEleve?: Prisma.ProfessionEleveUncheckedCreateNestedOneWithoutEleveInput
+  historiqueClasses?: Prisma.HistoriqueClasseUncheckedCreateNestedManyWithoutEleveInput
+  admissions?: Prisma.DossierAdmissionUncheckedCreateNestedManyWithoutEleveInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutEleveInput
+  presences?: Prisma.PresenceUncheckedCreateNestedManyWithoutEleveInput
+  soumissions?: Prisma.SoumissionUncheckedCreateNestedManyWithoutEleveInput
+  deliberationDecisions?: Prisma.DeliberationDecisionUncheckedCreateNestedManyWithoutEleveInput
+  affectationTransports?: Prisma.AffectationTransportUncheckedCreateNestedManyWithoutEleveInput
+  participantSorties?: Prisma.ParticipantSortieUncheckedCreateNestedManyWithoutEleveInput
+  autorisationParents?: Prisma.AutorisationParentUncheckedCreateNestedManyWithoutEleveInput
+  ecolages?: Prisma.EcolageUncheckedCreateNestedManyWithoutEleveInput
+  droitInscriptions?: Prisma.DroitInscriptionUncheckedCreateNestedManyWithoutEleveInput
+  responsableEleves?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutEleveInput
+  affectationClasses?: Prisma.AffectationClasseUncheckedCreateNestedManyWithoutEleveInput
+  paiementEcolages?: Prisma.PaiementEcolageUncheckedCreateNestedManyWithoutEleveInput
+  ajournementsLignes?: Prisma.AjournementLigneUncheckedCreateNestedManyWithoutEleveInput
+  justificationAbsences?: Prisma.JustificationAbsenceUncheckedCreateNestedManyWithoutEleveInput
+  billetEntrees?: Prisma.BilletEntreeUncheckedCreateNestedManyWithoutEleveInput
+  alerteDeclenchees?: Prisma.AlerteDeclencheeUncheckedCreateNestedManyWithoutEleveInput
+  sanctionEleves?: Prisma.SanctionEleveUncheckedCreateNestedManyWithoutEleveInput
+  suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutEleveInput
+  affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutEleveInput
+  eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutEleveInput
+}
+
+export type EleveCreateOrConnectWithoutAttestationScolaritesInput = {
+  where: Prisma.EleveWhereUniqueInput
+  create: Prisma.XOR<Prisma.EleveCreateWithoutAttestationScolaritesInput, Prisma.EleveUncheckedCreateWithoutAttestationScolaritesInput>
+}
+
+export type EleveUpsertWithoutAttestationScolaritesInput = {
+  update: Prisma.XOR<Prisma.EleveUpdateWithoutAttestationScolaritesInput, Prisma.EleveUncheckedUpdateWithoutAttestationScolaritesInput>
+  create: Prisma.XOR<Prisma.EleveCreateWithoutAttestationScolaritesInput, Prisma.EleveUncheckedCreateWithoutAttestationScolaritesInput>
+  where?: Prisma.EleveWhereInput
+}
+
+export type EleveUpdateToOneWithWhereWithoutAttestationScolaritesInput = {
+  where?: Prisma.EleveWhereInput
+  data: Prisma.XOR<Prisma.EleveUpdateWithoutAttestationScolaritesInput, Prisma.EleveUncheckedUpdateWithoutAttestationScolaritesInput>
+}
+
+export type EleveUpdateWithoutAttestationScolaritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matricule?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  genre?: Prisma.NullableEnumGenreFieldUpdateOperationsInput | $Enums.Genre | null
+  dateNaissance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lieuNaissance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  situationFinAnnee?: Prisma.NullableEnumStatutFinAnneeFieldUpdateOperationsInput | $Enums.StatutFinAnnee | null
+  situationFamiliale?: Prisma.NullableEnumSituationFamilialeFieldUpdateOperationsInput | $Enums.SituationFamiliale | null
+  dateInscription?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ecoleOrigine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationalite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statut?: Prisma.EnumStatutEleveFieldUpdateOperationsInput | $Enums.StatutEleve
+  isRelationContact?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  relationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relationTelephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adresse?: Prisma.AdresseUpdateOneWithoutEleveNestedInput
+  professionEleve?: Prisma.ProfessionEleveUpdateOneWithoutEleveNestedInput
+  responsable?: Prisma.ParentUpdateOneWithoutElevesNestedInput
+  school?: Prisma.SchoolUpdateOneRequiredWithoutElevesNestedInput
+  classe?: Prisma.ClasseUpdateOneWithoutElevesNestedInput
+  historiqueClasses?: Prisma.HistoriqueClasseUpdateManyWithoutEleveNestedInput
+  parent?: Prisma.ParentUpdateOneWithoutElevesEnfantsNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutUserDeletingNestedInput
+  admissions?: Prisma.DossierAdmissionUpdateManyWithoutEleveNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutEleveNestedInput
+  presences?: Prisma.PresenceUpdateManyWithoutEleveNestedInput
+  soumissions?: Prisma.SoumissionUpdateManyWithoutEleveNestedInput
+  deliberationDecisions?: Prisma.DeliberationDecisionUpdateManyWithoutEleveNestedInput
+  affectationTransports?: Prisma.AffectationTransportUpdateManyWithoutEleveNestedInput
+  participantSorties?: Prisma.ParticipantSortieUpdateManyWithoutEleveNestedInput
+  autorisationParents?: Prisma.AutorisationParentUpdateManyWithoutEleveNestedInput
+  ecolages?: Prisma.EcolageUpdateManyWithoutEleveNestedInput
+  droitInscriptions?: Prisma.DroitInscriptionUpdateManyWithoutEleveNestedInput
+  user?: Prisma.UserUpdateOneWithoutElevesNestedInput
+  responsableEleves?: Prisma.ResponsableEleveUpdateManyWithoutEleveNestedInput
+  affectationClasses?: Prisma.AffectationClasseUpdateManyWithoutEleveNestedInput
+  paiementEcolages?: Prisma.PaiementEcolageUpdateManyWithoutEleveNestedInput
+  ajournementsLignes?: Prisma.AjournementLigneUpdateManyWithoutEleveNestedInput
+  justificationAbsences?: Prisma.JustificationAbsenceUpdateManyWithoutEleveNestedInput
+  billetEntrees?: Prisma.BilletEntreeUpdateManyWithoutEleveNestedInput
+  alerteDeclenchees?: Prisma.AlerteDeclencheeUpdateManyWithoutEleveNestedInput
+  sanctionEleves?: Prisma.SanctionEleveUpdateManyWithoutEleveNestedInput
+  suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
+  affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
+  eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+}
+
+export type EleveUncheckedUpdateWithoutAttestationScolaritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matricule?: Prisma.IntFieldUpdateOperationsInput | number
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  genre?: Prisma.NullableEnumGenreFieldUpdateOperationsInput | $Enums.Genre | null
+  dateNaissance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lieuNaissance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  situationFinAnnee?: Prisma.NullableEnumStatutFinAnneeFieldUpdateOperationsInput | $Enums.StatutFinAnnee | null
+  situationFamiliale?: Prisma.NullableEnumSituationFamilialeFieldUpdateOperationsInput | $Enums.SituationFamiliale | null
+  dateInscription?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ecoleOrigine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationalite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statut?: Prisma.EnumStatutEleveFieldUpdateOperationsInput | $Enums.StatutEleve
+  isRelationContact?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  relationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relationTelephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  classeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.AdresseUncheckedUpdateOneWithoutEleveNestedInput
+  professionEleve?: Prisma.ProfessionEleveUncheckedUpdateOneWithoutEleveNestedInput
+  historiqueClasses?: Prisma.HistoriqueClasseUncheckedUpdateManyWithoutEleveNestedInput
+  admissions?: Prisma.DossierAdmissionUncheckedUpdateManyWithoutEleveNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutEleveNestedInput
+  presences?: Prisma.PresenceUncheckedUpdateManyWithoutEleveNestedInput
+  soumissions?: Prisma.SoumissionUncheckedUpdateManyWithoutEleveNestedInput
+  deliberationDecisions?: Prisma.DeliberationDecisionUncheckedUpdateManyWithoutEleveNestedInput
+  affectationTransports?: Prisma.AffectationTransportUncheckedUpdateManyWithoutEleveNestedInput
+  participantSorties?: Prisma.ParticipantSortieUncheckedUpdateManyWithoutEleveNestedInput
+  autorisationParents?: Prisma.AutorisationParentUncheckedUpdateManyWithoutEleveNestedInput
+  ecolages?: Prisma.EcolageUncheckedUpdateManyWithoutEleveNestedInput
+  droitInscriptions?: Prisma.DroitInscriptionUncheckedUpdateManyWithoutEleveNestedInput
+  responsableEleves?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutEleveNestedInput
+  affectationClasses?: Prisma.AffectationClasseUncheckedUpdateManyWithoutEleveNestedInput
+  paiementEcolages?: Prisma.PaiementEcolageUncheckedUpdateManyWithoutEleveNestedInput
+  ajournementsLignes?: Prisma.AjournementLigneUncheckedUpdateManyWithoutEleveNestedInput
+  justificationAbsences?: Prisma.JustificationAbsenceUncheckedUpdateManyWithoutEleveNestedInput
+  billetEntrees?: Prisma.BilletEntreeUncheckedUpdateManyWithoutEleveNestedInput
+  alerteDeclenchees?: Prisma.AlerteDeclencheeUncheckedUpdateManyWithoutEleveNestedInput
+  sanctionEleves?: Prisma.SanctionEleveUncheckedUpdateManyWithoutEleveNestedInput
+  suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
+  affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
+  eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveCreateManyUserInput = {
@@ -8197,6 +8562,7 @@ export type EleveUpdateWithoutUserInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutUserInput = {
@@ -8251,6 +8617,7 @@ export type EleveUncheckedUpdateWithoutUserInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateManyWithoutUserInput = {
@@ -8335,6 +8702,7 @@ export type EleveUpdateWithoutDeletedByInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutDeletedByInput = {
@@ -8389,6 +8757,7 @@ export type EleveUncheckedUpdateWithoutDeletedByInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateManyWithoutDeletedByInput = {
@@ -8503,6 +8872,7 @@ export type EleveUpdateWithoutSchoolInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutSchoolInput = {
@@ -8557,6 +8927,7 @@ export type EleveUncheckedUpdateWithoutSchoolInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateManyWithoutSchoolInput = {
@@ -8671,6 +9042,7 @@ export type EleveUpdateWithoutClasseInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutClasseInput = {
@@ -8725,6 +9097,7 @@ export type EleveUncheckedUpdateWithoutClasseInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateManyWithoutClasseInput = {
@@ -8869,6 +9242,7 @@ export type EleveUpdateWithoutParentInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutParentInput = {
@@ -8923,6 +9297,7 @@ export type EleveUncheckedUpdateWithoutParentInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateManyWithoutParentInput = {
@@ -9007,6 +9382,7 @@ export type EleveUpdateWithoutResponsableInput = {
   suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateWithoutResponsableInput = {
@@ -9061,6 +9437,7 @@ export type EleveUncheckedUpdateWithoutResponsableInput = {
   suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutEleveNestedInput
   affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutEleveNestedInput
   eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutEleveNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutEleveNestedInput
 }
 
 export type EleveUncheckedUpdateManyWithoutResponsableInput = {
@@ -9121,6 +9498,7 @@ export type EleveCountOutputType = {
   suiviSantes: number
   affectationCantines: number
   eleveAttachements: number
+  attestationScolarites: number
 }
 
 export type EleveCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9146,6 +9524,7 @@ export type EleveCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   suiviSantes?: boolean | EleveCountOutputTypeCountSuiviSantesArgs
   affectationCantines?: boolean | EleveCountOutputTypeCountAffectationCantinesArgs
   eleveAttachements?: boolean | EleveCountOutputTypeCountEleveAttachementsArgs
+  attestationScolarites?: boolean | EleveCountOutputTypeCountAttestationScolaritesArgs
 }
 
 /**
@@ -9312,6 +9691,13 @@ export type EleveCountOutputTypeCountEleveAttachementsArgs<ExtArgs extends runti
   where?: Prisma.EleveAttachementWhereInput
 }
 
+/**
+ * EleveCountOutputType without action
+ */
+export type EleveCountOutputTypeCountAttestationScolaritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AttestationScolariteWhereInput
+}
+
 
 export type EleveSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -9372,6 +9758,7 @@ export type EleveSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   suiviSantes?: boolean | Prisma.Eleve$suiviSantesArgs<ExtArgs>
   affectationCantines?: boolean | Prisma.Eleve$affectationCantinesArgs<ExtArgs>
   eleveAttachements?: boolean | Prisma.Eleve$eleveAttachementsArgs<ExtArgs>
+  attestationScolarites?: boolean | Prisma.Eleve$attestationScolaritesArgs<ExtArgs>
   _count?: boolean | Prisma.EleveCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["eleve"]>
 
@@ -9512,6 +9899,7 @@ export type EleveInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   suiviSantes?: boolean | Prisma.Eleve$suiviSantesArgs<ExtArgs>
   affectationCantines?: boolean | Prisma.Eleve$affectationCantinesArgs<ExtArgs>
   eleveAttachements?: boolean | Prisma.Eleve$eleveAttachementsArgs<ExtArgs>
+  attestationScolarites?: boolean | Prisma.Eleve$attestationScolaritesArgs<ExtArgs>
   _count?: boolean | Prisma.EleveCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EleveIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9564,6 +9952,7 @@ export type $ElevePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     suiviSantes: Prisma.$SuiviSantePayload<ExtArgs>[]
     affectationCantines: Prisma.$AffectationCantinePayload<ExtArgs>[]
     eleveAttachements: Prisma.$EleveAttachementPayload<ExtArgs>[]
+    attestationScolarites: Prisma.$AttestationScolaritePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -10018,6 +10407,7 @@ export interface Prisma__EleveClient<T, Null = never, ExtArgs extends runtime.Ty
   suiviSantes<T extends Prisma.Eleve$suiviSantesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Eleve$suiviSantesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SuiviSantePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   affectationCantines<T extends Prisma.Eleve$affectationCantinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Eleve$affectationCantinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AffectationCantinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eleveAttachements<T extends Prisma.Eleve$eleveAttachementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Eleve$eleveAttachementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EleveAttachementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  attestationScolarites<T extends Prisma.Eleve$attestationScolaritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Eleve$attestationScolaritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttestationScolaritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11134,6 +11524,30 @@ export type Eleve$eleveAttachementsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.EleveAttachementScalarFieldEnum | Prisma.EleveAttachementScalarFieldEnum[]
+}
+
+/**
+ * Eleve.attestationScolarites
+ */
+export type Eleve$attestationScolaritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AttestationScolarite
+   */
+  select?: Prisma.AttestationScolariteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AttestationScolarite
+   */
+  omit?: Prisma.AttestationScolariteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttestationScolariteInclude<ExtArgs> | null
+  where?: Prisma.AttestationScolariteWhereInput
+  orderBy?: Prisma.AttestationScolariteOrderByWithRelationInput | Prisma.AttestationScolariteOrderByWithRelationInput[]
+  cursor?: Prisma.AttestationScolariteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AttestationScolariteScalarFieldEnum | Prisma.AttestationScolariteScalarFieldEnum[]
 }
 
 /**

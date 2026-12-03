@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { api, getApiError } from "../../../../lib/api";
+import { api, getApiError } from "../../../../../lib/api";
 
 export type StudentAttachmentType =
   | "CERTIFICAT_NAISSANCE"
@@ -83,11 +83,7 @@ export function useUploadStudentAttachment() {
     }) => {
       let attempt = uploadAttempts.get(file);
 
-      if (
-        !attempt ||
-        attempt.eleveId !== eleveId ||
-        attempt.type !== type
-      ) {
+      if (!attempt || attempt.eleveId !== eleveId || attempt.type !== type) {
         attempt = { eleveId, type, uploaded: false };
       }
 
