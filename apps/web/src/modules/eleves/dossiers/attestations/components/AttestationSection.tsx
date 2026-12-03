@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import type { FicheEleveComplete } from "@school-mgt/types";
 import { StudentSearchSelect } from "../../../informations/emergencyContact/components/StudentSearchSelect";
@@ -53,7 +53,8 @@ export function AttestationsSection({ initialEleveId }: Props) {
   const [periode, setPeriode] = useState("");
   const [titrePersonnalise, setTitrePersonnalise] = useState("");
   const [noteExplicative, setNoteExplicative] = useState("");
-  const [config, setConfig] = useState(DEFAULT_CONFIG);
+  const [configEditee, setConfigEditee] =
+    useState<AttestationConfig | null>(null);
 
   const eleveId = eleve?.id ?? eleveIdInitial;
   const configQuery = useAttestationConfig();
@@ -62,25 +63,30 @@ export function AttestationsSection({ initialEleveId }: Props) {
   const generate = useGenerateAttestation();
   const download = useDownloadAttestation();
 
-  useEffect(() => {
-    if (!configQuery.data) return;
-
-    setConfig({
-      ...DEFAULT_CONFIG,
-      ...configQuery.data,
-      orientationPDF: ["landscape", "paysage"].includes(
-        String(configQuery.data.orientationPDF).toLowerCase(),
-      )
-        ? "landscape"
-        : "portrait",
-    });
-  }, [configQuery.data]);
+  const orientationPDF: AttestationConfig["orientationPDF"] =
+    configQuery.data &&
+    ["landscape", "paysage"].includes(
+      String(configQuery.data.orientationPDF).toLowerCase(),
+    )
+      ? "landscape"
+      : "portrait";
+  const configurationChargee: AttestationConfig = configQuery.data
+    ? {
+        ...DEFAULT_CONFIG,
+        ...configQuery.data,
+        orientationPDF,
+      }
+    : DEFAULT_CONFIG;
+  const config = configEditee ?? configurationChargee;
 
   function modifierConfig<K extends keyof AttestationConfig>(
     cle: K,
     valeur: AttestationConfig[K],
   ) {
-    setConfig((actuelle) => ({ ...actuelle, [cle]: valeur }));
+    setConfigEditee((actuelle) => ({
+      ...(actuelle ?? configurationChargee),
+      [cle]: valeur,
+    }));
   }
 
   function generer(event: React.FormEvent<HTMLFormElement>) {

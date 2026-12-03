@@ -112,6 +112,7 @@ export class AttestationService {
 
     const data: Prisma.ConfigAttestationScolariteUncheckedCreateInput = {
       schoolId,
+      orientationPDF: "portrait",
       ...input,
     };
 
@@ -184,6 +185,7 @@ export class AttestationService {
         logoUrl: eleve.school.logoUrl,
         numAutorisation: eleve.school.numAutorisation,
       },
+      formatPDF: config.formatPDF,
       dateNaissanceAffichee: config.dateNaissance,
       lieuNaissanceAffichee: config.lieuNaissance,
       matriculeAffichee: config.matricule,
@@ -200,28 +202,33 @@ export class AttestationService {
         (config.orientationPDF as "portrait" | "landscape") ?? "portrait",
     });
 
-    const dir = path.join(process.cwd(), "uploads", "attestations");
+    const dir = path.join(process.cwd(), "uploads", "attestations", schoolId);
 
     await fs.mkdir(dir, { recursive: true }); // Create the directory if it doesn't exist
 
-    const pdfNom = `${numero}.pdf`;
+    const pdfNom = `${crypto.randomUUID()}.pdf`;
     const pdfPath = path.join(dir, pdfNom);
-    await fs.writeFile(pdfPath, pdf); // Write the generated PDF to the file system
+    await fs.writeFile(pdfPath, pdf, { flag: "wx" });
 
-    return prisma.attestationScolarite.create({
-      data: {
-        schoolId,
-        eleveId,
-        createdById: user.id,
-        numero,
-        type: "Certificat de scolarité",
-        anneeScolaire: input.anneeScolaire,
-        periode: input.periode?.trim() || null,
-        pdfNom,
-        pdfPath,
-        pdfMime: "application/pdf",
-      },
-    });
+    try {
+      return await prisma.attestationScolarite.create({
+        data: {
+          schoolId,
+          eleveId,
+          createdById: user.id,
+          numero,
+          type: "Certificat de scolarité",
+          anneeScolaire: input.anneeScolaire,
+          periode: input.periode?.trim() || null,
+          pdfNom,
+          pdfPath,
+          pdfMime: "application/pdf",
+        },
+      });
+    } catch (error) {
+      await fs.rm(pdfPath, { force: true }).catch(() => undefined);
+      throw error;
+    }
   }
 
   /**

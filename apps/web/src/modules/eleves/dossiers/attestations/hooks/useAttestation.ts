@@ -46,6 +46,32 @@ export const attestationKeys = {
   list: (eleveId?: string) => ["attestations", eleveId ?? ""] as const,
 };
 
+async function getAttestationApiError(error: unknown, fallback: string) {
+  const response =
+    error && typeof error === "object" && "response" in error
+      ? (error as { response?: { data?: unknown } }).response
+      : undefined;
+  const data = response?.data;
+
+  if (typeof Blob === "undefined" || !(data instanceof Blob)) {
+    return getApiError(error, fallback);
+  }
+
+  const text = await data.text();
+  let parsedData: unknown = text;
+
+  try {
+    parsedData = JSON.parse(text);
+  } catch {
+    // Keep non-JSON server responses readable in the error toast.
+  }
+
+  return getApiError(
+    { isAxiosError: true, response: { data: parsedData } },
+    fallback,
+  );
+}
+
 function telechargerBlob(blob: Blob, nomFichier: string) {
   const url = URL.createObjectURL(blob);
   const lien = document.createElement("a");
@@ -131,8 +157,13 @@ export function useGenerateAttestation() {
       });
       toast.success("Attestation générée.");
     },
-    onError: (error) =>
-      toast.error(getApiError(error, "Impossible de générer l’attestation.")),
+    onError: async (error) =>
+      toast.error(
+        await getAttestationApiError(
+          error,
+          "Impossible de générer l’attestation.",
+        ),
+      ),
   });
 }
 
@@ -146,7 +177,12 @@ export function useDownloadAttestation() {
 
       telechargerBlob(data, `attestation-${attestationId}.pdf`);
     },
-    onError: (error) =>
-      toast.error(getApiError(error, "Impossible de télécharger le PDF.")),
+    onError: async (error) =>
+      toast.error(
+        await getAttestationApiError(
+          error,
+          "Impossible de télécharger le PDF.",
+        ),
+      ),
   });
 }

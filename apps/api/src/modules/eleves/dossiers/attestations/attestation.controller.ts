@@ -9,7 +9,7 @@ import {
   eleveAttestationParamsSchema,
   generateAttestationSchema,
 } from "./attestation.schema.js";
-import path from "path/win32";
+import path from "node:path";
 
 /**
  * Récupère le contexte utilisateur à partir de la requête Express
@@ -100,13 +100,17 @@ export const generateAttestation = async (req: Request, res: Response) => {
       contexteUtilisateur(req),
     );
 
+    if (!attestation.pdfPath) {
+      throw new AttestationError("Fichier PDF introuvable", 404);
+    }
+
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
       "Content-Disposition",
-      `attachment; filename="${attestation.pdfPath}"`,
+      `attachment; filename="${attestation.pdfNom}"`,
     );
 
-    return res.sendFile(path.resolve(attestation.pdfPath!), {
+    return res.sendFile(path.resolve(attestation.pdfPath), {
       dotfiles: "deny",
     });
   } catch (error) {
@@ -142,13 +146,20 @@ export const telechargerAttestation = async (req: Request, res: Response) => {
       contexteUtilisateur(req),
     );
 
-    await fs.access(attestation!.pdfPath!);
+    if (!attestation) {
+      throw new AttestationError("Attestation introuvable", 404);
+    }
+    if (!attestation.pdfPath) {
+      throw new AttestationError("Fichier PDF introuvable", 404);
+    }
+
+    await fs.access(attestation.pdfPath);
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
       "Content-Disposition",
-      `attachment; filename="${attestation!.pdfPath}"`,
+      `attachment; filename="${attestation.pdfNom}"`,
     );
-    return res.sendFile(path.resolve(attestation!.pdfPath!), {
+    return res.sendFile(path.resolve(attestation.pdfPath), {
       dotfiles: "deny",
     });
   } catch (error) {

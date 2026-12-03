@@ -19,20 +19,18 @@
     </style>
   </head>
   <body>
-    {{#if school.logoUrl}}
-      <div class="header">
+    <div class="header">
+      {{#if school.logoUrl}}
         <img src="{{school.logoUrl}}" alt="Logo" />
-        <div>
-          <div class="school">{{school.nom}}</div>
-          {{#if school.adresse}}<div>{{school.adresse}}</div>{{/if}}
-          {{#if school.telephone}}<div>{{school.telephone}}</div>{{/if}}
-          {{#if school.numAutorisation}}<div>Autorisation :
-              {{school.numAutorisation}}</div>{{/if}}
-        </div>
+      {{/if}}
+      <div>
+        <div class="school">{{school.nom}}</div>
+        {{#if school.adresse}}<div>{{school.adresse}}</div>{{/if}}
+        {{#if school.telephone}}<div>{{school.telephone}}</div>{{/if}}
+        {{#if school.numAutorisation}}<div>Autorisation :
+            {{school.numAutorisation}}</div>{{/if}}
       </div>
-    {{else}}
-      <div class="school">{{school.nom}}</div>
-    {{/if}}
+    </div>
 
     <h1 class="title">{{titre}}</h1>
 
