@@ -6398,6 +6398,8 @@ export const DocumentScalarFieldEnum = {
   type: 'type',
   filePath: 'filePath',
   mimeType: 'mimeType',
+  storageBackend: 'storageBackend',
+  deletionPending: 'deletionPending',
   schoolId: 'schoolId',
   classeId: 'classeId',
   matiereId: 'matiereId',
@@ -7683,6 +7685,27 @@ export type ListEnumTypeDocumentFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'DocumentStorageBackend'
+ */
+export type EnumDocumentStorageBackendFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentStorageBackend'>
+    
+
+
+/**
+ * Reference to a field of type 'DocumentStorageBackend[]'
+ */
+export type ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentStorageBackend[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'JourSemaine'
  */
 export type EnumJourSemaineFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JourSemaine'>
@@ -7707,13 +7730,6 @@ export type EnumStatutPresenceFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'StatutPresence[]'
  */
 export type ListEnumStatutPresenceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatutPresence[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

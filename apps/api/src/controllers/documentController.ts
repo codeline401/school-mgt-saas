@@ -5,6 +5,7 @@ import {
   createClasseDocumentUploadUrl as generateClasseDocumentUploadUrl,
   deleteClasseDocument as removeClasseDocument,
   DocumentServiceError,
+  getClasseDocumentOpenUrl,
   listClasseDocuments,
 } from "../services/document.service.js";
 
@@ -15,9 +16,11 @@ async function respond<T>(
 ) {
   try {
     const result = await action();
-    return status === 204
-      ? res.status(204).end()
-      : res.status(status).json(result);
+    if (status === 204) return res.status(204).end();
+    if (status === 302 && typeof result === "string") {
+      return res.redirect(status, result);
+    }
+    return res.status(status).json(result);
   } catch (error) {
     if (error instanceof ZodError) {
       return res.status(400).json({ error: error.issues });
@@ -46,6 +49,16 @@ export const createClasseDocumentUploadUrl = (req: Request, res: Response) =>
       (req.params as { classeId: string }).classeId,
       req.body?.mimeType,
       req.body?.matiereId,
+      req.body?.contentLength,
+    ),
+  );
+
+export const openClasseDocument = (req: Request, res: Response) =>
+  respond(res, 302, () =>
+    getClasseDocumentOpenUrl(
+      req.user!,
+      (req.params as { classeId: string }).classeId,
+      (req.params as { documentId: string }).documentId,
     ),
   );
 

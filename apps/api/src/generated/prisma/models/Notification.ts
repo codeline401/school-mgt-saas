@@ -447,10 +447,6 @@ export type NotificationUncheckedUpdateManyWithoutSchoolNestedInput = {
   deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type NotificationCreateWithoutUserInput = {
   id?: string
   message: string

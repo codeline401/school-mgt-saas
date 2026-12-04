@@ -327,6 +327,8 @@ export const DocumentScalarFieldEnum = {
   type: 'type',
   filePath: 'filePath',
   mimeType: 'mimeType',
+  storageBackend: 'storageBackend',
+  deletionPending: 'deletionPending',
   schoolId: 'schoolId',
   classeId: 'classeId',
   matiereId: 'matiereId',

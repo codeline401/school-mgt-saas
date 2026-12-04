@@ -38,10 +38,6 @@ interface DocForm {
   fichier: File | null;
 }
 
-type ClasseDocumentWithDownloadUrl = ClasseDocument & {
-  downloadUrl?: string;
-};
-
 const EMPTY_FORM: DocForm = {
   titre: "",
   description: "",
@@ -65,7 +61,7 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
     data: documents = [],
     isLoading,
     isError,
-  } = useQuery<ClasseDocumentWithDownloadUrl[]>({
+  } = useQuery<ClasseDocument[]>({
     queryKey: ["classe-documents", classeId],
     queryFn: async () => {
       const { data } = await api.get(`/api/classes/${classeId}/documents`);
@@ -94,14 +90,31 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
         headers: Record<string, string>;
       }>(`/api/classes/${classeId}/documents/upload-url`, {
         mimeType: file.type,
+        contentLength: file.size,
         ...(values.matiereId ? { matiereId: values.matiereId } : {}),
       });
 
-      const uploadResponse = await fetch(uploadInfo.uploadUrl, {
-        method: "PUT",
-        headers: uploadInfo.headers,
-        body: file,
-      });
+      const uploadAbortController = new AbortController();
+      const uploadTimeout = window.setTimeout(
+        () => uploadAbortController.abort(),
+        120_000,
+      );
+      let uploadResponse: Response;
+      try {
+        uploadResponse = await fetch(uploadInfo.uploadUrl, {
+          method: "PUT",
+          headers: uploadInfo.headers,
+          body: file,
+          signal: uploadAbortController.signal,
+        });
+      } catch (error) {
+        if (uploadAbortController.signal.aborted) {
+          throw new Error("L'envoi a expiré. Vous pouvez réessayer.");
+        }
+        throw error;
+      } finally {
+        window.clearTimeout(uploadTimeout);
+      }
       if (!uploadResponse.ok) {
         throw new Error(`Échec de l'envoi vers R2 (${uploadResponse.status}).`);
       }
@@ -124,7 +137,14 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
       setForm(EMPTY_FORM);
       if (fileInputRef.current) fileInputRef.current.value = "";
     },
-    onError: (err) => toast.error(getApiError(err, "Erreur lors de l'ajout.")),
+    onError: (err) => {
+      const message =
+        err instanceof Error &&
+        !(typeof err === "object" && err !== null && "response" in err)
+          ? err.message
+          : getApiError(err, "Erreur lors de l'ajout.");
+      toast.error(message);
+    },
   });
 
   const deleteMutation = useMutation({
@@ -175,37 +195,18 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
     );
   }
 
-  async function openDocument(doc: ClasseDocumentWithDownloadUrl) {
-    if (doc.downloadUrl) {
-      const win = window.open(doc.downloadUrl, "_blank", "noopener,noreferrer");
-      if (!win) {
-        toast.error(
-          "Votre navigateur a bloqué l'ouverture. Autorisez les popups.",
-        );
-      }
-      return;
-    }
-
-    const filename = doc.filePath.split(/[\\/]/).pop();
-    if (!filename) return;
+  async function openDocument(doc: ClasseDocument) {
     setOpeningDocId(doc.id);
     try {
       const response = await api.get(
-        `/uploads/documents/${encodeURIComponent(filename)}`,
-        {
-          responseType: "blob",
-        },
+        `/api/classes/${classeId}/documents/${doc.id}/open`,
+        { responseType: "blob" },
       );
-      const blob = new Blob([response.data], {
-        type: response.data.type || doc.mimeType,
-      });
-      const url = URL.createObjectURL(blob);
-      const win = window.open(url, "_blank");
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      if (!win)
-        toast.error(
-          "Votre navigateur a bloqué l'ouverture. Autorisez les popups.",
-        );
+      const url = URL.createObjectURL(
+        new Blob([response.data], { type: response.data.type || doc.mimeType }),
+      );
+      window.open(url, "_blank", "noopener,noreferrer");
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch {
       toast.error("Impossible d'ouvrir le document.");
     } finally {

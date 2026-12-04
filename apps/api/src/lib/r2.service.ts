@@ -2,6 +2,7 @@ import {
   DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
@@ -99,6 +100,7 @@ export async function creerUrlUpload(
   objectKey: string,
   mimeType: string,
   expiresIn: number = DEFAULT_PRESIGNED_EXPIRES_IN,
+  contentLength?: number,
 ): Promise<PresignedUpload> {
   if (!objectKey.trim()) {
     throw new Error("La clé d'objet R2 (objectKey) est obligatoire");
@@ -110,6 +112,7 @@ export async function creerUrlUpload(
     Key: objectKey,
     ContentType: mimeType,
     IfNoneMatch: "*",
+    ...(contentLength !== undefined ? { ContentLength: contentLength } : {}),
   });
 
   const uploadUrl = await getSignedUrl(getR2Client(), command, { expiresIn });
@@ -121,6 +124,29 @@ export async function creerUrlUpload(
       "If-None-Match": "*",
     },
     expiresIn,
+  };
+}
+
+export async function listerObjectsR2(
+  prefix: string,
+  continuationToken?: string,
+) {
+  const result = await getR2Client().send(
+    new ListObjectsV2Command({
+      Bucket: getR2BucketName(),
+      Prefix: prefix,
+      ContinuationToken: continuationToken,
+    }),
+  );
+
+  return {
+    objects:
+      result.Contents?.flatMap((object) =>
+        object.Key && object.LastModified
+          ? [{ key: object.Key, lastModified: object.LastModified }]
+          : [],
+      ) ?? [],
+    continuationToken: result.NextContinuationToken,
   };
 }
 
