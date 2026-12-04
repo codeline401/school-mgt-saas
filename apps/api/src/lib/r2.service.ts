@@ -160,6 +160,7 @@ export async function creerUrlTelechargement(
   fileName: string,
   mimeType: string,
   expiresIn: number = DEFAULT_PRESIGNED_EXPIRES_IN,
+  disposition: "attachment" | "inline" = "attachment",
 ): Promise<string> {
   if (!objectKey.trim()) {
     throw new Error("La clé d'objet R2 (objectKey) est obligatoire");
@@ -173,7 +174,7 @@ export async function creerUrlTelechargement(
     new GetObjectCommand({
       Bucket: getR2BucketName(),
       Key: objectKey,
-      ResponseContentDisposition: `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodedUtf8}`,
+      ResponseContentDisposition: `${disposition}; filename="${asciiFallback}"; filename*=UTF-8''${encodedUtf8}`,
       ResponseContentType: mimeType,
     }),
     { expiresIn },

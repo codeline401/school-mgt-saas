@@ -38,6 +38,10 @@ interface DocForm {
   fichier: File | null;
 }
 
+type ClasseDocumentWithDownloadUrl = ClasseDocument & {
+  downloadUrl?: string;
+};
+
 const EMPTY_FORM: DocForm = {
   titre: "",
   description: "",
@@ -61,7 +65,7 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
     data: documents = [],
     isLoading,
     isError,
-  } = useQuery<ClasseDocument[]>({
+  } = useQuery<ClasseDocumentWithDownloadUrl[]>({
     queryKey: ["classe-documents", classeId],
     queryFn: async () => {
       const { data } = await api.get(`/api/classes/${classeId}/documents`);
@@ -81,17 +85,34 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
 
   const uploadMutation = useMutation({
     mutationFn: async (values: DocForm) => {
-      const formData = new FormData();
-      formData.append("titre", values.titre);
-      formData.append("type", values.type);
-      if (values.description)
-        formData.append("description", values.description);
-      if (values.matiereId) formData.append("matiereId", values.matiereId);
-      if (values.fichier) formData.append("fichier", values.fichier);
-      const { data } = await api.post(
-        `/api/classes/${classeId}/documents`,
-        formData,
-      );
+      const file = values.fichier;
+      if (!file) throw new Error("Veuillez sélectionner un fichier.");
+
+      const { data: uploadInfo } = await api.post<{
+        objectKey: string;
+        uploadUrl: string;
+        headers: Record<string, string>;
+      }>(`/api/classes/${classeId}/documents/upload-url`, {
+        mimeType: file.type,
+        ...(values.matiereId ? { matiereId: values.matiereId } : {}),
+      });
+
+      const uploadResponse = await fetch(uploadInfo.uploadUrl, {
+        method: "PUT",
+        headers: uploadInfo.headers,
+        body: file,
+      });
+      if (!uploadResponse.ok) {
+        throw new Error(`Échec de l'envoi vers R2 (${uploadResponse.status}).`);
+      }
+
+      const { data } = await api.post(`/api/classes/${classeId}/documents`, {
+        objectKey: uploadInfo.objectKey,
+        titre: values.titre,
+        type: values.type,
+        ...(values.description ? { description: values.description } : {}),
+        ...(values.matiereId ? { matiereId: values.matiereId } : {}),
+      });
       return data;
     },
     onSuccess: () => {
@@ -139,6 +160,10 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
       toast.error("Veuillez sélectionner un fichier.");
       return;
     }
+    if (form.fichier.size > 20 * 1024 * 1024) {
+      toast.error("Le fichier ne doit pas dépasser 20 Mo.");
+      return;
+    }
     uploadMutation.mutate(form);
   }
 
@@ -150,14 +175,27 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
     );
   }
 
-  async function openDocument(doc: ClasseDocument) {
+  async function openDocument(doc: ClasseDocumentWithDownloadUrl) {
+    if (doc.downloadUrl) {
+      const win = window.open(doc.downloadUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        toast.error(
+          "Votre navigateur a bloqué l'ouverture. Autorisez les popups.",
+        );
+      }
+      return;
+    }
+
     const filename = doc.filePath.split(/[\\/]/).pop();
     if (!filename) return;
     setOpeningDocId(doc.id);
     try {
-      const response = await api.get(`/uploads/documents/${encodeURIComponent(filename)}`, {
-        responseType: "blob",
-      });
+      const response = await api.get(
+        `/uploads/documents/${encodeURIComponent(filename)}`,
+        {
+          responseType: "blob",
+        },
+      );
       const blob = new Blob([response.data], {
         type: response.data.type || doc.mimeType,
       });
@@ -380,7 +418,7 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.ppt,.pptx"
+                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
                 onChange={handleFileChange}
                 className="file-input file-input-bordered w-full"
                 required
