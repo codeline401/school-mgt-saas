@@ -460,6 +460,7 @@ model Document {
   mimeType        String
   storageBackend  DocumentStorageBackend @default(LOCAL)
   deletionPending Boolean                @default(false)
+  deletionRetryAt DateTime?
 
   schoolId String
   school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
@@ -482,6 +483,7 @@ model Document {
   @@index([uploadedById])
   @@index([type])
   @@index([classeId, deletionPending])
+  @@index([deletionPending, deletionRetryAt])
 }
 
 // MODULE EMPLOI DU TEMPS

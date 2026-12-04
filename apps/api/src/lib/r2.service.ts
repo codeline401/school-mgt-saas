@@ -130,12 +130,14 @@ export async function creerUrlUpload(
 export async function listerObjectsR2(
   prefix: string,
   continuationToken?: string,
+  maxKeys = 1000,
 ) {
   const result = await getR2Client().send(
     new ListObjectsV2Command({
       Bucket: getR2BucketName(),
       Prefix: prefix,
       ContinuationToken: continuationToken,
+      MaxKeys: maxKeys,
     }),
   );
 

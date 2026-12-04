@@ -6400,6 +6400,7 @@ export const DocumentScalarFieldEnum = {
   mimeType: 'mimeType',
   storageBackend: 'storageBackend',
   deletionPending: 'deletionPending',
+  deletionRetryAt: 'deletionRetryAt',
   schoolId: 'schoolId',
   classeId: 'classeId',
   matiereId: 'matiereId',

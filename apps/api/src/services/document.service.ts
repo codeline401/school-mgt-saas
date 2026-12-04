@@ -192,6 +192,16 @@ export async function createClasseDocumentUploadUrl(
   }
 
   if (
+    matiereId !== undefined &&
+    matiereId !== null &&
+    typeof matiereId !== "string"
+  ) {
+    throw new DocumentServiceError("Matière invalide.", 400);
+  }
+  const normalizedMatiereId =
+    typeof matiereId === "string" && matiereId !== "" ? matiereId : undefined;
+
+  if (
     typeof contentLength !== "number" ||
     !Number.isSafeInteger(contentLength) ||
     contentLength < 1
@@ -212,12 +222,9 @@ export async function createClasseDocumentUploadUrl(
   if (!school) throw new DocumentServiceError("École non trouvée.", 404);
 
   let matiereName: string | null = null;
-  if (matiereId !== undefined && matiereId !== null && matiereId !== "") {
-    if (typeof matiereId !== "string") {
-      throw new DocumentServiceError("Matière invalide.", 400);
-    }
+  if (normalizedMatiereId !== undefined) {
     const matiere = await prisma.matiere.findFirst({
-      where: { id: matiereId, classeId },
+      where: { id: normalizedMatiereId, classeId },
       select: { nom: true },
     });
     if (!matiere) {
@@ -229,7 +236,7 @@ export async function createClasseDocumentUploadUrl(
     matiereName = matiere.nom;
   }
 
-  const objectKey = `${classeDocumentFolder(school.nom, classe.nom, matiereName)}${classeId}__${typeof matiereId === "string" ? matiereId : "sans-matiere"}__${randomUUID()}.${
+  const objectKey = `${classeDocumentFolder(school.nom, classe.nom, matiereName)}${classeId}__${normalizedMatiereId ?? "sans-matiere"}__${randomUUID()}.${
     ALLOWED_MIME_TYPES[mimeType]
   }`;
   const upload = await creerUrlUpload(
@@ -286,71 +293,80 @@ export async function createClasseDocument(
     },
     matiere: { select: { id: true, nom: true } },
   } as const;
-  const existingDocument = await prisma.document.findFirst({
-    where: { filePath: objectKey, storageBackend: "R2" },
-    include: documentInclude,
-  });
-  if (existingDocument) {
-    if (
-      existingDocument.classeId !== classeId ||
-      existingDocument.deletionPending
-    ) {
-      throw new DocumentServiceError("Conflit pour cette clé R2.", 409);
-    }
-    return addDownloadUrl(existingDocument);
-  }
-
-  let metadata;
+  let document: Awaited<ReturnType<typeof prisma.document.findFirst>>;
   try {
-    metadata = await verifierObject(objectKey);
-  } catch (error) {
-    const statusCode =
-      error && typeof error === "object" && "$metadata" in error
-        ? (error.$metadata as { httpStatusCode?: number }).httpStatusCode
-        : undefined;
-    if (statusCode === 404 || statusCode === 403) {
-      throw new DocumentServiceError(
-        "Fichier introuvable dans R2. Envoyez-le avant de l'enregistrer.",
-        400,
-      );
-    }
-    throw error;
-  }
+    document = await prisma.$transaction(
+      async (tx) => {
+        await tx.$queryRaw`
+          SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
+        `;
 
-  const mimeType = metadata.ContentType;
-  if (
-    !mimeType ||
-    !Object.prototype.hasOwnProperty.call(ALLOWED_MIME_TYPES, mimeType)
-  ) {
-    throw new DocumentServiceError("Type de fichier non autorisé.", 400);
-  }
+        const existingDocument = await tx.document.findFirst({
+          where: { filePath: objectKey, storageBackend: "R2" },
+          include: documentInclude,
+        });
+        if (existingDocument) {
+          if (
+            existingDocument.classeId !== classeId ||
+            existingDocument.deletionPending
+          ) {
+            throw new DocumentServiceError("Conflit pour cette clé R2.", 409);
+          }
+          return existingDocument;
+        }
 
-  if ((metadata.ContentLength ?? 0) > MAX_DOCUMENT_SIZE_BYTES) {
-    throw new DocumentServiceError(
-      "Le fichier dépasse la limite de 20 Mo.",
-      413,
-    );
-  }
+        let metadata;
+        try {
+          metadata = await verifierObject(objectKey);
+        } catch (error) {
+          const statusCode =
+            error && typeof error === "object" && "$metadata" in error
+              ? (error.$metadata as { httpStatusCode?: number }).httpStatusCode
+              : undefined;
+          if (statusCode === 404 || statusCode === 403) {
+            throw new DocumentServiceError(
+              "Fichier introuvable dans R2. Envoyez-le avant de l'enregistrer.",
+              400,
+            );
+          }
+          throw error;
+        }
 
-  let document;
-  try {
-    document = await prisma.document.create({
-      data: {
-        titre: validatedData.titre,
-        description: validatedData.description ?? null,
-        type: validatedData.type,
-        filePath: objectKey,
-        mimeType,
-        storageBackend: "R2",
-        classeId,
-        schoolId: classe.schoolId,
-        uploadedById: user.id,
-        ...(validatedData.matiereId
-          ? { matiereId: validatedData.matiereId }
-          : {}),
+        const mimeType = metadata.ContentType;
+        if (
+          !mimeType ||
+          !Object.prototype.hasOwnProperty.call(ALLOWED_MIME_TYPES, mimeType)
+        ) {
+          throw new DocumentServiceError("Type de fichier non autorisé.", 400);
+        }
+
+        if ((metadata.ContentLength ?? 0) > MAX_DOCUMENT_SIZE_BYTES) {
+          throw new DocumentServiceError(
+            "Le fichier dépasse la limite de 20 Mo.",
+            413,
+          );
+        }
+
+        return tx.document.create({
+          data: {
+            titre: validatedData.titre,
+            description: validatedData.description ?? null,
+            type: validatedData.type,
+            filePath: objectKey,
+            mimeType,
+            storageBackend: "R2",
+            classeId,
+            schoolId: classe.schoolId,
+            uploadedById: user.id,
+            ...(validatedData.matiereId
+              ? { matiereId: validatedData.matiereId }
+              : {}),
+          },
+          include: documentInclude,
+        });
       },
-      include: documentInclude,
-    });
+      { maxWait: 10_000, timeout: 30_000 },
+    );
   } catch (error) {
     const isUniqueConflict =
       error &&
@@ -406,7 +422,7 @@ export async function deleteClasseDocument(
   if (!document.deletionPending) {
     await prisma.document.update({
       where: { id: documentId },
-      data: { deletionPending: true },
+      data: { deletionPending: true, deletionRetryAt: new Date() },
     });
   }
 
@@ -464,10 +480,13 @@ async function processPendingDocumentDeletion(documentId: string) {
 
 async function retryPendingDocumentDeletions() {
   const documents = await prisma.document.findMany({
-    where: { deletionPending: true },
+    where: {
+      deletionPending: true,
+      OR: [{ deletionRetryAt: null }, { deletionRetryAt: { lte: new Date() } }],
+    },
     select: { id: true },
     take: 50,
-    orderBy: { updatedAt: "asc" },
+    orderBy: [{ deletionRetryAt: "asc" }, { id: "asc" }],
   });
 
   for (const document of documents) {
@@ -478,60 +497,72 @@ async function retryPendingDocumentDeletions() {
         `Nouvel essai de suppression échoué (${document.id}):`,
         error,
       );
+      await prisma.document
+        .updateMany({
+          where: { id: document.id, deletionPending: true },
+          data: { deletionRetryAt: new Date(Date.now() + 60 * 1000) },
+        })
+        .catch((scheduleError) => {
+          console.error(
+            `Planification de la reprise échouée (${document.id}):`,
+            scheduleError,
+          );
+        });
     }
   }
 }
 
+let orphanCleanupContinuationToken: string | undefined;
+
 async function reclaimUnregisteredR2Uploads() {
-  const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+  const cutoff = Date.now() - 24 * 60 * 60 * 1000; // Détermine le timestamp limite pour les objets expirés (24h)
+  const page = await listerObjectsR2(
+    "schools/",
+    orphanCleanupContinuationToken,
+    100,
+  );
+  orphanCleanupContinuationToken = page.continuationToken;
+  const expiredKeys = page.objects
+    .filter((object) => object.lastModified.getTime() < cutoff)
+    .map((object) => object.key);
 
-  for (const prefix of ["schools/"]) {
-    let continuationToken: string | undefined;
-    do {
-      const page = await listerObjectsR2(prefix, continuationToken);
-      const expiredKeys = page.objects
-        .filter((object) => object.lastModified.getTime() < cutoff)
-        .map((object) => object.key);
+  for (const objectKey of expiredKeys) {
+    try {
+      await prisma.$transaction(
+        async (tx) => {
+          await tx.$queryRaw`
+            SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
+          `;
 
-      if (expiredKeys.length > 0) {
-        const registered = await prisma.document.findMany({
-          where: { storageBackend: "R2", filePath: { in: expiredKeys } },
-          select: { filePath: true },
-        });
-        const registeredKeys = new Set(
-          registered.map(({ filePath }) => filePath),
-        );
-        for (const objectKey of expiredKeys) {
-          if (registeredKeys.has(objectKey)) continue;
-          try {
-            await supprimerObject(objectKey);
-          } catch (error) {
-            console.error(
-              `Nettoyage d'upload R2 échoué (${objectKey}):`,
-              error,
-            );
-          }
-        }
-      }
-
-      continuationToken = page.continuationToken;
-    } while (continuationToken);
+          const [document, attachment] = await Promise.all([
+            tx.document.findFirst({
+              where: { storageBackend: "R2", filePath: objectKey },
+              select: { id: true },
+            }),
+            tx.eleveAttachement.findFirst({
+              where: { objectKey },
+              select: { id: true },
+            }),
+          ]);
+          if (!document && !attachment) await supprimerObject(objectKey);
+        },
+        { maxWait: 10_000, timeout: 30_000 },
+      );
+    } catch (error) {
+      console.error(`Nettoyage d'upload R2 échoué (${objectKey}):`, error);
+    }
   }
 }
 
 let documentCleanupRunning = false;
-let lastOrphanCleanupAt = 0;
 
 export function demarrerNettoyageDocuments() {
   const run = async () => {
-    if (documentCleanupRunning) return;
+    if (documentCleanupRunning) return; // Skip if a cleanup is already running
     documentCleanupRunning = true;
     try {
-      await retryPendingDocumentDeletions();
-      if (Date.now() - lastOrphanCleanupAt >= 60 * 60 * 1000) {
-        lastOrphanCleanupAt = Date.now();
-        await reclaimUnregisteredR2Uploads();
-      }
+      await retryPendingDocumentDeletions(); // Retry deletion of documents marked as pending
+      await reclaimUnregisteredR2Uploads(); // Reclaim unregistered R2 uploads that have expired
     } catch (error) {
       console.error("Nettoyage des documents échoué:", error);
     } finally {
@@ -540,6 +571,6 @@ export function demarrerNettoyageDocuments() {
   };
 
   void run();
-  const timer = setInterval(() => void run(), 60 * 1000);
-  timer.unref();
+  const timer = setInterval(() => void run(), 60 * 1000); // Run cleanup every 60 seconds
+  timer.unref(); // Allow the process to exit if this is the only active timer
 }
