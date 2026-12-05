@@ -486,6 +486,11 @@ model Document {
   @@index([deletionPending, deletionRetryAt])
 }
 
+model R2OrphanCleanup {
+  objectKey String   @id
+  createdAt DateTime @default(now())
+}
+
 // MODULE EMPLOI DU TEMPS
 enum JourSemaine {
   LUNDI

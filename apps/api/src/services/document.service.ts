@@ -297,9 +297,20 @@ export async function createClasseDocument(
   try {
     document = await prisma.$transaction(
       async (tx) => {
-        await tx.$queryRaw`
+        await tx.$executeRaw`
           SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
         `;
+
+        const cleanupReservation = await tx.r2OrphanCleanup.findUnique({
+          where: { objectKey },
+          select: { objectKey: true },
+        });
+        if (cleanupReservation) {
+          throw new DocumentServiceError(
+            "Conflit pour cette clé R2.",
+            409,
+          );
+        }
 
         const existingDocument = await tx.document.findFirst({
           where: { filePath: objectKey, storageBackend: "R2" },
@@ -528,9 +539,9 @@ async function reclaimUnregisteredR2Uploads() {
 
   for (const objectKey of expiredKeys) {
     try {
-      await prisma.$transaction(
+      const reservedForCleanup = await prisma.$transaction(
         async (tx) => {
-          await tx.$queryRaw`
+          await tx.$executeRaw`
             SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
           `;
 
@@ -544,10 +555,18 @@ async function reclaimUnregisteredR2Uploads() {
               select: { id: true },
             }),
           ]);
-          if (!document && !attachment) await supprimerObject(objectKey);
+          if (document || attachment) return false;
+
+          await tx.r2OrphanCleanup.upsert({
+            where: { objectKey },
+            create: { objectKey },
+            update: {},
+          });
+          return true;
         },
         { maxWait: 10_000, timeout: 30_000 },
       );
+      if (reservedForCleanup) await supprimerObject(objectKey);
     } catch (error) {
       console.error(`Nettoyage d'upload R2 échoué (${objectKey}):`, error);
     }
