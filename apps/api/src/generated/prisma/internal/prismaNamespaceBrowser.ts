@@ -62,6 +62,7 @@ export const ModelName = {
   Periode: 'Periode',
   Note: 'Note',
   Document: 'Document',
+  R2OrphanCleanup: 'R2OrphanCleanup',
   CreneauHoraire: 'CreneauHoraire',
   Appel: 'Appel',
   Presence: 'Presence',
@@ -327,6 +328,9 @@ export const DocumentScalarFieldEnum = {
   type: 'type',
   filePath: 'filePath',
   mimeType: 'mimeType',
+  storageBackend: 'storageBackend',
+  deletionPending: 'deletionPending',
+  deletionRetryAt: 'deletionRetryAt',
   schoolId: 'schoolId',
   classeId: 'classeId',
   matiereId: 'matiereId',
@@ -336,6 +340,14 @@ export const DocumentScalarFieldEnum = {
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const R2OrphanCleanupScalarFieldEnum = {
+  objectKey: 'objectKey',
+  createdAt: 'createdAt'
+} as const
+
+export type R2OrphanCleanupScalarFieldEnum = (typeof R2OrphanCleanupScalarFieldEnum)[keyof typeof R2OrphanCleanupScalarFieldEnum]
 
 
 export const CreneauHoraireScalarFieldEnum = {

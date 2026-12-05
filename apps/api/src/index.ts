@@ -36,6 +36,7 @@ import ecolageConfigRoutes from "./modules/parametres/ecolage/ecolageConfig.rout
 // gestion des relances (planificateur auto)
 import { demarrerPlanificateurRelances } from "./modules/eleves/ecolages/relances/relance.service.js";
 import { demarrerPlanificateurAlertes } from "./modules/eleves/absences/alertes/alerte.moteur.js";
+import { demarrerNettoyageDocuments } from "./services/document.service.js";
 
 const app = express(); // Création de l'application Express
 const PORT = process.env.PORT || 5000;
@@ -203,7 +204,11 @@ app.get(
     }
 
     const document = await prisma.document.findFirst({
-      where: { filePath: { endsWith: filename } },
+      where: {
+        filePath: { endsWith: filename },
+        storageBackend: "LOCAL",
+        deletionPending: false,
+      },
       select: { schoolId: true, mimeType: true },
     });
 
@@ -247,6 +252,8 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
 demarrerPlanificateurRelances();
 // Démarrage du planificateur d'alertes
 demarrerPlanificateurAlertes();
+// Démarrage du planificateur de nettoyage des documents locaux
+demarrerNettoyageDocuments();
 
 // Lancement du serveur
 app.listen(PORT, () => {
