@@ -73,6 +73,14 @@ export const TypeDocument = {
 export type TypeDocument = (typeof TypeDocument)[keyof typeof TypeDocument]
 
 
+export const DocumentStorageBackend = {
+  LOCAL: 'LOCAL',
+  R2: 'R2'
+} as const
+
+export type DocumentStorageBackend = (typeof DocumentStorageBackend)[keyof typeof DocumentStorageBackend]
+
+
 export const JourSemaine = {
   LUNDI: 'LUNDI',
   MARDI: 'MARDI',

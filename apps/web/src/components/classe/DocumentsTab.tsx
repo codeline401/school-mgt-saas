@@ -81,17 +81,51 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
 
   const uploadMutation = useMutation({
     mutationFn: async (values: DocForm) => {
-      const formData = new FormData();
-      formData.append("titre", values.titre);
-      formData.append("type", values.type);
-      if (values.description)
-        formData.append("description", values.description);
-      if (values.matiereId) formData.append("matiereId", values.matiereId);
-      if (values.fichier) formData.append("fichier", values.fichier);
-      const { data } = await api.post(
-        `/api/classes/${classeId}/documents`,
-        formData,
+      const file = values.fichier;
+      if (!file) throw new Error("Veuillez sélectionner un fichier.");
+
+      const { data: uploadInfo } = await api.post<{
+        objectKey: string;
+        uploadUrl: string;
+        headers: Record<string, string>;
+      }>(`/api/classes/${classeId}/documents/upload-url`, {
+        mimeType: file.type,
+        contentLength: file.size,
+        ...(values.matiereId ? { matiereId: values.matiereId } : {}),
+      });
+
+      const uploadAbortController = new AbortController();
+      const uploadTimeout = window.setTimeout(
+        () => uploadAbortController.abort(),
+        120_000,
       );
+      let uploadResponse: Response;
+      try {
+        uploadResponse = await fetch(uploadInfo.uploadUrl, {
+          method: "PUT",
+          headers: uploadInfo.headers,
+          body: file,
+          signal: uploadAbortController.signal,
+        });
+      } catch (error) {
+        if (uploadAbortController.signal.aborted) {
+          throw new Error("L'envoi a expiré. Vous pouvez réessayer.");
+        }
+        throw error;
+      } finally {
+        window.clearTimeout(uploadTimeout);
+      }
+      if (!uploadResponse.ok) {
+        throw new Error(`Échec de l'envoi vers R2 (${uploadResponse.status}).`);
+      }
+
+      const { data } = await api.post(`/api/classes/${classeId}/documents`, {
+        objectKey: uploadInfo.objectKey,
+        titre: values.titre,
+        type: values.type,
+        ...(values.description ? { description: values.description } : {}),
+        ...(values.matiereId ? { matiereId: values.matiereId } : {}),
+      });
       return data;
     },
     onSuccess: () => {
@@ -103,7 +137,14 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
       setForm(EMPTY_FORM);
       if (fileInputRef.current) fileInputRef.current.value = "";
     },
-    onError: (err) => toast.error(getApiError(err, "Erreur lors de l'ajout.")),
+    onError: (err) => {
+      const message =
+        err instanceof Error &&
+        !(typeof err === "object" && err !== null && "response" in err)
+          ? err.message
+          : getApiError(err, "Erreur lors de l'ajout.");
+      toast.error(message);
+    },
   });
 
   const deleteMutation = useMutation({
@@ -139,6 +180,10 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
       toast.error("Veuillez sélectionner un fichier.");
       return;
     }
+    if (form.fichier.size > 20 * 1024 * 1024) {
+      toast.error("Le fichier ne doit pas dépasser 20 Mo.");
+      return;
+    }
     uploadMutation.mutate(form);
   }
 
@@ -151,23 +196,17 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
   }
 
   async function openDocument(doc: ClasseDocument) {
-    const filename = doc.filePath.split(/[\\/]/).pop();
-    if (!filename) return;
     setOpeningDocId(doc.id);
     try {
-      const response = await api.get(`/uploads/documents/${encodeURIComponent(filename)}`, {
-        responseType: "blob",
-      });
-      const blob = new Blob([response.data], {
-        type: response.data.type || doc.mimeType,
-      });
-      const url = URL.createObjectURL(blob);
-      const win = window.open(url, "_blank");
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      if (!win)
-        toast.error(
-          "Votre navigateur a bloqué l'ouverture. Autorisez les popups.",
-        );
+      const response = await api.get(
+        `/api/classes/${classeId}/documents/${doc.id}/open`,
+        { responseType: "blob" },
+      );
+      const url = URL.createObjectURL(
+        new Blob([response.data], { type: response.data.type || doc.mimeType }),
+      );
+      window.open(url, "_blank", "noopener,noreferrer");
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch {
       toast.error("Impossible d'ouvrir le document.");
     } finally {
@@ -380,7 +419,7 @@ export default function DocumentsTab({ classeId, canUpload }: Props) {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.ppt,.pptx"
+                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
                 onChange={handleFileChange}
                 className="file-input file-input-bordered w-full"
                 required

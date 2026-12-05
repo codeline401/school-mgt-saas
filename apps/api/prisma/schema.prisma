@@ -446,13 +446,21 @@ enum TypeDocument {
   AUTRE
 }
 
+enum DocumentStorageBackend {
+  LOCAL
+  R2
+}
+
 model Document {
-  id          String       @id @default(uuid())
-  titre       String
-  description String?
-  type        TypeDocument
-  filePath    String
-  mimeType    String
+  id              String                 @id @default(uuid())
+  titre           String
+  description     String?
+  type            TypeDocument
+  filePath        String
+  mimeType        String
+  storageBackend  DocumentStorageBackend @default(LOCAL)
+  deletionPending Boolean                @default(false)
+  deletionRetryAt DateTime?
 
   schoolId String
   school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
@@ -469,10 +477,18 @@ model Document {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([filePath], where: { storageBackend: "R2" })
   @@index([schoolId])
   @@index([classeId])
   @@index([uploadedById])
   @@index([type])
+  @@index([classeId, deletionPending])
+  @@index([deletionPending, deletionRetryAt])
+}
+
+model R2OrphanCleanup {
+  objectKey String   @id
+  createdAt DateTime @default(now())
 }
 
 // MODULE EMPLOI DU TEMPS

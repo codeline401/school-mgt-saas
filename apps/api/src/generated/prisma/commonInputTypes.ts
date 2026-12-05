@@ -281,6 +281,18 @@ export type EnumTypeDocumentFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumTypeDocumentFilter<$PrismaModel> | $Enums.TypeDocument
 }
 
+export type EnumDocumentStorageBackendFilter<$PrismaModel = never> = {
+  equals?: $Enums.DocumentStorageBackend | Prisma.EnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  in?: $Enums.DocumentStorageBackend[] | Prisma.ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DocumentStorageBackend[] | Prisma.ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDocumentStorageBackendFilter<$PrismaModel> | $Enums.DocumentStorageBackend
+}
+
+export type BoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
 export type EnumTypeDocumentWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.TypeDocument | Prisma.EnumTypeDocumentFieldRefInput<$PrismaModel>
   in?: $Enums.TypeDocument[] | Prisma.ListEnumTypeDocumentFieldRefInput<$PrismaModel>
@@ -289,6 +301,24 @@ export type EnumTypeDocumentWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumTypeDocumentFilter<$PrismaModel>
   _max?: Prisma.NestedEnumTypeDocumentFilter<$PrismaModel>
+}
+
+export type EnumDocumentStorageBackendWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DocumentStorageBackend | Prisma.EnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  in?: $Enums.DocumentStorageBackend[] | Prisma.ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DocumentStorageBackend[] | Prisma.ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDocumentStorageBackendWithAggregatesFilter<$PrismaModel> | $Enums.DocumentStorageBackend
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDocumentStorageBackendFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDocumentStorageBackendFilter<$PrismaModel>
+}
+
+export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
 export type EnumJourSemaineFilter<$PrismaModel = never> = {
@@ -323,19 +353,6 @@ export type EnumStatutPresenceWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStatutPresenceFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStatutPresenceFilter<$PrismaModel>
-}
-
-export type BoolFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
-}
-
-export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedBoolFilter<$PrismaModel>
-  _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
 export type EnumStatutQuizFilter<$PrismaModel = never> = {
@@ -1776,6 +1793,18 @@ export type NestedEnumTypeDocumentFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumTypeDocumentFilter<$PrismaModel> | $Enums.TypeDocument
 }
 
+export type NestedEnumDocumentStorageBackendFilter<$PrismaModel = never> = {
+  equals?: $Enums.DocumentStorageBackend | Prisma.EnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  in?: $Enums.DocumentStorageBackend[] | Prisma.ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DocumentStorageBackend[] | Prisma.ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDocumentStorageBackendFilter<$PrismaModel> | $Enums.DocumentStorageBackend
+}
+
+export type NestedBoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
 export type NestedEnumTypeDocumentWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.TypeDocument | Prisma.EnumTypeDocumentFieldRefInput<$PrismaModel>
   in?: $Enums.TypeDocument[] | Prisma.ListEnumTypeDocumentFieldRefInput<$PrismaModel>
@@ -1784,6 +1813,24 @@ export type NestedEnumTypeDocumentWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumTypeDocumentFilter<$PrismaModel>
   _max?: Prisma.NestedEnumTypeDocumentFilter<$PrismaModel>
+}
+
+export type NestedEnumDocumentStorageBackendWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DocumentStorageBackend | Prisma.EnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  in?: $Enums.DocumentStorageBackend[] | Prisma.ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DocumentStorageBackend[] | Prisma.ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDocumentStorageBackendWithAggregatesFilter<$PrismaModel> | $Enums.DocumentStorageBackend
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDocumentStorageBackendFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDocumentStorageBackendFilter<$PrismaModel>
+}
+
+export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
 export type NestedEnumJourSemaineFilter<$PrismaModel = never> = {
@@ -1818,19 +1865,6 @@ export type NestedEnumStatutPresenceWithAggregatesFilter<$PrismaModel = never> =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStatutPresenceFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStatutPresenceFilter<$PrismaModel>
-}
-
-export type NestedBoolFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
-}
-
-export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedBoolFilter<$PrismaModel>
-  _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
 export type NestedEnumStatutQuizFilter<$PrismaModel = never> = {

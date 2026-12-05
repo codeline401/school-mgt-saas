@@ -395,6 +395,7 @@ export const ModelName = {
   Periode: 'Periode',
   Note: 'Note',
   Document: 'Document',
+  R2OrphanCleanup: 'R2OrphanCleanup',
   CreneauHoraire: 'CreneauHoraire',
   Appel: 'Appel',
   Presence: 'Presence',
@@ -476,7 +477,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "school" | "classe" | "professeur" | "dossierAdmission" | "contrat" | "remplacement" | "matiere" | "periode" | "note" | "document" | "creneauHoraire" | "appel" | "presence" | "justificationAbsence" | "billetEntree" | "notification" | "cahierTexte" | "devoir" | "quiz" | "question" | "soumission" | "reponse" | "bulletinTemplate" | "deliberationSession" | "deliberationDecision" | "examenSalle" | "examenSession" | "examenSurveillance" | "examenIncident" | "signature" | "chapitre" | "sousChapitre" | "batiment" | "salle" | "reservationSalle" | "articleStock" | "mouvementStock" | "equipement" | "pretEquipement" | "ticketMaintenance" | "interventionMaintenance" | "vehicule" | "chauffeur" | "route" | "affectationTransport" | "sortieScolaire" | "participantSortie" | "autorisationParent" | "eleve" | "historiqueClasse" | "adresse" | "professionEleve" | "droitInscription" | "ecolage" | "paiementEcolage" | "ecolageConfig" | "ecolageEcheance" | "ajournement" | "ajournementLigne" | "relancePaiement" | "parent" | "responsableEleve" | "niveau" | "section" | "option" | "affectationClasse" | "regleAlerte" | "palierAlerte" | "alerteDeclenchee" | "sanctionEleve" | "suiviSante" | "offreCantine" | "affectationCantine" | "eleveAttachement" | "configAttestationScolarite" | "attestationScolarite"
+    modelProps: "user" | "school" | "classe" | "professeur" | "dossierAdmission" | "contrat" | "remplacement" | "matiere" | "periode" | "note" | "document" | "r2OrphanCleanup" | "creneauHoraire" | "appel" | "presence" | "justificationAbsence" | "billetEntree" | "notification" | "cahierTexte" | "devoir" | "quiz" | "question" | "soumission" | "reponse" | "bulletinTemplate" | "deliberationSession" | "deliberationDecision" | "examenSalle" | "examenSession" | "examenSurveillance" | "examenIncident" | "signature" | "chapitre" | "sousChapitre" | "batiment" | "salle" | "reservationSalle" | "articleStock" | "mouvementStock" | "equipement" | "pretEquipement" | "ticketMaintenance" | "interventionMaintenance" | "vehicule" | "chauffeur" | "route" | "affectationTransport" | "sortieScolaire" | "participantSortie" | "autorisationParent" | "eleve" | "historiqueClasse" | "adresse" | "professionEleve" | "droitInscription" | "ecolage" | "paiementEcolage" | "ecolageConfig" | "ecolageEcheance" | "ajournement" | "ajournementLigne" | "relancePaiement" | "parent" | "responsableEleve" | "niveau" | "section" | "option" | "affectationClasse" | "regleAlerte" | "palierAlerte" | "alerteDeclenchee" | "sanctionEleve" | "suiviSante" | "offreCantine" | "affectationCantine" | "eleveAttachement" | "configAttestationScolarite" | "attestationScolarite"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1291,6 +1292,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.DocumentCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.DocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    R2OrphanCleanup: {
+      payload: Prisma.$R2OrphanCleanupPayload<ExtArgs>
+      fields: Prisma.R2OrphanCleanupFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.R2OrphanCleanupFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.R2OrphanCleanupFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>
+        }
+        findFirst: {
+          args: Prisma.R2OrphanCleanupFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.R2OrphanCleanupFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>
+        }
+        findMany: {
+          args: Prisma.R2OrphanCleanupFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>[]
+        }
+        create: {
+          args: Prisma.R2OrphanCleanupCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>
+        }
+        createMany: {
+          args: Prisma.R2OrphanCleanupCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.R2OrphanCleanupCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>[]
+        }
+        delete: {
+          args: Prisma.R2OrphanCleanupDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>
+        }
+        update: {
+          args: Prisma.R2OrphanCleanupUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>
+        }
+        deleteMany: {
+          args: Prisma.R2OrphanCleanupDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.R2OrphanCleanupUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.R2OrphanCleanupUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>[]
+        }
+        upsert: {
+          args: Prisma.R2OrphanCleanupUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$R2OrphanCleanupPayload>
+        }
+        aggregate: {
+          args: Prisma.R2OrphanCleanupAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateR2OrphanCleanup>
+        }
+        groupBy: {
+          args: Prisma.R2OrphanCleanupGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.R2OrphanCleanupGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.R2OrphanCleanupCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.R2OrphanCleanupCountAggregateOutputType> | number
         }
       }
     }
@@ -6398,6 +6473,9 @@ export const DocumentScalarFieldEnum = {
   type: 'type',
   filePath: 'filePath',
   mimeType: 'mimeType',
+  storageBackend: 'storageBackend',
+  deletionPending: 'deletionPending',
+  deletionRetryAt: 'deletionRetryAt',
   schoolId: 'schoolId',
   classeId: 'classeId',
   matiereId: 'matiereId',
@@ -6407,6 +6485,14 @@ export const DocumentScalarFieldEnum = {
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const R2OrphanCleanupScalarFieldEnum = {
+  objectKey: 'objectKey',
+  createdAt: 'createdAt'
+} as const
+
+export type R2OrphanCleanupScalarFieldEnum = (typeof R2OrphanCleanupScalarFieldEnum)[keyof typeof R2OrphanCleanupScalarFieldEnum]
 
 
 export const CreneauHoraireScalarFieldEnum = {
@@ -7683,6 +7769,27 @@ export type ListEnumTypeDocumentFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'DocumentStorageBackend'
+ */
+export type EnumDocumentStorageBackendFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentStorageBackend'>
+    
+
+
+/**
+ * Reference to a field of type 'DocumentStorageBackend[]'
+ */
+export type ListEnumDocumentStorageBackendFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentStorageBackend[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'JourSemaine'
  */
 export type EnumJourSemaineFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JourSemaine'>
@@ -7707,13 +7814,6 @@ export type EnumStatutPresenceFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'StatutPresence[]'
  */
 export type ListEnumStatutPresenceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatutPresence[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -8649,6 +8749,7 @@ export type GlobalOmitConfig = {
   periode?: Prisma.PeriodeOmit
   note?: Prisma.NoteOmit
   document?: Prisma.DocumentOmit
+  r2OrphanCleanup?: Prisma.R2OrphanCleanupOmit
   creneauHoraire?: Prisma.CreneauHoraireOmit
   appel?: Prisma.AppelOmit
   presence?: Prisma.PresenceOmit

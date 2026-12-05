@@ -31,6 +31,9 @@ export type DocumentMinAggregateOutputType = {
   type: $Enums.TypeDocument | null
   filePath: string | null
   mimeType: string | null
+  storageBackend: $Enums.DocumentStorageBackend | null
+  deletionPending: boolean | null
+  deletionRetryAt: Date | null
   schoolId: string | null
   classeId: string | null
   matiereId: string | null
@@ -46,6 +49,9 @@ export type DocumentMaxAggregateOutputType = {
   type: $Enums.TypeDocument | null
   filePath: string | null
   mimeType: string | null
+  storageBackend: $Enums.DocumentStorageBackend | null
+  deletionPending: boolean | null
+  deletionRetryAt: Date | null
   schoolId: string | null
   classeId: string | null
   matiereId: string | null
@@ -61,6 +67,9 @@ export type DocumentCountAggregateOutputType = {
   type: number
   filePath: number
   mimeType: number
+  storageBackend: number
+  deletionPending: number
+  deletionRetryAt: number
   schoolId: number
   classeId: number
   matiereId: number
@@ -78,6 +87,9 @@ export type DocumentMinAggregateInputType = {
   type?: true
   filePath?: true
   mimeType?: true
+  storageBackend?: true
+  deletionPending?: true
+  deletionRetryAt?: true
   schoolId?: true
   classeId?: true
   matiereId?: true
@@ -93,6 +105,9 @@ export type DocumentMaxAggregateInputType = {
   type?: true
   filePath?: true
   mimeType?: true
+  storageBackend?: true
+  deletionPending?: true
+  deletionRetryAt?: true
   schoolId?: true
   classeId?: true
   matiereId?: true
@@ -108,6 +123,9 @@ export type DocumentCountAggregateInputType = {
   type?: true
   filePath?: true
   mimeType?: true
+  storageBackend?: true
+  deletionPending?: true
+  deletionRetryAt?: true
   schoolId?: true
   classeId?: true
   matiereId?: true
@@ -196,6 +214,9 @@ export type DocumentGroupByOutputType = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend: $Enums.DocumentStorageBackend
+  deletionPending: boolean
+  deletionRetryAt: Date | null
   schoolId: string
   classeId: string
   matiereId: string | null
@@ -232,6 +253,9 @@ export type DocumentWhereInput = {
   type?: Prisma.EnumTypeDocumentFilter<"Document"> | $Enums.TypeDocument
   filePath?: Prisma.StringFilter<"Document"> | string
   mimeType?: Prisma.StringFilter<"Document"> | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFilter<"Document"> | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFilter<"Document"> | boolean
+  deletionRetryAt?: Prisma.DateTimeNullableFilter<"Document"> | Date | string | null
   schoolId?: Prisma.StringFilter<"Document"> | string
   classeId?: Prisma.StringFilter<"Document"> | string
   matiereId?: Prisma.StringNullableFilter<"Document"> | string | null
@@ -251,6 +275,9 @@ export type DocumentOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  deletionPending?: Prisma.SortOrder
+  deletionRetryAt?: Prisma.SortOrderInput | Prisma.SortOrder
   schoolId?: Prisma.SortOrder
   classeId?: Prisma.SortOrder
   matiereId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -265,14 +292,17 @@ export type DocumentOrderByWithRelationInput = {
 
 export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  filePath?: string
   AND?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
   OR?: Prisma.DocumentWhereInput[]
   NOT?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
   titre?: Prisma.StringFilter<"Document"> | string
   description?: Prisma.StringNullableFilter<"Document"> | string | null
   type?: Prisma.EnumTypeDocumentFilter<"Document"> | $Enums.TypeDocument
-  filePath?: Prisma.StringFilter<"Document"> | string
   mimeType?: Prisma.StringFilter<"Document"> | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFilter<"Document"> | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFilter<"Document"> | boolean
+  deletionRetryAt?: Prisma.DateTimeNullableFilter<"Document"> | Date | string | null
   schoolId?: Prisma.StringFilter<"Document"> | string
   classeId?: Prisma.StringFilter<"Document"> | string
   matiereId?: Prisma.StringNullableFilter<"Document"> | string | null
@@ -283,7 +313,7 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   classe?: Prisma.XOR<Prisma.ClasseScalarRelationFilter, Prisma.ClasseWhereInput>
   matiere?: Prisma.XOR<Prisma.MatiereNullableScalarRelationFilter, Prisma.MatiereWhereInput> | null
   uploadedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+}, "id" | "filePath">
 
 export type DocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -292,6 +322,9 @@ export type DocumentOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  deletionPending?: Prisma.SortOrder
+  deletionRetryAt?: Prisma.SortOrderInput | Prisma.SortOrder
   schoolId?: Prisma.SortOrder
   classeId?: Prisma.SortOrder
   matiereId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -313,6 +346,9 @@ export type DocumentScalarWhereWithAggregatesInput = {
   type?: Prisma.EnumTypeDocumentWithAggregatesFilter<"Document"> | $Enums.TypeDocument
   filePath?: Prisma.StringWithAggregatesFilter<"Document"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"Document"> | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendWithAggregatesFilter<"Document"> | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolWithAggregatesFilter<"Document"> | boolean
+  deletionRetryAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Document"> | Date | string | null
   schoolId?: Prisma.StringWithAggregatesFilter<"Document"> | string
   classeId?: Prisma.StringWithAggregatesFilter<"Document"> | string
   matiereId?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
@@ -328,6 +364,9 @@ export type DocumentCreateInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutDocumentsInput
@@ -343,6 +382,9 @@ export type DocumentUncheckedCreateInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   schoolId: string
   classeId: string
   matiereId?: string | null
@@ -358,6 +400,9 @@ export type DocumentUpdateInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutDocumentsNestedInput
@@ -373,6 +418,9 @@ export type DocumentUncheckedUpdateInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   classeId?: Prisma.StringFieldUpdateOperationsInput | string
   matiereId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -388,6 +436,9 @@ export type DocumentCreateManyInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   schoolId: string
   classeId: string
   matiereId?: string | null
@@ -403,6 +454,9 @@ export type DocumentUpdateManyMutationInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -414,6 +468,9 @@ export type DocumentUncheckedUpdateManyInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   classeId?: Prisma.StringFieldUpdateOperationsInput | string
   matiereId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -439,6 +496,9 @@ export type DocumentCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  deletionPending?: Prisma.SortOrder
+  deletionRetryAt?: Prisma.SortOrder
   schoolId?: Prisma.SortOrder
   classeId?: Prisma.SortOrder
   matiereId?: Prisma.SortOrder
@@ -454,6 +514,9 @@ export type DocumentMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  deletionPending?: Prisma.SortOrder
+  deletionRetryAt?: Prisma.SortOrder
   schoolId?: Prisma.SortOrder
   classeId?: Prisma.SortOrder
   matiereId?: Prisma.SortOrder
@@ -469,6 +532,9 @@ export type DocumentMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  deletionPending?: Prisma.SortOrder
+  deletionRetryAt?: Prisma.SortOrder
   schoolId?: Prisma.SortOrder
   classeId?: Prisma.SortOrder
   matiereId?: Prisma.SortOrder
@@ -649,6 +715,14 @@ export type EnumTypeDocumentFieldUpdateOperationsInput = {
   set?: $Enums.TypeDocument
 }
 
+export type EnumDocumentStorageBackendFieldUpdateOperationsInput = {
+  set?: $Enums.DocumentStorageBackend
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type DocumentCreateWithoutUploadedByInput = {
   id?: string
   titre: string
@@ -656,6 +730,9 @@ export type DocumentCreateWithoutUploadedByInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutDocumentsInput
@@ -670,6 +747,9 @@ export type DocumentUncheckedCreateWithoutUploadedByInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   schoolId: string
   classeId: string
   matiereId?: string | null
@@ -713,6 +793,9 @@ export type DocumentScalarWhereInput = {
   type?: Prisma.EnumTypeDocumentFilter<"Document"> | $Enums.TypeDocument
   filePath?: Prisma.StringFilter<"Document"> | string
   mimeType?: Prisma.StringFilter<"Document"> | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFilter<"Document"> | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFilter<"Document"> | boolean
+  deletionRetryAt?: Prisma.DateTimeNullableFilter<"Document"> | Date | string | null
   schoolId?: Prisma.StringFilter<"Document"> | string
   classeId?: Prisma.StringFilter<"Document"> | string
   matiereId?: Prisma.StringNullableFilter<"Document"> | string | null
@@ -728,6 +811,9 @@ export type DocumentCreateWithoutSchoolInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   classe: Prisma.ClasseCreateNestedOneWithoutDocumentsInput
@@ -742,6 +828,9 @@ export type DocumentUncheckedCreateWithoutSchoolInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   classeId: string
   matiereId?: string | null
   uploadedById: string
@@ -782,6 +871,9 @@ export type DocumentCreateWithoutClasseInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutDocumentsInput
@@ -796,6 +888,9 @@ export type DocumentUncheckedCreateWithoutClasseInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   schoolId: string
   matiereId?: string | null
   uploadedById: string
@@ -836,6 +931,9 @@ export type DocumentCreateWithoutMatiereInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutDocumentsInput
@@ -850,6 +948,9 @@ export type DocumentUncheckedCreateWithoutMatiereInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   schoolId: string
   classeId: string
   uploadedById: string
@@ -890,6 +991,9 @@ export type DocumentCreateManyUploadedByInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   schoolId: string
   classeId: string
   matiereId?: string | null
@@ -904,6 +1008,9 @@ export type DocumentUpdateWithoutUploadedByInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutDocumentsNestedInput
@@ -918,6 +1025,9 @@ export type DocumentUncheckedUpdateWithoutUploadedByInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   classeId?: Prisma.StringFieldUpdateOperationsInput | string
   matiereId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -932,6 +1042,9 @@ export type DocumentUncheckedUpdateManyWithoutUploadedByInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   classeId?: Prisma.StringFieldUpdateOperationsInput | string
   matiereId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -946,6 +1059,9 @@ export type DocumentCreateManySchoolInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   classeId: string
   matiereId?: string | null
   uploadedById: string
@@ -960,6 +1076,9 @@ export type DocumentUpdateWithoutSchoolInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classe?: Prisma.ClasseUpdateOneRequiredWithoutDocumentsNestedInput
@@ -974,6 +1093,9 @@ export type DocumentUncheckedUpdateWithoutSchoolInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   classeId?: Prisma.StringFieldUpdateOperationsInput | string
   matiereId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -988,6 +1110,9 @@ export type DocumentUncheckedUpdateManyWithoutSchoolInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   classeId?: Prisma.StringFieldUpdateOperationsInput | string
   matiereId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1002,6 +1127,9 @@ export type DocumentCreateManyClasseInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   schoolId: string
   matiereId?: string | null
   uploadedById: string
@@ -1016,6 +1144,9 @@ export type DocumentUpdateWithoutClasseInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutDocumentsNestedInput
@@ -1030,6 +1161,9 @@ export type DocumentUncheckedUpdateWithoutClasseInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   matiereId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1044,6 +1178,9 @@ export type DocumentUncheckedUpdateManyWithoutClasseInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   matiereId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1058,6 +1195,9 @@ export type DocumentCreateManyMatiereInput = {
   type: $Enums.TypeDocument
   filePath: string
   mimeType: string
+  storageBackend?: $Enums.DocumentStorageBackend
+  deletionPending?: boolean
+  deletionRetryAt?: Date | string | null
   schoolId: string
   classeId: string
   uploadedById: string
@@ -1072,6 +1212,9 @@ export type DocumentUpdateWithoutMatiereInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutDocumentsNestedInput
@@ -1086,6 +1229,9 @@ export type DocumentUncheckedUpdateWithoutMatiereInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   classeId?: Prisma.StringFieldUpdateOperationsInput | string
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1100,6 +1246,9 @@ export type DocumentUncheckedUpdateManyWithoutMatiereInput = {
   type?: Prisma.EnumTypeDocumentFieldUpdateOperationsInput | $Enums.TypeDocument
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  storageBackend?: Prisma.EnumDocumentStorageBackendFieldUpdateOperationsInput | $Enums.DocumentStorageBackend
+  deletionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletionRetryAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   classeId?: Prisma.StringFieldUpdateOperationsInput | string
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1116,6 +1265,9 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   type?: boolean
   filePath?: boolean
   mimeType?: boolean
+  storageBackend?: boolean
+  deletionPending?: boolean
+  deletionRetryAt?: boolean
   schoolId?: boolean
   classeId?: boolean
   matiereId?: boolean
@@ -1135,6 +1287,9 @@ export type DocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   type?: boolean
   filePath?: boolean
   mimeType?: boolean
+  storageBackend?: boolean
+  deletionPending?: boolean
+  deletionRetryAt?: boolean
   schoolId?: boolean
   classeId?: boolean
   matiereId?: boolean
@@ -1154,6 +1309,9 @@ export type DocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   type?: boolean
   filePath?: boolean
   mimeType?: boolean
+  storageBackend?: boolean
+  deletionPending?: boolean
+  deletionRetryAt?: boolean
   schoolId?: boolean
   classeId?: boolean
   matiereId?: boolean
@@ -1173,6 +1331,9 @@ export type DocumentSelectScalar = {
   type?: boolean
   filePath?: boolean
   mimeType?: boolean
+  storageBackend?: boolean
+  deletionPending?: boolean
+  deletionRetryAt?: boolean
   schoolId?: boolean
   classeId?: boolean
   matiereId?: boolean
@@ -1181,7 +1342,7 @@ export type DocumentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titre" | "description" | "type" | "filePath" | "mimeType" | "schoolId" | "classeId" | "matiereId" | "uploadedById" | "createdAt" | "updatedAt", ExtArgs["result"]["document"]>
+export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titre" | "description" | "type" | "filePath" | "mimeType" | "storageBackend" | "deletionPending" | "deletionRetryAt" | "schoolId" | "classeId" | "matiereId" | "uploadedById" | "createdAt" | "updatedAt", ExtArgs["result"]["document"]>
 export type DocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   classe?: boolean | Prisma.ClasseDefaultArgs<ExtArgs>
@@ -1216,6 +1377,9 @@ export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     type: $Enums.TypeDocument
     filePath: string
     mimeType: string
+    storageBackend: $Enums.DocumentStorageBackend
+    deletionPending: boolean
+    deletionRetryAt: Date | null
     schoolId: string
     classeId: string
     matiereId: string | null
@@ -1655,6 +1819,9 @@ export interface DocumentFieldRefs {
   readonly type: Prisma.FieldRef<"Document", 'TypeDocument'>
   readonly filePath: Prisma.FieldRef<"Document", 'String'>
   readonly mimeType: Prisma.FieldRef<"Document", 'String'>
+  readonly storageBackend: Prisma.FieldRef<"Document", 'DocumentStorageBackend'>
+  readonly deletionPending: Prisma.FieldRef<"Document", 'Boolean'>
+  readonly deletionRetryAt: Prisma.FieldRef<"Document", 'DateTime'>
   readonly schoolId: Prisma.FieldRef<"Document", 'String'>
   readonly classeId: Prisma.FieldRef<"Document", 'String'>
   readonly matiereId: Prisma.FieldRef<"Document", 'String'>
