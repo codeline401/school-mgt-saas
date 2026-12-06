@@ -10,6 +10,12 @@ import {
 } from "../schemas/profilSchema.js";
 
 import bcrypt from "bcrypt";
+import {
+  creerUrlUploadPhotoProfil,
+  presenterPhotoProfil,
+  ProfilPhotoError,
+  validerPhotoProfil,
+} from "../services/profilsPhoto.service.js";
 
 // ===================================================================
 // HELPERS
@@ -64,7 +70,7 @@ export const getElevesProfil = async (req: Request, res: Response) => {
       return res.status(403).json({ error: "Accès refusé à cette ressource" });
     }
 
-    res.status(200).json(eleve);
+    res.status(200).json(await presenterPhotoProfil(eleve));
   } catch (err) {
     console.error("Erreur lors de la récupération du profil de l'élève :", err);
     res.status(500).json({
@@ -125,11 +131,21 @@ export const updateElevesProfil = async (req: Request, res: Response) => {
     }
 
     // extraire classeId et parentId pour les traiter séparément du reste
-    const { classeId, parentId, ...otherData } = validateData;
+    const { classeId, parentId, photoUrl, ...otherData } = validateData;
+
+    const validatedPhotoUrl =
+      photoUrl === undefined || photoUrl === existingEleve.photoUrl
+        ? photoUrl
+        : photoUrl
+          ? await validerPhotoProfil(photoUrl, existingEleve.schoolId)
+          : null;
 
     const updateData: any = { ...otherData };
     if (classeId !== undefined) updateData.classeId = classeId;
     if (parentId !== undefined) updateData.parentId = parentId;
+    if (validatedPhotoUrl !== undefined) {
+      updateData.photoUrl = validatedPhotoUrl;
+    }
 
     const updatedEleve = await prisma.eleve.update({
       where: { id },
@@ -140,10 +156,13 @@ export const updateElevesProfil = async (req: Request, res: Response) => {
       },
     });
 
-    res.status(200).json(updatedEleve);
+    res.status(200).json(await presenterPhotoProfil(updatedEleve));
   } catch (error) {
     if (error instanceof ZodError) {
       return res.status(400).json({ error: error.issues });
+    }
+    if (error instanceof ProfilPhotoError) {
+      return res.status(error.status).json({ error: error.message });
     }
     console.error(
       "Erreur lors de la mise à jour du profil de l'élève :",
@@ -400,7 +419,7 @@ export const getProfesseurProfil = async (req: Request, res: Response) => {
       return res.status(403).json({ error: "Accès réfusé" });
     }
 
-    res.status(200).json(professeur);
+    res.status(200).json(await presenterPhotoProfil(professeur));
   } catch (err) {
     console.error("Erreur getProfesseurProfil:", err);
     res.status(500).json({ error: "Erreur serveur" });
@@ -436,12 +455,21 @@ export const updateProfesseurProfil = async (req: Request, res: Response) => {
         .json({ error: "Accès refusé pour faire la modification" });
     }
 
-    const { classeIds, matiereIds, ...restData } = validatedData;
+    const { classeIds, matiereIds, photoUrl, ...restData } = validatedData;
 
     const updateData: any = Object.fromEntries(
       // ne mettre à jour que les champs qui sont définis dans la requête
       Object.entries(restData).filter(([, value]) => value !== undefined),
     );
+    const validatedPhotoUrl =
+      photoUrl === undefined || photoUrl === existingProfesseur.photoUrl
+        ? photoUrl
+        : photoUrl
+          ? await validerPhotoProfil(photoUrl, existingProfesseur.schoolId)
+          : null;
+    if (validatedPhotoUrl !== undefined) {
+      updateData.photoUrl = validatedPhotoUrl;
+    }
     if (classeIds !== undefined) {
       const uniqueClasseIds = [...new Set(classeIds)];
       // Vérifier que tous les classeIds appartiennent à l'école du professeur
@@ -478,10 +506,13 @@ export const updateProfesseurProfil = async (req: Request, res: Response) => {
       where: { id },
       data: updateData,
     });
-    res.status(200).json(updatedProfesseur);
+    res.status(200).json(await presenterPhotoProfil(updatedProfesseur));
   } catch (err) {
     if (err instanceof ZodError) {
       return res.status(400).json({ error: err.issues });
+    }
+    if (err instanceof ProfilPhotoError) {
+      return res.status(err.status).json({ error: err.message });
     }
     console.error("Erreur lors de la mis à jour du profil Professeur:", err);
     res.status(500).json({ error: "Erreur serveur" });
@@ -619,6 +650,7 @@ export const getMyProfProfil = async (req: Request, res: Response) => {
         nom: true,
         prenom: true,
         schoolId: true,
+        photoUrl: true,
         matieres: { select: { id: true, nom: true } },
         classes: { select: { id: true, nom: true } },
       },
@@ -628,7 +660,7 @@ export const getMyProfProfil = async (req: Request, res: Response) => {
       return res.status(404).json({ error: "Profil professeur introuvable." });
     }
 
-    res.status(200).json(prof);
+    res.status(200).json(await presenterPhotoProfil(prof));
   } catch (err) {
     console.error("Erreur getMyProfProfil:", err);
     res.status(500).json({ error: "Erreur serveur" });
@@ -706,5 +738,41 @@ export const getProfEmploiDuTemps = async (req: Request, res: Response) => {
   } catch (err) {
     console.error("Erreur getProfEmploiDuTemps:", err);
     res.status(500).json({ error: "Erreur serveur." });
+  }
+};
+
+export const createProfilePhotoUploadUrl = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const schoolId =
+      req.user!.schoolId ??
+      (req.user!.realRole === "SUDO_ADMIN" &&
+      typeof req.body?.schoolId === "string"
+        ? req.body.schoolId
+        : undefined);
+
+    if (typeof schoolId !== "string" || !schoolId) {
+      return res
+        .status(400)
+        .json({ error: "Identifiant de l'école manquant." });
+    }
+
+    const result = await creerUrlUploadPhotoProfil(
+      schoolId,
+      req.body?.mimeType,
+      req.body?.contentLength,
+    );
+
+    return res.status(200).json(result);
+  } catch (error) {
+    if (error instanceof ProfilPhotoError) {
+      return res.status(error.status).json({ error: error.message });
+    }
+    console.error("Erreur createProfilePhotoUploadUrl:", error);
+    res
+      .status(500)
+      .json({ error: "Erreur interne du module PhotoProfilService." });
   }
 };

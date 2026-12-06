@@ -153,7 +153,7 @@ export default function ProfesseurProfilPage() {
         : "",
       telephone: prof.telephone ?? "",
       adresse: prof.adresse ?? "",
-      photoUrl: prof.photoUrl ?? "",
+      photoUrl: prof.photoKey ?? prof.photoUrl ?? "",
       specialites: prof.specialites ?? "",
       classeIds: prof.classes.map((c) => c.id),
       matieresIds: prof.matieres.map((m) => m.id),
@@ -174,7 +174,7 @@ export default function ProfesseurProfilPage() {
       if (f.dateNaissance) body.dateNaissance = f.dateNaissance;
       if (f.telephone.trim()) body.telephone = f.telephone.trim();
       if (f.adresse.trim()) body.adresse = f.adresse.trim();
-      if (f.photoUrl.trim()) body.photoUrl = f.photoUrl.trim();
+      body.photoUrl = f.photoUrl.trim() || null;
       if (f.specialites.trim()) body.specialites = f.specialites.trim();
       // Always send classeIds / matieresIds: empty array removes all
       body.classeIds = f.classeIds;
@@ -659,6 +659,7 @@ export default function ProfesseurProfilPage() {
             {/* Photo de profil */}
             <PhotoUpload
               value={form.photoUrl}
+              previewUrl={prof?.photoUrl}
               onChange={(url) =>
                 setForm((prev) => ({ ...prev, photoUrl: url }))
               }

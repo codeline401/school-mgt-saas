@@ -1,6 +1,10 @@
 import { Prisma } from "../../../../generated/prisma/client.js";
 import { prisma } from "../../../../lib/prisma.js";
 import { CreateEleveInput, UpdateEleveInput } from "./fiche.schema.js";
+import {
+  presenterPhotoProfil,
+  validerPhotoProfil,
+} from "../../../../services/profilsPhoto.service.js";
 
 interface UserContext {
   schoolId: string | null;
@@ -219,7 +223,7 @@ export class FicheEleveService {
         })()
       : null;
 
-    return {
+    return presenterPhotoProfil({
       ...eleve,
       age,
       historiqueClasses: eleve.historiqueClasses ?? [],
@@ -228,7 +232,7 @@ export class FicheEleveService {
       notes: eleve.notes ?? [],
       presences: eleve.presences ?? [],
       fullName: `${eleve.prenom} ${eleve.nom}`.trim(),
-    };
+    });
   }
 
   /**
@@ -246,6 +250,10 @@ export class FicheEleveService {
         "Accès refusé : vous ne pouvez pas créer un élève pour cette école",
       );
     }
+
+    const photoUrl = data.photoUrl
+      ? await validerPhotoProfil(data.photoUrl, targetSchoolId)
+      : data.photoUrl;
 
     if (data.classeId) {
       const classe = await prisma.classe.findUnique({
@@ -275,7 +283,7 @@ export class FicheEleveService {
       }
     }
 
-    return prisma.$transaction(async (tx) => {
+    const eleve = await prisma.$transaction(async (tx) => {
       const lastEleve = await tx.eleve.findFirst({
         where: { schoolId: targetSchoolId },
         orderBy: { matricule: "desc" },
@@ -296,7 +304,7 @@ export class FicheEleveService {
             : null,
           lieuNaissance: data.lieuNaissance,
           telephone: data.telephone,
-          photoUrl: data.photoUrl,
+          photoUrl,
           situationFamiliale: data.situationFamiliale,
           situationFinAnnee: data.situationFinAnnee,
           nationalite: data.nationalite,
@@ -346,6 +354,7 @@ export class FicheEleveService {
         },
       });
     });
+    return presenterPhotoProfil(eleve);
   }
 
   /**
@@ -369,6 +378,13 @@ export class FicheEleveService {
       throw new Error("Élève supprimé : impossible de le modifier");
 
     assertUserSchoolAccess(user, existingEleve.schoolId);
+
+    const photoUrl =
+      data.photoUrl === undefined || data.photoUrl === existingEleve.photoUrl
+        ? data.photoUrl
+        : data.photoUrl
+          ? await validerPhotoProfil(data.photoUrl, existingEleve.schoolId)
+          : null;
 
     if (data.classeId) {
       const classe = await prisma.classe.findUnique({
@@ -450,7 +466,7 @@ export class FicheEleveService {
         }
       : undefined;
 
-    return prisma.eleve.update({
+    const eleve = await prisma.eleve.update({
       where: { id: eleveId },
       data: {
         ...(data.nom !== undefined && { nom: data.nom }),
@@ -470,7 +486,7 @@ export class FicheEleveService {
           lieuNaissance: data.lieuNaissance,
         }),
         ...(data.telephone !== undefined && { telephone: data.telephone }),
-        ...(data.photoUrl !== undefined && { photoUrl: data.photoUrl }),
+        ...(photoUrl !== undefined && { photoUrl }),
         ...(data.situationFamiliale !== undefined && {
           situationFamiliale: data.situationFamiliale,
         }),
@@ -510,6 +526,7 @@ export class FicheEleveService {
         responsable: true,
       },
     });
+    return presenterPhotoProfil(eleve);
   }
 
   /**

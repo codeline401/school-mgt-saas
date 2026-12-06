@@ -306,10 +306,7 @@ export async function createClasseDocument(
           select: { objectKey: true },
         });
         if (cleanupReservation) {
-          throw new DocumentServiceError(
-            "Conflit pour cette clé R2.",
-            409,
-          );
+          throw new DocumentServiceError("Conflit pour cette clé R2.", 409);
         }
 
         const existingDocument = await tx.document.findFirst({
@@ -545,17 +542,38 @@ async function reclaimUnregisteredR2Uploads() {
             SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
           `;
 
-          const [document, attachment] = await Promise.all([
-            tx.document.findFirst({
-              where: { storageBackend: "R2", filePath: objectKey },
-              select: { id: true },
-            }),
-            tx.eleveAttachement.findFirst({
-              where: { objectKey },
-              select: { id: true },
-            }),
-          ]);
-          if (document || attachment) return false;
+          const [document, attachment, elevePhoto, professeurPhoto, userPhoto] =
+            await Promise.all([
+              tx.document.findFirst({
+                where: { storageBackend: "R2", filePath: objectKey },
+                select: { id: true },
+              }),
+              tx.eleveAttachement.findFirst({
+                where: { objectKey },
+                select: { id: true },
+              }),
+              tx.eleve.findFirst({
+                where: { photoUrl: objectKey },
+                select: { id: true },
+              }),
+              tx.professeur.findFirst({
+                where: { photoUrl: objectKey },
+                select: { id: true },
+              }),
+              tx.user.findFirst({
+                where: { photoUrl: objectKey },
+                select: { id: true },
+              }),
+            ]);
+          if (
+            document ||
+            attachment ||
+            elevePhoto ||
+            professeurPhoto ||
+            userPhoto
+          ) {
+            return false;
+          }
 
           await tx.r2OrphanCleanup.upsert({
             where: { objectKey },
