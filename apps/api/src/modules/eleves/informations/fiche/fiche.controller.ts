@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { FicheEleveService } from "./fiche.service.js";
 import { ZodError } from "zod";
 import { createEleveSchema, updateEleveSchema } from "./fiche.schema.js";
+import { ProfilPhotoError } from "../../../../services/profilsPhoto.service.js";
 
 export class FicheError extends Error {
   status = 500;
@@ -66,6 +67,10 @@ const sendFicheError = (
 
   if (error instanceof FicheConflictError) {
     return res.status(409).json({ message: error.message });
+  }
+
+  if (error instanceof ProfilPhotoError) {
+    return res.status(error.status).json({ message: error.message });
   }
 
   if (error instanceof Error) {

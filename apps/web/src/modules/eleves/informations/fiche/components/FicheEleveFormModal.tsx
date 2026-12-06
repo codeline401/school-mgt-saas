@@ -33,7 +33,7 @@ const buildFormState = (eleve?: FicheEleveComplete): FormState => {
       : "",
     lieuNaissance: eleve.lieuNaissance || "",
     telephone: eleve.telephone || "",
-    photoUrl: eleve.photoUrl || "",
+    photoUrl: eleve.photoKey ?? eleve.photoUrl ?? "",
     nationalite: eleve.nationalite || "",
     classeId: eleve.classeId || "",
     ecoleOrigine: eleve.ecoleOrigine || "",
@@ -478,6 +478,7 @@ export default function FicheEleveFormModal({
             <h4 className="font-semibold mb-4">Photo de profil</h4>
             <PhotoUpload
               value={form.photoUrl}
+              previewUrl={eleve?.photoUrl}
               onChange={(url) =>
                 setForm((prev) => ({ ...prev, photoUrl: url }))
               }

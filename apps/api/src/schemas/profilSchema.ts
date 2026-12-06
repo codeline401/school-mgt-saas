@@ -11,6 +11,7 @@ export const updateEleveProfilSchema = z.object({
   photoUrl: z
     .string()
     .max(2 * 1024 * 1024, "Photo trop volumineuse (max 2 Mo encodé)")
+    .nullable()
     .optional(),
   classeId: z.string().uuid("ID de classe invalide").optional(),
   parentId: z.string().uuid("ID de parent invalide").nullable().optional(),
@@ -62,6 +63,7 @@ export const updateProfesseurProfilSchema = z.object({
   photoUrl: z
     .string()
     .max(2 * 1024 * 1024, "Photo trop volumineuse (max 2 Mo encodé)")
+    .nullable()
     .optional(),
   specialites: z.string().trim().optional(), // ex: "Mathématiques, Physique"
   // liste des IDs de classe à assigner (remplace la liste existante)

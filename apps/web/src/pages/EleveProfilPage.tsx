@@ -136,7 +136,7 @@ export default function EleveProfilPage() {
         : "",
       telephone: eleve.telephone ?? "",
       adresse: eleve.adresse ?? "",
-      photoUrl: eleve.photoUrl ?? "",
+      photoUrl: eleve.photoKey ?? eleve.photoUrl ?? "",
       classeId: eleve.classeId ?? "",
       parentId: eleve.parentId ?? "",
     });
@@ -160,7 +160,7 @@ export default function EleveProfilPage() {
       if (f.dateNaissance) body.dateNaissance = f.dateNaissance;
       if (f.telephone.trim()) body.telephone = f.telephone.trim();
       if (f.adresse.trim()) body.adresse = f.adresse.trim();
-      if (f.photoUrl.trim()) body.photoUrl = f.photoUrl.trim();
+      body.photoUrl = f.photoUrl.trim() || null;
       if (f.classeId) body.classeId = f.classeId;
       // parentId is nullable().optional() in the schema — explicit null removes the link
       body.parentId = f.parentId || null;
@@ -535,6 +535,7 @@ export default function EleveProfilPage() {
             {/* Photo de profil */}
             <PhotoUpload
               value={form.photoUrl}
+              previewUrl={eleve?.photoUrl}
               onChange={(url) =>
                 setForm((prev) => ({ ...prev, photoUrl: url }))
               }
