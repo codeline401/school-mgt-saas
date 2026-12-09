@@ -14,6 +14,7 @@ import {
   creerUrlUploadPhotoProfil,
   presenterPhotoProfil,
   ProfilPhotoError,
+  verifierReservationPhotoProfil,
   validerPhotoProfil,
 } from "../services/profilsPhoto.service.js";
 
@@ -147,13 +148,22 @@ export const updateElevesProfil = async (req: Request, res: Response) => {
       updateData.photoUrl = validatedPhotoUrl;
     }
 
-    const updatedEleve = await prisma.eleve.update({
-      where: { id },
-      data: updateData,
-      include: {
-        classe: true,
-        parent: true,
-      },
+    const updatedEleve = await prisma.$transaction(async (tx) => {
+      if (
+        validatedPhotoUrl &&
+        validatedPhotoUrl !== existingEleve.photoUrl
+      ) {
+        await verifierReservationPhotoProfil(tx, validatedPhotoUrl);
+      }
+
+      return tx.eleve.update({
+        where: { id },
+        data: updateData,
+        include: {
+          classe: true,
+          parent: true,
+        },
+      });
     });
 
     res.status(200).json(await presenterPhotoProfil(updatedEleve));
@@ -502,9 +512,18 @@ export const updateProfesseurProfil = async (req: Request, res: Response) => {
       updateData.matieres = { set: uniqueIds.map((mid) => ({ id: mid })) };
     }
 
-    const updatedProfesseur = await prisma.professeur.update({
-      where: { id },
-      data: updateData,
+    const updatedProfesseur = await prisma.$transaction(async (tx) => {
+      if (
+        validatedPhotoUrl &&
+        validatedPhotoUrl !== existingProfesseur.photoUrl
+      ) {
+        await verifierReservationPhotoProfil(tx, validatedPhotoUrl);
+      }
+
+      return tx.professeur.update({
+        where: { id },
+        data: updateData,
+      });
     });
     res.status(200).json(await presenterPhotoProfil(updatedProfesseur));
   } catch (err) {

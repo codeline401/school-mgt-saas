@@ -71,6 +71,7 @@ export default function ProfesseurProfilPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const modalRef = useRef<HTMLDialogElement>(null);
+  const photoSessionRef = useRef(0);
   const user = useAuthStore((s) => s.user);
 
   const canEdit = user?.role === "ADMIN" || user?.role === "SUDO_ADMIN";
@@ -119,6 +120,8 @@ export default function ProfesseurProfilPage() {
     classeIds: [],
     matieresIds: [],
   });
+  const [photoUploadingSession, setPhotoUploadingSession] =
+    useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<
     "profil" | "cahier-texte" | "quiz" | "emploi-du-temps" | "notes"
   >("profil");
@@ -145,6 +148,7 @@ export default function ProfesseurProfilPage() {
 
   const openModal = () => {
     if (!prof) return;
+    photoSessionRef.current += 1;
     setForm({
       nom: prof.nom ?? "",
       prenom: prof.prenom ?? "",
@@ -162,6 +166,8 @@ export default function ProfesseurProfilPage() {
   };
 
   const closeModal = () => {
+    photoSessionRef.current += 1;
+    setPhotoUploadingSession(null);
     modalRef.current?.close();
     updateMutation.reset();
   };
@@ -660,9 +666,20 @@ export default function ProfesseurProfilPage() {
             <PhotoUpload
               value={form.photoUrl}
               previewUrl={prof?.photoUrl}
-              onChange={(url) =>
-                setForm((prev) => ({ ...prev, photoUrl: url }))
+              schoolId={prof?.schoolId ?? user?.schoolId}
+              sessionId={photoSessionRef.current}
+              isSessionActive={(sessionId) =>
+                sessionId === photoSessionRef.current &&
+                Boolean(modalRef.current?.open)
               }
+              onChange={(url, sessionId) => {
+                if (sessionId !== photoSessionRef.current) return;
+                setForm((prev) => ({ ...prev, photoUrl: url }));
+              }}
+              onUploadingChange={(uploading, sessionId) => {
+                if (sessionId !== photoSessionRef.current) return;
+                setPhotoUploadingSession(uploading ? sessionId : null);
+              }}
             />
 
             <fieldset className="fieldset">
@@ -750,7 +767,10 @@ export default function ProfesseurProfilPage() {
               </button>
               <button
                 type="submit"
-                disabled={updateMutation.isPending}
+                disabled={
+                  updateMutation.isPending ||
+                  photoUploadingSession === photoSessionRef.current
+                }
                 className="btn btn-primary"
               >
                 {updateMutation.isPending ? (

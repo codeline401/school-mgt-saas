@@ -5,6 +5,7 @@ import {
   verifierObject,
 } from "../lib/r2.service.js";
 import { prisma } from "../lib/prisma.js";
+import { Prisma } from "../generated/prisma/client.js";
 
 const MAX_PHOTO_SIZE = 2 * 1024 * 1024; // 2 MB
 
@@ -44,6 +45,26 @@ function isNewProfilePhotoKey(value: string, schoolId: string): boolean {
       value,
     )
   );
+}
+
+export async function verifierReservationPhotoProfil(
+  tx: Prisma.TransactionClient,
+  objectKey: string,
+): Promise<void> {
+  await tx.$executeRaw`
+    SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
+  `;
+
+  const reservation = await tx.r2OrphanCleanup.findUnique({
+    where: { objectKey },
+    select: { objectKey: true },
+  });
+  if (reservation) {
+    throw new ProfilPhotoError(
+      "Cette photo est en cours de nettoyage. Envoyez-la de nouveau.",
+      409,
+    );
+  }
 }
 
 /**
@@ -108,8 +129,24 @@ export async function validerPhotoProfil(
   let metadata;
   try {
     metadata = await verifierObject(objectKey);
-  } catch {
-    throw new ProfilPhotoError("Photo introuvable dans R2.", 400);
+  } catch (error) {
+    const statusCode =
+      error && typeof error === "object" && "$metadata" in error
+        ? (error.$metadata as { httpStatusCode?: number }).httpStatusCode
+        : undefined;
+    const errorName =
+      error && typeof error === "object" && "name" in error
+        ? error.name
+        : undefined;
+
+    if (
+      statusCode === 404 ||
+      errorName === "NotFound" ||
+      errorName === "NoSuchKey"
+    ) {
+      throw new ProfilPhotoError("Photo introuvable dans R2.", 400);
+    }
+    throw error;
   }
   if (
     !metadata.ContentType ||

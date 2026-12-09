@@ -42,13 +42,21 @@ export default function CreateEleveModal({
   defaultClasseId,
 }: CreateEleveModalProps) {
   const modalRef = useRef<HTMLDialogElement>(null);
+  const photoSessionRef = useRef(0);
+  const previousOpenRef = useRef(isOpen);
   const queryClient = useQueryClient();
   const user = useAuthStore((s) => s.user);
+  if (previousOpenRef.current !== isOpen) {
+    previousOpenRef.current = isOpen;
+    photoSessionRef.current += 1;
+  }
 
   const [form, setForm] = useState<CreateEleveForm>({
     ...EMPTY_FORM,
     classeId: defaultClasseId ?? "",
   });
+  const [photoUploadingSession, setPhotoUploadingSession] =
+    useState<number | null>(null);
 
   // ── Ouvre / ferme le dialog natif ─────────────────────────────────────────
   useEffect(() => {
@@ -95,6 +103,8 @@ export default function CreateEleveModal({
       }
       toast.success("Eleve cree avec succes !");
       setForm({ ...EMPTY_FORM, classeId: defaultClasseId ?? "" });
+      photoSessionRef.current += 1;
+      setPhotoUploadingSession(null);
       onClose();
     },
     onError: (err) => {
@@ -117,6 +127,8 @@ export default function CreateEleveModal({
 
   const handleClose = () => {
     if (createMutation.isPending) return;
+    photoSessionRef.current += 1;
+    setPhotoUploadingSession(null);
     createMutation.reset();
     setForm({ ...EMPTY_FORM, classeId: defaultClasseId ?? "" });
     onClose();
@@ -220,7 +232,22 @@ export default function CreateEleveModal({
 
           <PhotoUpload
             value={form.photoUrl}
-            onChange={(url) => setForm((prev) => ({ ...prev, photoUrl: url }))}
+            schoolId={
+              classes.find((classe) => classe.id === form.classeId)?.schoolId ??
+              user?.schoolId
+            }
+            sessionId={photoSessionRef.current}
+            isSessionActive={(sessionId) =>
+              isOpen && sessionId === photoSessionRef.current
+            }
+            onChange={(url, sessionId) => {
+              if (!isOpen || sessionId !== photoSessionRef.current) return;
+              setForm((prev) => ({ ...prev, photoUrl: url }));
+            }}
+            onUploadingChange={(uploading, sessionId) => {
+              if (sessionId !== photoSessionRef.current) return;
+              setPhotoUploadingSession(uploading ? sessionId : null);
+            }}
           />
 
           <div className="modal-action">
@@ -228,7 +255,10 @@ export default function CreateEleveModal({
               type="button"
               className="btn btn-ghost"
               onClick={handleClose}
-              disabled={createMutation.isPending}
+              disabled={
+                createMutation.isPending ||
+                photoUploadingSession === photoSessionRef.current
+              }
             >
               Annuler
             </button>

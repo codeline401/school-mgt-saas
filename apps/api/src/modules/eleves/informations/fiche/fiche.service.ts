@@ -3,6 +3,7 @@ import { prisma } from "../../../../lib/prisma.js";
 import { CreateEleveInput, UpdateEleveInput } from "./fiche.schema.js";
 import {
   presenterPhotoProfil,
+  verifierReservationPhotoProfil,
   validerPhotoProfil,
 } from "../../../../services/profilsPhoto.service.js";
 
@@ -284,6 +285,8 @@ export class FicheEleveService {
     }
 
     const eleve = await prisma.$transaction(async (tx) => {
+      if (photoUrl) await verifierReservationPhotoProfil(tx, photoUrl);
+
       const lastEleve = await tx.eleve.findFirst({
         where: { schoolId: targetSchoolId },
         orderBy: { matricule: "desc" },
@@ -354,7 +357,15 @@ export class FicheEleveService {
         },
       });
     });
-    return presenterPhotoProfil(eleve);
+    try {
+      return await presenterPhotoProfil(eleve);
+    } catch (error) {
+      console.error(
+        `Signature de la photo indisponible après création de l'élève ${eleve.id}:`,
+        error,
+      );
+      return { ...eleve, photoKey: eleve.photoUrl, photoUrl: null };
+    }
   }
 
   /**
@@ -466,9 +477,14 @@ export class FicheEleveService {
         }
       : undefined;
 
-    const eleve = await prisma.eleve.update({
-      where: { id: eleveId },
-      data: {
+    const eleve = await prisma.$transaction(async (tx) => {
+      if (photoUrl && photoUrl !== existingEleve.photoUrl) {
+        await verifierReservationPhotoProfil(tx, photoUrl);
+      }
+
+      return tx.eleve.update({
+        where: { id: eleveId },
+        data: {
         ...(data.nom !== undefined && { nom: data.nom }),
         ...(data.prenom !== undefined && { prenom: data.prenom }),
         ...(data.genre !== undefined && { genre: data.genre }),
@@ -517,14 +533,15 @@ export class FicheEleveService {
         ...(data.remarque !== undefined && { remarque: data.remarque }),
         ...(adressePayload ? { adresse: adressePayload } : {}),
         ...(professionPayload ? { professionEleve: professionPayload } : {}),
-      },
-      include: {
-        classe: true,
-        parent: true,
-        adresse: true,
-        professionEleve: true,
-        responsable: true,
-      },
+        },
+        include: {
+          classe: true,
+          parent: true,
+          adresse: true,
+          professionEleve: true,
+          responsable: true,
+        },
+      });
     });
     return presenterPhotoProfil(eleve);
   }

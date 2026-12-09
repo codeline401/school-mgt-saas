@@ -520,73 +520,75 @@ async function retryPendingDocumentDeletions() {
   }
 }
 
-let orphanCleanupContinuationToken: string | undefined;
+const orphanCleanupContinuationTokens = new Map<string, string | undefined>();
 
 async function reclaimUnregisteredR2Uploads() {
   const cutoff = Date.now() - 24 * 60 * 60 * 1000; // Détermine le timestamp limite pour les objets expirés (24h)
-  const page = await listerObjectsR2(
-    "schools/",
-    orphanCleanupContinuationToken,
-    100,
-  );
-  orphanCleanupContinuationToken = page.continuationToken;
-  const expiredKeys = page.objects
-    .filter((object) => object.lastModified.getTime() < cutoff)
-    .map((object) => object.key);
+  for (const prefix of ["schools/", "profile-photos/"]) {
+    const page = await listerObjectsR2(
+      prefix,
+      orphanCleanupContinuationTokens.get(prefix),
+      100,
+    );
+    orphanCleanupContinuationTokens.set(prefix, page.continuationToken);
+    const expiredKeys = page.objects
+      .filter((object) => object.lastModified.getTime() < cutoff)
+      .map((object) => object.key);
 
-  for (const objectKey of expiredKeys) {
-    try {
-      const reservedForCleanup = await prisma.$transaction(
-        async (tx) => {
-          await tx.$executeRaw`
-            SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
-          `;
+    for (const objectKey of expiredKeys) {
+      try {
+        const reservedForCleanup = await prisma.$transaction(
+          async (tx) => {
+            await tx.$executeRaw`
+              SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
+            `;
 
-          const [document, attachment, elevePhoto, professeurPhoto, userPhoto] =
-            await Promise.all([
-              tx.document.findFirst({
-                where: { storageBackend: "R2", filePath: objectKey },
-                select: { id: true },
-              }),
-              tx.eleveAttachement.findFirst({
-                where: { objectKey },
-                select: { id: true },
-              }),
-              tx.eleve.findFirst({
-                where: { photoUrl: objectKey },
-                select: { id: true },
-              }),
-              tx.professeur.findFirst({
-                where: { photoUrl: objectKey },
-                select: { id: true },
-              }),
-              tx.user.findFirst({
-                where: { photoUrl: objectKey },
-                select: { id: true },
-              }),
-            ]);
-          if (
-            document ||
-            attachment ||
-            elevePhoto ||
-            professeurPhoto ||
-            userPhoto
-          ) {
-            return false;
-          }
+            const [document, attachment, elevePhoto, professeurPhoto, userPhoto] =
+              await Promise.all([
+                tx.document.findFirst({
+                  where: { storageBackend: "R2", filePath: objectKey },
+                  select: { id: true },
+                }),
+                tx.eleveAttachement.findFirst({
+                  where: { objectKey },
+                  select: { id: true },
+                }),
+                tx.eleve.findFirst({
+                  where: { photoUrl: objectKey },
+                  select: { id: true },
+                }),
+                tx.professeur.findFirst({
+                  where: { photoUrl: objectKey },
+                  select: { id: true },
+                }),
+                tx.user.findFirst({
+                  where: { photoUrl: objectKey },
+                  select: { id: true },
+                }),
+              ]);
+            if (
+              document ||
+              attachment ||
+              elevePhoto ||
+              professeurPhoto ||
+              userPhoto
+            ) {
+              return false;
+            }
 
-          await tx.r2OrphanCleanup.upsert({
-            where: { objectKey },
-            create: { objectKey },
-            update: {},
-          });
-          return true;
-        },
-        { maxWait: 10_000, timeout: 30_000 },
-      );
-      if (reservedForCleanup) await supprimerObject(objectKey);
-    } catch (error) {
-      console.error(`Nettoyage d'upload R2 échoué (${objectKey}):`, error);
+            await tx.r2OrphanCleanup.upsert({
+              where: { objectKey },
+              create: { objectKey },
+              update: {},
+            });
+            return true;
+          },
+          { maxWait: 10_000, timeout: 30_000 },
+        );
+        if (reservedForCleanup) await supprimerObject(objectKey);
+      } catch (error) {
+        console.error(`Nettoyage d'upload R2 échoué (${objectKey}):`, error);
+      }
     }
   }
 }

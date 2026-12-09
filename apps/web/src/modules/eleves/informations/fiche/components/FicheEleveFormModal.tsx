@@ -1,4 +1,10 @@
-import { useState, useEffect, type FormEvent, type ChangeEvent } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  type FormEvent,
+  type ChangeEvent,
+} from "react";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { useCreateEleve, useUpdateEleve } from "../hooks/useFicheEleve";
@@ -10,6 +16,7 @@ import type {
   CreateEleveInput,
 } from "@school-mgt/types";
 import PhotoUpload from "../../../../../components/PhotoUpload";
+import { useAuthStore } from "../../../../../store/authStore";
 
 // ═══════════════════════════════════════════════════════════════════
 // PROPS DU COMPOSANT
@@ -148,6 +155,16 @@ export default function FicheEleveFormModal({
   formKey,
 }: FicheEleveFormModalProps) {
   const isEditMode = !!eleve;
+  const user = useAuthStore((state) => state.user);
+  const photoSessionRef = useRef(0);
+  const photoSessionKey = `${isOpen}:${formKey ?? ""}:${eleve?.id ?? "new"}`;
+  const previousPhotoSessionKey = useRef(photoSessionKey);
+  if (previousPhotoSessionKey.current !== photoSessionKey) {
+    previousPhotoSessionKey.current = photoSessionKey;
+    photoSessionRef.current += 1;
+  }
+  const [photoUploadingSession, setPhotoUploadingSession] =
+    useState<number | null>(null);
 
   // Mutations
   const createMutation = useCreateEleve();
@@ -279,6 +296,8 @@ export default function FicheEleveFormModal({
       } else {
         await createMutation.mutateAsync(payload);
       }
+      photoSessionRef.current += 1;
+      setPhotoUploadingSession(null);
       onClose();
     } catch {
       // L'erreur est gérée par le hook
@@ -289,6 +308,8 @@ export default function FicheEleveFormModal({
   // Fermeture du modal
   // ─────────────────────────────────────────────────────────────────
   const handleClose = () => {
+    photoSessionRef.current += 1;
+    setPhotoUploadingSession(null);
     createMutation.reset();
     updateMutation.reset();
     onClose();
@@ -479,9 +500,23 @@ export default function FicheEleveFormModal({
             <PhotoUpload
               value={form.photoUrl}
               previewUrl={eleve?.photoUrl}
-              onChange={(url) =>
-                setForm((prev) => ({ ...prev, photoUrl: url }))
+              schoolId={
+                eleve?.schoolId ??
+                classes.find((classe) => classe.id === form.classeId)?.schoolId ??
+                user?.schoolId
               }
+              sessionId={photoSessionRef.current}
+              isSessionActive={(sessionId) =>
+                isOpen && sessionId === photoSessionRef.current
+              }
+              onChange={(url, sessionId) => {
+                if (!isOpen || sessionId !== photoSessionRef.current) return;
+                setForm((prev) => ({ ...prev, photoUrl: url }));
+              }}
+              onUploadingChange={(uploading, sessionId) => {
+                if (sessionId !== photoSessionRef.current) return;
+                setPhotoUploadingSession(uploading ? sessionId : null);
+              }}
             />
           </div>
 
@@ -823,7 +858,10 @@ export default function FicheEleveFormModal({
               type="button"
               onClick={handleClose}
               className="btn btn-ghost"
-              disabled={activeMutation.isPending}
+              disabled={
+                activeMutation.isPending ||
+                photoUploadingSession === photoSessionRef.current
+              }
             >
               Annuler
             </button>
