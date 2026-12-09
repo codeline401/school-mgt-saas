@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState, type ChangeEvent } from "react";
+﻿import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from "react";
 import toast from "react-hot-toast";
 import { api, getApiError } from "../lib/api";
 
@@ -41,10 +41,12 @@ export default function PhotoUpload({
   const uploadGenerationRef = useRef(0);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  sessionRef.current = sessionId;
-  sessionActiveRef.current = isSessionActive;
-  onChangeRef.current = onChange;
-  onUploadingChangeRef.current = onUploadingChange;
+  useLayoutEffect(() => {
+    sessionRef.current = sessionId;
+    sessionActiveRef.current = isSessionActive;
+    onChangeRef.current = onChange;
+    onUploadingChangeRef.current = onUploadingChange;
+  }, [sessionId, isSessionActive, onChange, onUploadingChange]);
 
   useEffect(() => {
     mountedRef.current = true;

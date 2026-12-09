@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, getApiError } from "../lib/api";
@@ -43,13 +43,16 @@ export default function CreateEleveModal({
 }: CreateEleveModalProps) {
   const modalRef = useRef<HTMLDialogElement>(null);
   const photoSessionRef = useRef(0);
+  const [photoSessionId, setPhotoSessionId] = useState(0);
   const previousOpenRef = useRef(isOpen);
   const queryClient = useQueryClient();
   const user = useAuthStore((s) => s.user);
-  if (previousOpenRef.current !== isOpen) {
+  useLayoutEffect(() => {
+    if (previousOpenRef.current === isOpen) return;
     previousOpenRef.current = isOpen;
     photoSessionRef.current += 1;
-  }
+    setPhotoSessionId(photoSessionRef.current);
+  }, [isOpen]);
 
   const [form, setForm] = useState<CreateEleveForm>({
     ...EMPTY_FORM,
@@ -104,6 +107,7 @@ export default function CreateEleveModal({
       toast.success("Eleve cree avec succes !");
       setForm({ ...EMPTY_FORM, classeId: defaultClasseId ?? "" });
       photoSessionRef.current += 1;
+      setPhotoSessionId(photoSessionRef.current);
       setPhotoUploadingSession(null);
       onClose();
     },
@@ -128,6 +132,7 @@ export default function CreateEleveModal({
   const handleClose = () => {
     if (createMutation.isPending) return;
     photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
     setPhotoUploadingSession(null);
     createMutation.reset();
     setForm({ ...EMPTY_FORM, classeId: defaultClasseId ?? "" });
@@ -236,7 +241,7 @@ export default function CreateEleveModal({
               classes.find((classe) => classe.id === form.classeId)?.schoolId ??
               user?.schoolId
             }
-            sessionId={photoSessionRef.current}
+            sessionId={photoSessionId}
             isSessionActive={(sessionId) =>
               isOpen && sessionId === photoSessionRef.current
             }
@@ -255,17 +260,17 @@ export default function CreateEleveModal({
               type="button"
               className="btn btn-ghost"
               onClick={handleClose}
-              disabled={
-                createMutation.isPending ||
-                photoUploadingSession === photoSessionRef.current
-              }
+              disabled={createMutation.isPending}
             >
               Annuler
             </button>
             <button
               type="submit"
               className="btn btn-primary"
-              disabled={createMutation.isPending}
+              disabled={
+                createMutation.isPending ||
+                photoUploadingSession === photoSessionId
+              }
             >
               {createMutation.isPending ? (
                 <span className="loading loading-spinner loading-sm" />

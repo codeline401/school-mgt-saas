@@ -1,6 +1,7 @@
 import {
   useState,
   useEffect,
+  useLayoutEffect,
   useRef,
   type FormEvent,
   type ChangeEvent,
@@ -157,12 +158,15 @@ export default function FicheEleveFormModal({
   const isEditMode = !!eleve;
   const user = useAuthStore((state) => state.user);
   const photoSessionRef = useRef(0);
+  const [photoSessionId, setPhotoSessionId] = useState(0);
   const photoSessionKey = `${isOpen}:${formKey ?? ""}:${eleve?.id ?? "new"}`;
   const previousPhotoSessionKey = useRef(photoSessionKey);
-  if (previousPhotoSessionKey.current !== photoSessionKey) {
+  useLayoutEffect(() => {
+    if (previousPhotoSessionKey.current === photoSessionKey) return;
     previousPhotoSessionKey.current = photoSessionKey;
     photoSessionRef.current += 1;
-  }
+    setPhotoSessionId(photoSessionRef.current);
+  }, [photoSessionKey]);
   const [photoUploadingSession, setPhotoUploadingSession] =
     useState<number | null>(null);
 
@@ -297,6 +301,7 @@ export default function FicheEleveFormModal({
         await createMutation.mutateAsync(payload);
       }
       photoSessionRef.current += 1;
+      setPhotoSessionId(photoSessionRef.current);
       setPhotoUploadingSession(null);
       onClose();
     } catch {
@@ -309,6 +314,7 @@ export default function FicheEleveFormModal({
   // ─────────────────────────────────────────────────────────────────
   const handleClose = () => {
     photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
     setPhotoUploadingSession(null);
     createMutation.reset();
     updateMutation.reset();
@@ -505,7 +511,7 @@ export default function FicheEleveFormModal({
                 classes.find((classe) => classe.id === form.classeId)?.schoolId ??
                 user?.schoolId
               }
-              sessionId={photoSessionRef.current}
+              sessionId={photoSessionId}
               isSessionActive={(sessionId) =>
                 isOpen && sessionId === photoSessionRef.current
               }
@@ -858,16 +864,16 @@ export default function FicheEleveFormModal({
               type="button"
               onClick={handleClose}
               className="btn btn-ghost"
-              disabled={
-                activeMutation.isPending ||
-                photoUploadingSession === photoSessionRef.current
-              }
+              disabled={activeMutation.isPending}
             >
               Annuler
             </button>
             <button
               type="submit"
-              disabled={activeMutation.isPending}
+              disabled={
+                activeMutation.isPending ||
+                photoUploadingSession === photoSessionId
+              }
               className="btn btn-primary"
             >
               {activeMutation.isPending ? (

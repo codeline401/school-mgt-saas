@@ -72,6 +72,7 @@ export default function ProfesseurProfilPage() {
   const queryClient = useQueryClient();
   const modalRef = useRef<HTMLDialogElement>(null);
   const photoSessionRef = useRef(0);
+  const [photoSessionId, setPhotoSessionId] = useState(0);
   const user = useAuthStore((s) => s.user);
 
   const canEdit = user?.role === "ADMIN" || user?.role === "SUDO_ADMIN";
@@ -149,6 +150,7 @@ export default function ProfesseurProfilPage() {
   const openModal = () => {
     if (!prof) return;
     photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
     setForm({
       nom: prof.nom ?? "",
       prenom: prof.prenom ?? "",
@@ -167,6 +169,7 @@ export default function ProfesseurProfilPage() {
 
   const closeModal = () => {
     photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
     setPhotoUploadingSession(null);
     modalRef.current?.close();
     updateMutation.reset();
@@ -667,7 +670,7 @@ export default function ProfesseurProfilPage() {
               value={form.photoUrl}
               previewUrl={prof?.photoUrl}
               schoolId={prof?.schoolId ?? user?.schoolId}
-              sessionId={photoSessionRef.current}
+              sessionId={photoSessionId}
               isSessionActive={(sessionId) =>
                 sessionId === photoSessionRef.current &&
                 Boolean(modalRef.current?.open)
@@ -769,7 +772,7 @@ export default function ProfesseurProfilPage() {
                 type="submit"
                 disabled={
                   updateMutation.isPending ||
-                  photoUploadingSession === photoSessionRef.current
+                  photoUploadingSession === photoSessionId
                 }
                 className="btn btn-primary"
               >

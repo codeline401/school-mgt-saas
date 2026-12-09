@@ -149,10 +149,7 @@ export const updateElevesProfil = async (req: Request, res: Response) => {
     }
 
     const updatedEleve = await prisma.$transaction(async (tx) => {
-      if (
-        validatedPhotoUrl &&
-        validatedPhotoUrl !== existingEleve.photoUrl
-      ) {
+      if (validatedPhotoUrl != null) {
         await verifierReservationPhotoProfil(tx, validatedPhotoUrl);
       }
 
@@ -513,10 +510,7 @@ export const updateProfesseurProfil = async (req: Request, res: Response) => {
     }
 
     const updatedProfesseur = await prisma.$transaction(async (tx) => {
-      if (
-        validatedPhotoUrl &&
-        validatedPhotoUrl !== existingProfesseur.photoUrl
-      ) {
+      if (validatedPhotoUrl != null) {
         await verifierReservationPhotoProfil(tx, validatedPhotoUrl);
       }
 

@@ -80,6 +80,7 @@ export default function EleveProfilPage() {
   const queryClient = useQueryClient();
   const modalRef = useRef<HTMLDialogElement>(null);
   const photoSessionRef = useRef(0);
+  const [photoSessionId, setPhotoSessionId] = useState(0);
   const user = useAuthStore((s) => s.user);
 
   // Seuls ADMIN et SUDO_ADMIN peuvent modifier ou supprimer un élève
@@ -132,6 +133,7 @@ export default function EleveProfilPage() {
   const openModalModif = () => {
     if (!eleve) return;
     photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
     setForm({
       nom: eleve.nom ?? "",
       prenom: eleve.prenom ?? "",
@@ -149,6 +151,7 @@ export default function EleveProfilPage() {
 
   const closeModal = () => {
     photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
     setPhotoUploadingSession(null);
     modalRef.current?.close();
     updateMutation.reset(); // efface l'état d'erreur précédent
@@ -543,7 +546,7 @@ export default function EleveProfilPage() {
               value={form.photoUrl}
               previewUrl={eleve?.photoUrl}
               schoolId={eleve?.schoolId ?? user?.schoolId}
-              sessionId={photoSessionRef.current}
+              sessionId={photoSessionId}
               isSessionActive={(sessionId) =>
                 sessionId === photoSessionRef.current &&
                 Boolean(modalRef.current?.open)
@@ -570,7 +573,7 @@ export default function EleveProfilPage() {
                 type="submit"
                 disabled={
                   updateMutation.isPending ||
-                  photoUploadingSession === photoSessionRef.current
+                  photoUploadingSession === photoSessionId
                 }
                 className="btn btn-primary"
               >

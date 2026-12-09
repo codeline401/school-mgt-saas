@@ -478,7 +478,7 @@ export class FicheEleveService {
       : undefined;
 
     const eleve = await prisma.$transaction(async (tx) => {
-      if (photoUrl && photoUrl !== existingEleve.photoUrl) {
+      if (photoUrl != null) {
         await verifierReservationPhotoProfil(tx, photoUrl);
       }
 
