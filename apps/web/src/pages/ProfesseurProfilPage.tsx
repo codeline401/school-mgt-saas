@@ -71,6 +71,8 @@ export default function ProfesseurProfilPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const modalRef = useRef<HTMLDialogElement>(null);
+  const photoSessionRef = useRef(0);
+  const [photoSessionId, setPhotoSessionId] = useState(0);
   const user = useAuthStore((s) => s.user);
 
   const canEdit = user?.role === "ADMIN" || user?.role === "SUDO_ADMIN";
@@ -119,6 +121,8 @@ export default function ProfesseurProfilPage() {
     classeIds: [],
     matieresIds: [],
   });
+  const [photoUploadingSession, setPhotoUploadingSession] =
+    useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<
     "profil" | "cahier-texte" | "quiz" | "emploi-du-temps" | "notes"
   >("profil");
@@ -145,6 +149,8 @@ export default function ProfesseurProfilPage() {
 
   const openModal = () => {
     if (!prof) return;
+    photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
     setForm({
       nom: prof.nom ?? "",
       prenom: prof.prenom ?? "",
@@ -153,7 +159,7 @@ export default function ProfesseurProfilPage() {
         : "",
       telephone: prof.telephone ?? "",
       adresse: prof.adresse ?? "",
-      photoUrl: prof.photoUrl ?? "",
+      photoUrl: prof.photoKey ?? prof.photoUrl ?? "",
       specialites: prof.specialites ?? "",
       classeIds: prof.classes.map((c) => c.id),
       matieresIds: prof.matieres.map((m) => m.id),
@@ -162,6 +168,9 @@ export default function ProfesseurProfilPage() {
   };
 
   const closeModal = () => {
+    photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
+    setPhotoUploadingSession(null);
     modalRef.current?.close();
     updateMutation.reset();
   };
@@ -174,7 +183,7 @@ export default function ProfesseurProfilPage() {
       if (f.dateNaissance) body.dateNaissance = f.dateNaissance;
       if (f.telephone.trim()) body.telephone = f.telephone.trim();
       if (f.adresse.trim()) body.adresse = f.adresse.trim();
-      if (f.photoUrl.trim()) body.photoUrl = f.photoUrl.trim();
+      body.photoUrl = f.photoUrl.trim() || null;
       if (f.specialites.trim()) body.specialites = f.specialites.trim();
       // Always send classeIds / matieresIds: empty array removes all
       body.classeIds = f.classeIds;
@@ -659,9 +668,21 @@ export default function ProfesseurProfilPage() {
             {/* Photo de profil */}
             <PhotoUpload
               value={form.photoUrl}
-              onChange={(url) =>
-                setForm((prev) => ({ ...prev, photoUrl: url }))
+              previewUrl={prof?.photoUrl}
+              schoolId={prof?.schoolId ?? user?.schoolId}
+              sessionId={photoSessionId}
+              isSessionActive={(sessionId) =>
+                sessionId === photoSessionRef.current &&
+                Boolean(modalRef.current?.open)
               }
+              onChange={(url, sessionId) => {
+                if (sessionId !== photoSessionRef.current) return;
+                setForm((prev) => ({ ...prev, photoUrl: url }));
+              }}
+              onUploadingChange={(uploading, sessionId) => {
+                if (sessionId !== photoSessionRef.current) return;
+                setPhotoUploadingSession(uploading ? sessionId : null);
+              }}
             />
 
             <fieldset className="fieldset">
@@ -749,7 +770,10 @@ export default function ProfesseurProfilPage() {
               </button>
               <button
                 type="submit"
-                disabled={updateMutation.isPending}
+                disabled={
+                  updateMutation.isPending ||
+                  photoUploadingSession === photoSessionId
+                }
                 className="btn btn-primary"
               >
                 {updateMutation.isPending ? (

@@ -1,4 +1,11 @@
-import { useState, useEffect, type FormEvent, type ChangeEvent } from "react";
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type FormEvent,
+  type ChangeEvent,
+} from "react";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { useCreateEleve, useUpdateEleve } from "../hooks/useFicheEleve";
@@ -10,6 +17,7 @@ import type {
   CreateEleveInput,
 } from "@school-mgt/types";
 import PhotoUpload from "../../../../../components/PhotoUpload";
+import { useAuthStore } from "../../../../../store/authStore";
 
 // ═══════════════════════════════════════════════════════════════════
 // PROPS DU COMPOSANT
@@ -33,7 +41,7 @@ const buildFormState = (eleve?: FicheEleveComplete): FormState => {
       : "",
     lieuNaissance: eleve.lieuNaissance || "",
     telephone: eleve.telephone || "",
-    photoUrl: eleve.photoUrl || "",
+    photoUrl: eleve.photoKey ?? eleve.photoUrl ?? "",
     nationalite: eleve.nationalite || "",
     classeId: eleve.classeId || "",
     ecoleOrigine: eleve.ecoleOrigine || "",
@@ -148,6 +156,19 @@ export default function FicheEleveFormModal({
   formKey,
 }: FicheEleveFormModalProps) {
   const isEditMode = !!eleve;
+  const user = useAuthStore((state) => state.user);
+  const photoSessionRef = useRef(0);
+  const [photoSessionId, setPhotoSessionId] = useState(0);
+  const photoSessionKey = `${isOpen}:${formKey ?? ""}:${eleve?.id ?? "new"}`;
+  const previousPhotoSessionKey = useRef(photoSessionKey);
+  useLayoutEffect(() => {
+    if (previousPhotoSessionKey.current === photoSessionKey) return;
+    previousPhotoSessionKey.current = photoSessionKey;
+    photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
+  }, [photoSessionKey]);
+  const [photoUploadingSession, setPhotoUploadingSession] =
+    useState<number | null>(null);
 
   // Mutations
   const createMutation = useCreateEleve();
@@ -279,6 +300,9 @@ export default function FicheEleveFormModal({
       } else {
         await createMutation.mutateAsync(payload);
       }
+      photoSessionRef.current += 1;
+      setPhotoSessionId(photoSessionRef.current);
+      setPhotoUploadingSession(null);
       onClose();
     } catch {
       // L'erreur est gérée par le hook
@@ -289,6 +313,9 @@ export default function FicheEleveFormModal({
   // Fermeture du modal
   // ─────────────────────────────────────────────────────────────────
   const handleClose = () => {
+    photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
+    setPhotoUploadingSession(null);
     createMutation.reset();
     updateMutation.reset();
     onClose();
@@ -478,9 +505,24 @@ export default function FicheEleveFormModal({
             <h4 className="font-semibold mb-4">Photo de profil</h4>
             <PhotoUpload
               value={form.photoUrl}
-              onChange={(url) =>
-                setForm((prev) => ({ ...prev, photoUrl: url }))
+              previewUrl={eleve?.photoUrl}
+              schoolId={
+                eleve?.schoolId ??
+                classes.find((classe) => classe.id === form.classeId)?.schoolId ??
+                user?.schoolId
               }
+              sessionId={photoSessionId}
+              isSessionActive={(sessionId) =>
+                isOpen && sessionId === photoSessionRef.current
+              }
+              onChange={(url, sessionId) => {
+                if (!isOpen || sessionId !== photoSessionRef.current) return;
+                setForm((prev) => ({ ...prev, photoUrl: url }));
+              }}
+              onUploadingChange={(uploading, sessionId) => {
+                if (sessionId !== photoSessionRef.current) return;
+                setPhotoUploadingSession(uploading ? sessionId : null);
+              }}
             />
           </div>
 
@@ -828,7 +870,10 @@ export default function FicheEleveFormModal({
             </button>
             <button
               type="submit"
-              disabled={activeMutation.isPending}
+              disabled={
+                activeMutation.isPending ||
+                photoUploadingSession === photoSessionId
+              }
               className="btn btn-primary"
             >
               {activeMutation.isPending ? (

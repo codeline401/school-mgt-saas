@@ -68,6 +68,7 @@ export interface EleveProfil extends BaseEntity {
     telephone?: string | null;
     adresse?: string | null;
     photoUrl?: string | null;
+    photoKey?: string | null;
     classeId?: string | null;
     parentId?: string | null;
     classe?: Classe | null;
@@ -111,6 +112,7 @@ export interface ProfesseurProfil extends BaseEntity {
     adresse?: string | null;
     dateNaissance?: string | null;
     photoUrl?: string | null;
+    photoKey?: string | null;
     specialites?: string | null;
     classes: Classe[];
     contrat: Contrat[];

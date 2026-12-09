@@ -79,6 +79,8 @@ export default function EleveProfilPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const modalRef = useRef<HTMLDialogElement>(null);
+  const photoSessionRef = useRef(0);
+  const [photoSessionId, setPhotoSessionId] = useState(0);
   const user = useAuthStore((s) => s.user);
 
   // Seuls ADMIN et SUDO_ADMIN peuvent modifier ou supprimer un élève
@@ -124,10 +126,14 @@ export default function EleveProfilPage() {
 
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showCreateParent, setShowCreateParent] = useState(false);
+  const [photoUploadingSession, setPhotoUploadingSession] =
+    useState<number | null>(null);
 
   // Pré-remplit le formulaire avec les données actuelles avant d'ouvrir le modal
   const openModalModif = () => {
     if (!eleve) return;
+    photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
     setForm({
       nom: eleve.nom ?? "",
       prenom: eleve.prenom ?? "",
@@ -136,7 +142,7 @@ export default function EleveProfilPage() {
         : "",
       telephone: eleve.telephone ?? "",
       adresse: eleve.adresse ?? "",
-      photoUrl: eleve.photoUrl ?? "",
+      photoUrl: eleve.photoKey ?? eleve.photoUrl ?? "",
       classeId: eleve.classeId ?? "",
       parentId: eleve.parentId ?? "",
     });
@@ -144,6 +150,9 @@ export default function EleveProfilPage() {
   };
 
   const closeModal = () => {
+    photoSessionRef.current += 1;
+    setPhotoSessionId(photoSessionRef.current);
+    setPhotoUploadingSession(null);
     modalRef.current?.close();
     updateMutation.reset(); // efface l'état d'erreur précédent
   };
@@ -160,7 +169,7 @@ export default function EleveProfilPage() {
       if (f.dateNaissance) body.dateNaissance = f.dateNaissance;
       if (f.telephone.trim()) body.telephone = f.telephone.trim();
       if (f.adresse.trim()) body.adresse = f.adresse.trim();
-      if (f.photoUrl.trim()) body.photoUrl = f.photoUrl.trim();
+      body.photoUrl = f.photoUrl.trim() || null;
       if (f.classeId) body.classeId = f.classeId;
       // parentId is nullable().optional() in the schema — explicit null removes the link
       body.parentId = f.parentId || null;
@@ -535,9 +544,21 @@ export default function EleveProfilPage() {
             {/* Photo de profil */}
             <PhotoUpload
               value={form.photoUrl}
-              onChange={(url) =>
-                setForm((prev) => ({ ...prev, photoUrl: url }))
+              previewUrl={eleve?.photoUrl}
+              schoolId={eleve?.schoolId ?? user?.schoolId}
+              sessionId={photoSessionId}
+              isSessionActive={(sessionId) =>
+                sessionId === photoSessionRef.current &&
+                Boolean(modalRef.current?.open)
               }
+              onChange={(url, sessionId) => {
+                if (sessionId !== photoSessionRef.current) return;
+                setForm((prev) => ({ ...prev, photoUrl: url }));
+              }}
+              onUploadingChange={(uploading, sessionId) => {
+                if (sessionId !== photoSessionRef.current) return;
+                setPhotoUploadingSession(uploading ? sessionId : null);
+              }}
             />
 
             <div className="modal-action">
@@ -550,7 +571,10 @@ export default function EleveProfilPage() {
               </button>
               <button
                 type="submit"
-                disabled={updateMutation.isPending}
+                disabled={
+                  updateMutation.isPending ||
+                  photoUploadingSession === photoSessionId
+                }
                 className="btn btn-primary"
               >
                 {updateMutation.isPending ? (

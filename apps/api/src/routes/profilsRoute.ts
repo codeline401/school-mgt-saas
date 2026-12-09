@@ -13,6 +13,7 @@ import {
   getProfEmploiDuTemps,
   createParent,
   createProfesseur,
+  createProfilePhotoUploadUrl,
 } from "../controllers/profilsController.js";
 
 const router = Router(); // Création d'un routeur Express
@@ -35,11 +36,7 @@ router.put(
 );
 
 // FICHE PARENTS
-router.get(
-  "/parents",
-  authorizeRoles(Role.ADMIN, Role.SUDO_ADMIN),
-  getParents,
-);
+router.get("/parents", authorizeRoles(Role.ADMIN, Role.SUDO_ADMIN), getParents);
 router.get(
   "/parents/:id",
   authorizeRoles(Role.ADMIN, Role.SUDO_ADMIN),
@@ -83,6 +80,12 @@ router.post(
   "/profs",
   authorizeRoles(Role.ADMIN, Role.SUDO_ADMIN),
   createProfesseur,
+);
+
+router.post(
+  "/photo-upload-url",
+  authorizeRoles(Role.ADMIN, Role.SUDO_ADMIN, Role.PROF),
+  createProfilePhotoUploadUrl,
 );
 
 export default router; // Export du routeur pour l'utiliser dans app.ts
