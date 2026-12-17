@@ -4,7 +4,7 @@ import { pdfGenerator } from "../lib/pdfGenerator.js";
 import { templateEngine } from "../lib/templateEngine.js";
 import type { BulletinTemplateConfig } from "@school-mgt/types";
 import { DEFAULT_BULLETIN_CONFIG } from "@school-mgt/types";
-import fs from "fs/promises";
+import { singatureToDataUrl } from "../services/singature.service.js";
 
 import { bulletinExportSchema } from "../schemas/bulletinExportSchema.js";
 import { releveExportSchema } from "../schemas/releveExportSchema.js";
@@ -126,17 +126,7 @@ function computeStudentAverages(
 }
 
 // FIX (typo) : singatureToDataUrl -> signatureToDataUrl, + version async
-async function signatureToDataUrl(
-  filePath: string,
-  mimeType: string,
-): Promise<string | null> {
-  try {
-    const buffer = await fs.readFile(filePath);
-    return `data:${mimeType};base64,${buffer.toString("base64")}`;
-  } catch {
-    return null;
-  }
-}
+// Removed local implementation, using imported signatureToDataUrl instead
 
 const schoolSelect = {
   select: {
@@ -338,14 +328,14 @@ export const exportController = {
 
       // FIX (typo + async) : signatureToDataUrl, awaited
       const signatureDirecteur = admin?.signature
-        ? await signatureToDataUrl(
+        ? await singatureToDataUrl(
             admin.signature.filePath,
             admin.signature.mimeType,
           )
         : null;
 
       const signatureProfPrincipal = profPrincipal?.user?.signature
-        ? await signatureToDataUrl(
+        ? await singatureToDataUrl(
             profPrincipal.user.signature.filePath,
             profPrincipal.user.signature.mimeType,
           )

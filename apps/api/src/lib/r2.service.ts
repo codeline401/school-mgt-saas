@@ -226,3 +226,56 @@ export async function supprimerObject(objectKey: string): Promise<void> {
     }),
   );
 }
+
+/**
+ * Envoie un buffer en tant qu'objet dans le bucket R2.
+ * @param objectKey La clé de l'objet à créer ou mettre à jour
+ * @param buffer Le contenu de l'objet sous forme de buffer
+ * @param mimeType Le type MIME de l'objet
+ * @throws Error si la clé d'objet est vide ou si l'envoi échoue
+ */
+export async function envoyerBufferR2(
+  objectKey: string,
+  buffer: Buffer,
+  mimeType: string,
+): Promise<void> {
+  if (!objectKey.trim()) {
+    throw new Error("La clé d'objet R2 est obligatoire");
+  }
+
+  await getR2Client().send(
+    new PutObjectCommand({
+      Bucket: getR2BucketName(), // Nom du bucket R2 où l'objet sera stocké
+      Key: objectKey,
+      Body: buffer,
+      ContentType: mimeType,
+      IfNoneMatch: "*", // Empêche l'écrasement d'un objet existant avec la même clé
+    }),
+  );
+}
+
+/**
+ * Lit le contenu d'un objet depuis le bucket R2.
+ * @param objectKey La clé de l'objet à lire
+ * @returns Le contenu de l'objet sous forme de buffer
+ * @throws Error si la clé d'objet est vide ou si l'objet ne contient aucune donnée
+ */
+export async function lireBufferR2(objectKey: string): Promise<Buffer> {
+  if (!objectKey.trim()) {
+    throw new Error("La clé d'objet R2 est obligatoire");
+  }
+
+  // Récupère l'objet depuis le bucket R2 et retourne son contenu sous forme de buffer
+  const result = await getR2Client().send(
+    new GetObjectCommand({
+      Bucket: getR2BucketName(),
+      Key: objectKey,
+    }),
+  );
+
+  if (!result.Body) {
+    throw new Error("L'objet R2 ne contient aucune donnée.");
+  }
+
+  return Buffer.from(await result.Body.transformToByteArray()); // Transforme le contenu de l'objet en buffer et le retourne
+}
