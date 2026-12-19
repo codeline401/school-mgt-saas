@@ -1,4 +1,6 @@
 import { Multer } from "multer";
+import fs from "node:fs/promises";
+import path from "node:path";
 import {
   envoyerBufferR2,
   lireBufferR2,
@@ -8,6 +10,7 @@ import { prisma } from "../lib/prisma.js";
 import { randomUUID } from "crypto";
 
 const R2_PREFIX = "r2://"; // Prefix used for R2 storage URLs
+const LOCAL_SIGNATURE_DIR = path.resolve(process.cwd(), "uploads/signatures");
 
 export class SignatureInvalideError extends Error {}
 
@@ -37,7 +40,9 @@ function nomDossierEcole(nom: string): string {
  * @throws SignatureInvalideError Si le fichier n'est pas une image PNG ou JPEG
  */
 function validerImage(file: Express.Multer.File): string {
-  const signaturePng = Buffer.from([0x89, 0x50, 0x4e, 0x0d, 0x0a, 0x1a, 0x0a]); // PNG file signature
+  const signaturePng = Buffer.from([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+  ]); // PNG file signature
 
   const isPng =
     file.mimetype === "image/png" &&
@@ -81,19 +86,38 @@ function extraireCleR2(filePath: string): string {
   return objectKey; // Return the extracted object key from the R2 URL
 }
 
+function cheminSignatureLocale(filePath: string): string {
+  const absolutePath = path.resolve(process.cwd(), filePath);
+  const relativePath = path.relative(LOCAL_SIGNATURE_DIR, absolutePath);
+
+  if (
+    !relativePath ||
+    relativePath === ".." ||
+    relativePath.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativePath)
+  ) {
+    throw new SignatureMigrationError("Chemin de signature locale invalide.");
+  }
+
+  return absolutePath;
+}
+
 /**
  * Nettoie le fichier R2 en le supprimant si c'est un chemin R2 valide
  * @param filePath Le chemin du fichier R2 à nettoyer
  * @returns Une promesse qui se résout lorsque l'objet R2 est supprimé ou si le chemin n'est pas un chemin R2 valide
  */
-async function nettoyerSingatureR2(filePath: string): Promise<void> {
-  if (!filePath.startsWith(R2_PREFIX)) {
-    return; // If the file path does not start with the R2 prefix, do nothing and return early
-  }
-
+async function nettoyerAncienneSignature(filePath: string): Promise<void> {
   try {
-    await supprimerObject(extraireCleR2(filePath)); // Attempt to delete the object from R2 using the extracted key
+    if (filePath.startsWith(R2_PREFIX)) {
+      await supprimerObject(extraireCleR2(filePath));
+    } else {
+      await fs.unlink(cheminSignatureLocale(filePath));
+    }
   } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+      return;
+    }
     console.error("Erreur lors de la suppression de l'objet R2 :", error); // Log the error if deletion fails
   }
 }
@@ -108,8 +132,9 @@ export async function singatureToDataUrl(
   filePath: string,
   mimeType: string,
 ): Promise<string> {
-  const objectKey = extraireCleR2(filePath); // Extract the object key from the R2 file path
-  const buffer = await lireBufferR2(objectKey); // Read the buffer from R2 using the extracted key
+  const buffer = filePath.startsWith(R2_PREFIX)
+    ? await lireBufferR2(extraireCleR2(filePath))
+    : await fs.readFile(cheminSignatureLocale(filePath));
 
   return `data:${mimeType};base64,${buffer.toString("base64")}`; // Convert the buffer to a base64-encoded data URL with the specified MIME type
 }
@@ -155,7 +180,6 @@ export async function enregistrerSignature(
   await envoyerBufferR2(objectKey, file.buffer, mimeType); // Upload the buffer to R2 with the specified MIME type
 
   let signature;
-
   try {
     signature = await prisma.$transaction(async (tx) => {
       if (ancienneSignature) {
@@ -175,18 +199,19 @@ export async function enregistrerSignature(
             "La signature a été modifiée simultanément. Réessayer.",
           );
         }
-      } else {
-        await tx.signature.create({
-          data: {
-            userId,
-            filePath: nouveauChemin,
-            mimeType,
-          },
-        });
+        return tx.signature.findUniqueOrThrow({ where: { userId } });
       }
+
+      return tx.signature.create({
+        data: {
+          userId,
+          filePath: nouveauChemin,
+          mimeType,
+        },
+      });
     });
   } catch (error) {
-    await nettoyerSingatureR2(nouveauChemin); // Clean up the uploaded signature from R2 in case of an error
+    await nettoyerAncienneSignature(nouveauChemin); // Clean up the uploaded signature from R2 in case of an error
 
     if (
       typeof error === "object" && // Check if the error is an object
@@ -201,6 +226,12 @@ export async function enregistrerSignature(
 
     throw error; // Rethrow the error if it's not a known conflict error
   }
+
+  if (ancienneSignature) {
+    await nettoyerAncienneSignature(ancienneSignature.filePath);
+  }
+
+  return signature;
 }
 
 export async function supprimerSignature(userId: string): Promise<boolean> {
@@ -223,6 +254,6 @@ export async function supprimerSignature(userId: string): Promise<boolean> {
     );
   }
 
-  await nettoyerSingatureR2(signature.filePath); // Clean up the signature from R2 after successful deletion
+  await nettoyerAncienneSignature(signature.filePath); // Clean up the signature after successful deletion
   return true; // Return true to indicate successful deletion
 }

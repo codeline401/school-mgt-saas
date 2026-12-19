@@ -125,8 +125,22 @@ function computeStudentAverages(
   return { moyenneGenerale, parMatiere };
 }
 
-// FIX (typo) : singatureToDataUrl -> signatureToDataUrl, + version async
-// Removed local implementation, using imported signatureToDataUrl instead
+async function signaturePourBulletin(
+  signature: { filePath: string; mimeType: string } | null | undefined,
+  role: string,
+): Promise<{ dataUrl: string | null; indisponible: boolean }> {
+  if (!signature) return { dataUrl: null, indisponible: false };
+
+  try {
+    return {
+      dataUrl: await singatureToDataUrl(signature.filePath, signature.mimeType),
+      indisponible: false,
+    };
+  } catch (error) {
+    console.error(`[EXPORT] Signature ${role} indisponible :`, error);
+    return { dataUrl: null, indisponible: true };
+  }
+}
 
 const schoolSelect = {
   select: {
@@ -326,20 +340,14 @@ export const exportController = {
       } | null;
       const profPrincipal = classeAvecPrincipal?.professeurPrincipal ?? null;
 
-      // FIX (typo + async) : signatureToDataUrl, awaited
-      const signatureDirecteur = admin?.signature
-        ? await singatureToDataUrl(
-            admin.signature.filePath,
-            admin.signature.mimeType,
-          )
-        : null;
-
-      const signatureProfPrincipal = profPrincipal?.user?.signature
-        ? await singatureToDataUrl(
-            profPrincipal.user.signature.filePath,
-            profPrincipal.user.signature.mimeType,
-          )
-        : null;
+      const [signatureDirecteurResult, signatureProfPrincipalResult] =
+        await Promise.all([
+          signaturePourBulletin(admin?.signature, "directeur"),
+          signaturePourBulletin(
+            profPrincipal?.user?.signature,
+            "professeur principal",
+          ),
+        ]);
 
       const config = await resolveTemplateConfig(classe.schoolId);
 
@@ -371,8 +379,11 @@ export const exportController = {
         dateGeneration: new Date().toISOString(),
         watermark: options.watermark,
         primaryColor: options.primaryColor ?? "#2563eb",
-        signatureDirecteur,
-        signatureProfPrincipal,
+        signatureDirecteur: signatureDirecteurResult.dataUrl,
+        signatureProfPrincipal: signatureProfPrincipalResult.dataUrl,
+        signatureDirecteurIndisponible: signatureDirecteurResult.indisponible,
+        signatureProfPrincipalIndisponible:
+          signatureProfPrincipalResult.indisponible,
       };
 
       const html = await templateEngine.compile(
