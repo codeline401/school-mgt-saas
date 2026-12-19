@@ -1,8 +1,6 @@
-import fs from "fs";
 import multer from "multer";
-import path from "path";
-import crypto from "crypto";
 import { Router } from "express";
+
 import { Role } from "../generated/prisma/enums.js";
 import { authenticate, authorizeRoles } from "../middlewares/authMiddleware.js";
 import {
@@ -11,38 +9,18 @@ import {
   getSignatureBase64,
   uploadSignature,
 } from "../controllers/signatureController.js";
-// MULTER config -------------------------------------
-
-const UPLOAD_DIR = "uploads/signatures";
-fs.mkdirSync(UPLOAD_DIR, { recursive: true }); // Crée le répertoire s'il n'existe pas
-
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
-  filename: (_req, file, cb) => {
-    const extension = path.extname(file.originalname).toLowerCase();
-    const uid = crypto.randomUUID();
-    cb(null, `sig-${Date.now()}-${uid}${extension}`);
-  },
-});
 
 const upload = multer({
-  storage,
-  limits: { fileSize: 2 * 1024 * 1024 }, // Limite à 2MB
-  fileFilter: (_req, file, cb) => {
-    const allowedTypes = ["image/png", "image/jpeg", "image/jpg"];
-    if (allowedTypes.includes(file.mimetype)) {
-      cb(null, true); // Accepte le fichier
-    } else {
-      cb(
-        new Error(
-          "Type de fichier non autorisé. Seules les images PNG et JPEG sont acceptées.",
-        ),
-      ); // Rejette le fichier
+  storage: multer.memoryStorage(), // Stocke les fichiers en mémoire plutôt que sur le disque pendant la requête
+  limits: { fileSize: 2 * 1024 * 1024 },
+  fileFilter: (_req, file, callback) => {
+    if (["image/png", "image/jpeg", "image/jpg"].includes(file.mimetype)) {
+      return callback(null, true);
     }
+
+    callback(new Error("Seules les images PNG et JPEG sont acceptées."));
   },
 });
-
-// ROUTES -------------------------------------
 
 const router = Router();
 

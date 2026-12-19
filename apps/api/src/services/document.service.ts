@@ -543,8 +543,14 @@ async function reclaimUnregisteredR2Uploads() {
               SELECT pg_advisory_xact_lock(hashtextextended(${objectKey}, 0))
             `;
 
-            const [document, attachment, elevePhoto, professeurPhoto, userPhoto] =
-              await Promise.all([
+            const [
+              document,
+              attachment,
+              elevePhoto,
+              professeurPhoto,
+              userPhoto,
+              signature,
+            ] = await Promise.all([
                 tx.document.findFirst({
                   where: { storageBackend: "R2", filePath: objectKey },
                   select: { id: true },
@@ -565,13 +571,18 @@ async function reclaimUnregisteredR2Uploads() {
                   where: { photoUrl: objectKey },
                   select: { id: true },
                 }),
+                tx.signature.findFirst({
+                  where: { filePath: `r2://${objectKey}` },
+                  select: { id: true },
+                }),
               ]);
             if (
               document ||
               attachment ||
               elevePhoto ||
               professeurPhoto ||
-              userPhoto
+              userPhoto ||
+              signature
             ) {
               return false;
             }
