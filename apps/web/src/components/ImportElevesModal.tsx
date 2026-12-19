@@ -27,6 +27,7 @@ import { Download, Upload, AlertTriangle, CheckCircle2 } from "lucide-react";
  * enrichie de son état de validation côté client.
  */
 interface ImportRow {
+  ligne: number;
   nom: string;
   prenom: string;
   /** Nom lisible de la classe (ex: "6ème A") — résolu en UUID côté backend */
@@ -67,6 +68,13 @@ const COLUMN_LABELS: Record<(typeof COLUMNS)[number], string> = {
   telephone: "Téléphone",
   adresse: "Adresse",
 };
+
+const normalizeHeader = (value: unknown) =>
+  String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
 
 // ─────────────────────────────────────────────────────────────────────────────
 export default function ImportElevesModal({ isOpen, onClose }: Props) {
@@ -159,6 +167,12 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Le fichier ne doit pas dépasser 5 Mo.");
+      e.target.value = "";
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (ev) => {
       try {
@@ -172,6 +186,26 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
           header: 1,
           defval: "",
         }) as unknown) as unknown[][];
+
+        const expectedHeaders = COLUMNS.map((column) =>
+          normalizeHeader(COLUMN_LABELS[column]),
+        );
+        const actualHeaders = (raw[0] ?? [])
+          .slice(0, COLUMNS.length)
+          .map(normalizeHeader);
+
+        if (
+          actualHeaders.length !== expectedHeaders.length ||
+          actualHeaders.some((header, index) => header !== expectedHeaders[index])
+        ) {
+          toast.error("Les colonnes ne correspondent pas au modèle téléchargé.");
+          return;
+        }
+
+        if (raw.length - 1 > 500) {
+          toast.error("Le fichier ne peut pas contenir plus de 500 élèves.");
+          return;
+        }
 
         // Un fichier valide contient au moins l'en-tête (ligne 0) + une ligne de données
         if (raw.length < 2) {
@@ -231,7 +265,17 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
             _error = `Classe "${classe}" inconnue`;
           }
 
-          parsed.push({ nom, prenom, classe, dateNaissance, telephone, adresse, _valid, _error });
+          parsed.push({
+            ligne: i + 1,
+            nom,
+            prenom,
+            classe,
+            dateNaissance,
+            telephone,
+            adresse,
+            _valid,
+            _error,
+          });
         }
 
         if (parsed.length === 0) {
@@ -253,7 +297,8 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
   const importMutation = useMutation({
     mutationFn: async (eleves: ImportRow[]) => {
       const { data } = await api.post<ImportResult>("/api/eleves/import", {
-        eleves: eleves.map(({ nom, prenom, classe, dateNaissance, telephone, adresse }) => ({
+        eleves: eleves.map(({ ligne, nom, prenom, classe, dateNaissance, telephone, adresse }) => ({
+          ligne,
           nom,
           prenom,
           classe,
@@ -267,6 +312,7 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
     onSuccess: (data) => {
       setResult(data);
       queryClient.invalidateQueries({ queryKey: ["eleves"] });
+      queryClient.invalidateQueries({ queryKey: ["fiche-eleves"] });
       if (data.errors.length === 0) {
         toast.success(`${data.created} élève(s) importé(s) avec succès !`);
       } else {
@@ -338,7 +384,7 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
           <p className="font-medium text-sm mb-2">Étape 2 — Importer le fichier rempli</p>
           <input
             type="file"
-            accept=".xlsx,.xls,.csv"
+            accept=".xlsx,.xls"
             className="file-input w-full"
             onChange={handleFile}
             disabled={importMutation.isPending || classesLoading || classes.length === 0}
@@ -376,7 +422,7 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
                 <tbody>
                   {rows.map((r, i) => (
                     <tr key={i} className={r._valid ? "" : "bg-error/10"}>
-                      <td className="text-base-content/40">{i + 2}</td>
+                      <td className="text-base-content/40">{r.ligne}</td>
                       <td>{r.nom}</td>
                       <td>{r.prenom}</td>
                       <td>{r.classe}</td>
@@ -457,12 +503,12 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
             {result ? "Fermer" : "Annuler"}
           </button>
 
-          {validRows.length > 0 && !result && (
+          {rows.length > 0 && !result && (
             <button
               type="button"
               className="btn btn-primary gap-2"
               disabled={importMutation.isPending}
-              onClick={() => importMutation.mutate(validRows)}
+              onClick={() => importMutation.mutate(rows)}
             >
               {importMutation.isPending ? (
                 <span className="loading loading-spinner loading-sm" />

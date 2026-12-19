@@ -80,7 +80,7 @@ app.set(
 );
 app.use(cors(corsOptions));
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-app.use(express.json()); // Middleware pour parser les requêtes JSON
+app.use(express.json({ limit: "1mb" })); // Limite adaptée aux imports JSON en lot
 
 app.use("/api/auth", authRoutes);
 app.use("/api/schools", schoolRoutes);
