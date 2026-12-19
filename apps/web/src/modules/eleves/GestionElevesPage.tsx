@@ -7,6 +7,7 @@ import {
   Calendar,
   CalendarClock,
   FileText,
+  FileSpreadsheet,
   GraduationCap,
   HeartPulse,
   School,
@@ -39,6 +40,8 @@ import { SanteSection } from "./vie-scolaire/sante/components/SanteSection";
 import { TransportCantineSection } from "./vie-scolaire/cantine-transport/components/TransportCantineSection";
 import { PiecesJointesSection } from "./dossiers/piecesjointes/components/PiecesJointesSection";
 import { AttestationsSection } from "./dossiers/attestations/components/AttestationSection";
+
+import ImportElevesModal from "../../components/ImportElevesModal";
 
 type MainTab =
   | "informations"
@@ -345,6 +348,9 @@ function GestionElevesPage() {
   const canManageAjournements =
     user?.role === "ADMIN" || user?.role === "SUDO_ADMIN";
 
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const canImport = user?.role === "ADMIN" || user?.role === "SUDO_ADMIN";
+
   return (
     <>
       <FicheEleveFormModal
@@ -368,10 +374,20 @@ function GestionElevesPage() {
           </div>
 
           <div className="flex gap-2">
-            <button className="btn btn-outline btn-sm gap-2">
+            {/* <button className="btn btn-outline btn-sm gap-2">
               <FileText size={16} />
               Exporter
-            </button>
+            </button> */}
+            {!eleveId && canImport && (
+              <button
+                type="button"
+                className="btn btn-outline btn-sm gap-2"
+                onClick={() => setIsImportOpen(true)}
+              >
+                <FileSpreadsheet size={16} />
+                Importer
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-primary btn-sm gap-2"
@@ -382,6 +398,10 @@ function GestionElevesPage() {
             </button>
           </div>
         </div>
+        <ImportElevesModal
+          isOpen={isImportOpen}
+          onClose={() => setIsImportOpen(false)}
+        />
 
         {activeSubTab === "informations" && (
           <div>
