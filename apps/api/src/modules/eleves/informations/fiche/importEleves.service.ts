@@ -23,6 +23,7 @@ const importRowSchema = z.object({
   nom: z.string().trim().min(2).max(100),
   prenom: z.string().trim().min(2).max(100),
   classe: z.string().trim().min(1).max(150),
+  classeId: z.string().uuid(),
   dateNaissance: z.union([z.literal(""), dateSchema]).optional(),
   telephone: z.string().trim().max(30).optional(),
   adresse: z.string().trim().max(150).optional(),
@@ -30,25 +31,15 @@ const importRowSchema = z.object({
 
 type ImportUser = { schoolId: string; role: string };
 
-function normalizeClassName(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim()
-    .replace(/\s+/g, " ")
-    .toLocaleLowerCase("fr");
-}
-
 function displayValue(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
-export async function importerEleves(
-  rows: unknown[],
-  user: ImportUser,
-) {
+export async function importerEleves(rows: unknown[], user: ImportUser) {
   if (rows.length === 0 || rows.length > MAX_IMPORT_ROWS) {
-    throw new Error(`L'import doit contenir entre 1 et ${MAX_IMPORT_ROWS} lignes.`);
+    throw new Error(
+      `L'import doit contenir entre 1 et ${MAX_IMPORT_ROWS} lignes.`,
+    );
   }
 
   const classes = await prisma.classe.findMany({
@@ -56,10 +47,9 @@ export async function importerEleves(
     select: { id: true, nom: true },
   });
 
-  const classesByName = new Map<string, typeof classes>();
+  const classesById = new Map<string, (typeof classes)[number]>();
   for (const classe of classes) {
-    const key = normalizeClassName(classe.nom);
-    classesByName.set(key, [...(classesByName.get(key) ?? []), classe]);
+    classesById.set(classe.id, classe);
   }
 
   let created = 0;
@@ -92,23 +82,17 @@ export async function importerEleves(
     }
 
     const row = parsedRow.data;
-    const matchingClasses =
-      classesByName.get(normalizeClassName(row.classe)) ?? [];
-
-    if (matchingClasses.length === 0) {
-      fail(`Classe « ${row.classe} » inconnue dans cette école.`);
-      continue;
-    }
-
-    if (matchingClasses.length > 1) {
-      fail(`Plusieurs classes portent le nom « ${row.classe} ».`);
+    if (!classesById.has(row.classeId)) {
+      fail(
+        `La classe « ${row.classe} » n'est plus disponible dans cette école.`,
+      );
       continue;
     }
 
     const payload = createEleveSchema.safeParse({
       nom: row.nom,
       prenom: row.prenom,
-      classeId: matchingClasses[0]!.id,
+      classeId: row.classeId,
       dateNaissance: row.dateNaissance || undefined,
       telephone: row.telephone || undefined,
       adresse: row.adresse ? { logement: row.adresse } : undefined,
@@ -123,7 +107,10 @@ export async function importerEleves(
       await FicheEleveService.createFicheEleve(payload.data, user);
       created += 1;
     } catch (error) {
-      fail(error instanceof Error ? error.message : "Erreur de création.");
+      console.error(`[IMPORT ELEVE] Échec ligne ${ligne}:`, error);
+      fail(
+        "Erreur serveur lors de la création. Réessayez ou contactez le support.",
+      );
     }
   }
 

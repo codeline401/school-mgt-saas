@@ -36,10 +36,7 @@ export async function importElevesController(req: Request, res: Response) {
   } catch (error) {
     console.error("Erreur lors de l'import des élèves :", error);
     return res.status(500).json({
-      message:
-        error instanceof Error
-          ? error.message
-          : "Erreur serveur lors de l'import.",
+      message: "Erreur serveur lors de l'import.",
     });
   }
 }

@@ -4,8 +4,8 @@
  * Flux utilisateur :
  *  1. Télécharger le modèle (.xlsx) généré dynamiquement avec les classes de l'école.
  *  2. Remplir le fichier et l'uploader.
- *  3. Prévisualiser les lignes parsées (validation côté client : classe connue, champs requis).
- *  4. Confirmer → envoi vers POST /api/eleves/import → affichage du bilan.
+ *  3. Prévisualiser les lignes parsées et leurs erreurs détectables localement.
+ *  4. Confirmer → soumission de toutes les lignes à l'API et affichage du bilan.
  *
  * Dépendances :
  *  - SheetJS (xlsx) pour la génération et le parsing du fichier Excel.
@@ -30,8 +30,9 @@ interface ImportRow {
   ligne: number;
   nom: string;
   prenom: string;
-  /** Nom lisible de la classe (ex: "6ème A") — résolu en UUID côté backend */
+  /** Libellé affiché du groupe sélectionné dans le modèle */
   classe: string;
+  classeId: string;
   dateNaissance: string; // format YYYY-MM-DD ou vide
   telephone: string;
   adresse: string;
@@ -57,7 +58,14 @@ interface Props {
 }
 
 // ─── Colonnes du fichier Excel (ordre des colonnes dans le .xlsx) ─────────────
-const COLUMNS = ["nom", "prenom", "classe", "dateNaissance", "telephone", "adresse"] as const;
+const COLUMNS = [
+  "nom",
+  "prenom",
+  "classe",
+  "dateNaissance",
+  "telephone",
+  "adresse",
+] as const;
 
 /** Labels affichés dans la première ligne (en-tête) du fichier généré */
 const COLUMN_LABELS: Record<(typeof COLUMNS)[number], string> = {
@@ -76,9 +84,18 @@ const normalizeHeader = (value: unknown) =>
     .trim()
     .toLowerCase();
 
+const normalizeClassName = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase("fr");
+
 // ─────────────────────────────────────────────────────────────────────────────
 export default function ImportElevesModal({ isOpen, onClose }: Props) {
   const modalRef = useRef<HTMLDialogElement>(null);
+  const parseGeneration = useRef(0);
   const queryClient = useQueryClient();
 
   const [rows, setRows] = useState<ImportRow[]>([]);
@@ -159,13 +176,16 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
    *  2. Parsing SheetJS avec `cellDates: true` pour convertir les dates Excel.
    *  3. Itération sur les lignes (skip ligne 0 = en-tête).
    *  4. Validation côté client de chaque ligne (nom, prénom, classe connue).
-   *  5. Les lignes invalides sont conservées dans `rows` mais marquées `_valid: false`
-   *     → elles s'affichent en rouge dans l'aperçu et sont exclues de l'envoi.
+   *  5. Les lignes invalides restent visibles dans l'aperçu ; l'API valide le lot
+   *     complet avant de décider quelles lignes peuvent être créées.
    */
   const handleFile = (e: ChangeEvent<HTMLInputElement>) => {
-    setResult(null); // Réinitialise un éventuel résultat précédent
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const generation = ++parseGeneration.current;
+    setRows([]);
+    setResult(null);
 
     if (file.size > 5 * 1024 * 1024) {
       toast.error("Le fichier ne doit pas dépasser 5 Mo.");
@@ -176,16 +196,19 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
     const reader = new FileReader();
     reader.onload = (ev) => {
       try {
+        if (generation !== parseGeneration.current) return;
         const data = new Uint8Array(ev.target?.result as ArrayBuffer);
         // cellDates: true → SheetJS convertit les cellules date Excel en objets Date JS
         const wb = XLSX.read(data, { type: "array", cellDates: true });
         // On traite uniquement la première feuille du classeur
         const ws = wb.Sheets[wb.SheetNames[0]!]!;
+        const worksheetRange = XLSX.utils.decode_range(ws["!ref"] ?? "A1");
         // header: 1 → retourne un tableau de tableaux (pas d'objet avec clés)
-        const raw = (XLSX.utils.sheet_to_json(ws, {
+        const raw = XLSX.utils.sheet_to_json(ws, {
           header: 1,
           defval: "",
-        }) as unknown) as unknown[][];
+          blankrows: true,
+        }) as unknown as unknown[][];
 
         const expectedHeaders = COLUMNS.map((column) =>
           normalizeHeader(COLUMN_LABELS[column]),
@@ -196,25 +219,24 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
 
         if (
           actualHeaders.length !== expectedHeaders.length ||
-          actualHeaders.some((header, index) => header !== expectedHeaders[index])
+          actualHeaders.some(
+            (header, index) => header !== expectedHeaders[index],
+          )
         ) {
-          toast.error("Les colonnes ne correspondent pas au modèle téléchargé.");
+          toast.error(
+            "Les colonnes ne correspondent pas au modèle téléchargé.",
+          );
           return;
         }
 
-        if (raw.length - 1 > 500) {
-          toast.error("Le fichier ne peut pas contenir plus de 500 élèves.");
-          return;
+        const classesByName = new Map<string, Classe[]>();
+        for (const availableClass of classes) {
+          const key = normalizeClassName(availableClass.nom);
+          classesByName.set(key, [
+            ...(classesByName.get(key) ?? []),
+            availableClass,
+          ]);
         }
-
-        // Un fichier valide contient au moins l'en-tête (ligne 0) + une ligne de données
-        if (raw.length < 2) {
-          toast.error("Le fichier est vide ou ne contient pas de données.");
-          return;
-        }
-
-        // Ensemble des noms de classes connus (insensible à la casse) pour validation rapide
-        const classNames = new Set(classes.map((c) => c.nom.toLowerCase().trim()));
 
         const parsed: ImportRow[] = [];
 
@@ -224,6 +246,7 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
           const nom = String(r[0] ?? "").trim();
           const prenom = String(r[1] ?? "").trim();
           const classe = String(r[2] ?? "").trim();
+          let classeId = "";
 
           // dateNaissance : SheetJS renvoie un objet Date si cellDates:true,
           // sinon une string (ex: "2010-05-20") selon la saisie utilisateur
@@ -259,23 +282,43 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
           } else if (!classe) {
             _valid = false;
             _error = "Classe manquante";
-          } else if (!classNames.has(classe.toLowerCase())) {
-            // La classe ne correspond à aucune classe de l'école
+          } else {
+            const matches = classesByName.get(normalizeClassName(classe)) ?? [];
+            if (matches.length === 1) {
+              classeId = matches[0]!.id;
+            } else if (matches.length === 0) {
+              _valid = false;
+              _error = `Classe "${classe}" inconnue`;
+            } else {
+              _valid = false;
+              _error = `Plusieurs classes correspondent à "${classe}"`;
+            }
+          }
+
+          if (!_valid && !_error) {
             _valid = false;
-            _error = `Classe "${classe}" inconnue`;
+            _error = "Ligne invalide";
           }
 
           parsed.push({
-            ligne: i + 1,
+            ligne: worksheetRange.s.r + i + 1,
             nom,
             prenom,
             classe,
+            classeId,
             dateNaissance,
             telephone,
             adresse,
             _valid,
             _error,
           });
+        }
+
+        if (generation !== parseGeneration.current) return;
+
+        if (parsed.length > 500) {
+          toast.error("Le fichier ne peut pas contenir plus de 500 élèves.");
+          return;
         }
 
         if (parsed.length === 0) {
@@ -285,6 +328,12 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
 
         setRows(parsed);
       } catch {
+        if (generation !== parseGeneration.current) return;
+        toast.error("Impossible de lire le fichier Excel.");
+      }
+    };
+    reader.onerror = () => {
+      if (generation === parseGeneration.current) {
         toast.error("Impossible de lire le fichier Excel.");
       }
     };
@@ -297,15 +346,27 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
   const importMutation = useMutation({
     mutationFn: async (eleves: ImportRow[]) => {
       const { data } = await api.post<ImportResult>("/api/eleves/import", {
-        eleves: eleves.map(({ ligne, nom, prenom, classe, dateNaissance, telephone, adresse }) => ({
-          ligne,
-          nom,
-          prenom,
-          classe,
-          dateNaissance: dateNaissance || undefined,
-          telephone: telephone || undefined,
-          adresse: adresse || undefined,
-        })),
+        eleves: eleves.map(
+          ({
+            ligne,
+            nom,
+            prenom,
+            classe,
+            classeId,
+            dateNaissance,
+            telephone,
+            adresse,
+          }) => ({
+            ligne,
+            nom,
+            prenom,
+            classe,
+            classeId,
+            dateNaissance: dateNaissance || undefined,
+            telephone: telephone || undefined,
+            adresse: adresse || undefined,
+          }),
+        ),
       });
       return data;
     },
@@ -342,7 +403,9 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
       ref={modalRef}
       className="modal"
       // Intercepte Esc / clic backdrop AVANT la fermeture native
-      onCancel={(e) => { if (importMutation.isPending) e.preventDefault(); }}
+      onCancel={(e) => {
+        if (importMutation.isPending) e.preventDefault();
+      }}
       // Si la fermeture native a quand même eu lieu (ex: .close() externe),
       // on force la ré-ouverture le temps que l'import se termine
       onClose={() => {
@@ -354,7 +417,9 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
       }}
     >
       <div className="modal-box w-11/12 max-w-4xl">
-        <h3 className="font-bold text-lg mb-1">Importer des élèves depuis Excel</h3>
+        <h3 className="font-bold text-lg mb-1">
+          Importer des élèves depuis Excel
+        </h3>
         <p className="text-base-content/60 text-sm mb-5">
           Téléchargez le modèle, remplissez-le, puis importez-le.
         </p>
@@ -362,7 +427,9 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
         {/* ── Étape 1 : télécharger le canevas ── */}
         <div className="flex items-center gap-3 p-4 bg-base-200 rounded-lg mb-5">
           <div className="flex-1">
-            <p className="font-medium text-sm">Étape 1 — Télécharger le modèle</p>
+            <p className="font-medium text-sm">
+              Étape 1 — Télécharger le modèle
+            </p>
             <p className="text-xs text-base-content/50">
               Le fichier contient les colonnes requises et la liste des{" "}
               {classes.length} classe(s) disponibles.
@@ -381,13 +448,17 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
 
         {/* ── Étape 2 : uploader le fichier rempli ── */}
         <div className="mb-5">
-          <p className="font-medium text-sm mb-2">Étape 2 — Importer le fichier rempli</p>
+          <p className="font-medium text-sm mb-2">
+            Étape 2 — Importer le fichier rempli
+          </p>
           <input
             type="file"
             accept=".xlsx,.xls"
             className="file-input w-full"
             onChange={handleFile}
-            disabled={importMutation.isPending || classesLoading || classes.length === 0}
+            disabled={
+              importMutation.isPending || classesLoading || classes.length === 0
+            }
           />
         </div>
 
@@ -399,9 +470,13 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
                 Aperçu — {rows.length} ligne(s) détectée(s)
               </p>
               <div className="flex gap-2 text-xs">
-                <span className="badge badge-success badge-sm">{validRows.length} valides</span>
+                <span className="badge badge-success badge-sm">
+                  {validRows.length} valides
+                </span>
                 {invalidRows.length > 0 && (
-                  <span className="badge badge-error badge-sm">{invalidRows.length} erreurs</span>
+                  <span className="badge badge-error badge-sm">
+                    {invalidRows.length} erreurs
+                  </span>
                 )}
               </div>
             </div>
@@ -446,7 +521,8 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
 
             {invalidRows.length > 0 && (
               <p className="text-xs text-base-content/50 mt-1">
-                Les lignes en erreur seront ignorées lors de l'import.
+                Toutes les lignes seront envoyées. Le serveur validera chaque
+                ligne et indiquera celles qu'il ne peut pas importer.
               </p>
             )}
           </div>
@@ -515,7 +591,7 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
               ) : (
                 <>
                   <Upload size={14} />
-                  Importer {validRows.length} élève(s)
+                  Vérifier et importer {rows.length} élève(s)
                 </>
               )}
             </button>
@@ -524,7 +600,9 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
       </div>
 
       <form method="dialog" className="modal-backdrop">
-        <button type="submit" onClick={handleClose}>Fermer</button>
+        <button type="submit" onClick={handleClose}>
+          Fermer
+        </button>
       </form>
     </dialog>
   );
