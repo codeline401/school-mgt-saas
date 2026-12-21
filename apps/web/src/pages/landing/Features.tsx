@@ -1,45 +1,61 @@
-import { Zap, ShieldCheck, BarChart3 } from "lucide-react";
+import {
+  BookOpen,
+  Container,
+  Landmark,
+  MessageSquare,
+  Users,
+} from "lucide-react";
 
 const features = [
   {
-    icon: Zap,
-    title: "Gain de temps",
-    text: "Automatisez inscriptions, bulletins et relances de paiement pour vous concentrer sur l'essentiel.",
+    icon: Users,
+    title: "Élèves et classes",
+    text: "Retrouvez les dossiers des élèves et organisez les classes au même endroit.",
   },
   {
-    icon: ShieldCheck,
-    title: "Données sécurisées",
-    text: "Accès par rôles, sauvegardes régulières et protection des informations des élèves et des familles.",
+    icon: BookOpen,
+    title: "Suivi pédagogique",
+    text: "Consultez les notes, les examens et le cahier de texte de votre établissement.",
   },
   {
-    icon: BarChart3,
-    title: "Pilotage en temps réel",
-    text: "Tableaux de bord clairs sur les effectifs, les résultats et la trésorerie de votre établissement.",
+    icon: MessageSquare,
+    title: "Communication",
+    text: "Partagez les informations et les documents avec votre communauté scolaire.",
+  },
+  {
+    icon: Container,
+    title: "Logistique",
+    text: "Gérez le matériel, les salles et les ressources de votre établissement de manière efficace.",
+  },
+  {
+    icon: Landmark,
+    title: "Finance",
+    text: "Suivez les budgets, les paiements et les finances de votre établissement de manière transparente.",
   },
 ];
 
-// Grille de 3 avantages clés
 export default function Features() {
   return (
-    <section id="fonctionnalites" className="scroll-mt-16 bg-white py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Pourquoi nous choisir ?</h2>
-          <p className="mt-4 text-slate-600">Tout ce qu'il faut pour moderniser la gestion de votre école.</p>
-        </div>
+    <section id="fonctionnalites" className="scroll-mt-6 bg-white">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+        <p className="text-sm font-semibold uppercase text-emerald-700">
+          Au quotidien
+        </p>
+        <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">
+          L’essentiel pour votre école
+        </h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-neutral-600">
+          Les informations de votre établissement, accessibles à votre équipe
+          selon ses besoins.
+        </p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-8 border-t border-neutral-200 pt-8 md:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
-            <div
-              key={title}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
-                <Icon size={24} />
-              </span>
-              <h3 className="mt-5 text-lg font-semibold text-slate-900">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
-            </div>
+            <article key={title}>
+              <Icon size={24} className="text-emerald-700" aria-hidden="true" />
+              <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+              <p className="mt-2 leading-relaxed text-neutral-600">{text}</p>
+            </article>
           ))}
         </div>
       </div>

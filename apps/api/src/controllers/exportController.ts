@@ -4,7 +4,7 @@ import { pdfGenerator } from "../lib/pdfGenerator.js";
 import { templateEngine } from "../lib/templateEngine.js";
 import type { BulletinTemplateConfig } from "@school-mgt/types";
 import { DEFAULT_BULLETIN_CONFIG } from "@school-mgt/types";
-import fs from "fs/promises";
+import { singatureToDataUrl } from "../services/singature.service.js";
 
 import { bulletinExportSchema } from "../schemas/bulletinExportSchema.js";
 import { releveExportSchema } from "../schemas/releveExportSchema.js";
@@ -125,16 +125,20 @@ function computeStudentAverages(
   return { moyenneGenerale, parMatiere };
 }
 
-// FIX (typo) : singatureToDataUrl -> signatureToDataUrl, + version async
-async function signatureToDataUrl(
-  filePath: string,
-  mimeType: string,
-): Promise<string | null> {
+async function signaturePourBulletin(
+  signature: { filePath: string; mimeType: string } | null | undefined,
+  role: string,
+): Promise<{ dataUrl: string | null; indisponible: boolean }> {
+  if (!signature) return { dataUrl: null, indisponible: false };
+
   try {
-    const buffer = await fs.readFile(filePath);
-    return `data:${mimeType};base64,${buffer.toString("base64")}`;
-  } catch {
-    return null;
+    return {
+      dataUrl: await singatureToDataUrl(signature.filePath, signature.mimeType),
+      indisponible: false,
+    };
+  } catch (error) {
+    console.error(`[EXPORT] Signature ${role} indisponible :`, error);
+    return { dataUrl: null, indisponible: true };
   }
 }
 
@@ -336,20 +340,14 @@ export const exportController = {
       } | null;
       const profPrincipal = classeAvecPrincipal?.professeurPrincipal ?? null;
 
-      // FIX (typo + async) : signatureToDataUrl, awaited
-      const signatureDirecteur = admin?.signature
-        ? await signatureToDataUrl(
-            admin.signature.filePath,
-            admin.signature.mimeType,
-          )
-        : null;
-
-      const signatureProfPrincipal = profPrincipal?.user?.signature
-        ? await signatureToDataUrl(
-            profPrincipal.user.signature.filePath,
-            profPrincipal.user.signature.mimeType,
-          )
-        : null;
+      const [signatureDirecteurResult, signatureProfPrincipalResult] =
+        await Promise.all([
+          signaturePourBulletin(admin?.signature, "directeur"),
+          signaturePourBulletin(
+            profPrincipal?.user?.signature,
+            "professeur principal",
+          ),
+        ]);
 
       const config = await resolveTemplateConfig(classe.schoolId);
 
@@ -381,8 +379,11 @@ export const exportController = {
         dateGeneration: new Date().toISOString(),
         watermark: options.watermark,
         primaryColor: options.primaryColor ?? "#2563eb",
-        signatureDirecteur,
-        signatureProfPrincipal,
+        signatureDirecteur: signatureDirecteurResult.dataUrl,
+        signatureProfPrincipal: signatureProfPrincipalResult.dataUrl,
+        signatureDirecteurIndisponible: signatureDirecteurResult.indisponible,
+        signatureProfPrincipalIndisponible:
+          signatureProfPrincipalResult.indisponible,
       };
 
       const html = await templateEngine.compile(

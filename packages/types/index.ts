@@ -711,6 +711,8 @@ export interface BulletinData {
   primaryColor: string;
   signatureDirecteur: string | null; // base64 de la signature du directeur
   signatureProfPrincipal: string | null; // base64 de la signature du prof principal
+  signatureDirecteurIndisponible?: boolean;
+  signatureProfPrincipalIndisponible?: boolean;
 }
 
 export interface ReleveEvaluation {
