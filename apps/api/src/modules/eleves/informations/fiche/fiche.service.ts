@@ -287,6 +287,7 @@ export class FicheEleveService {
     const eleve = await prisma.$transaction(async (tx) => {
       if (photoUrl) await verifierReservationPhotoProfil(tx, photoUrl);
 
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`eleve-matricule:${targetSchoolId}`}, 0))`;
       const lastEleve = await tx.eleve.findFirst({
         where: { schoolId: targetSchoolId },
         orderBy: { matricule: "desc" },

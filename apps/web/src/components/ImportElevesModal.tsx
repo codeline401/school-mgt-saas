@@ -157,8 +157,8 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
     // Feuille secondaire listant toutes les classes disponibles
     // → aide l'utilisateur à saisir le bon nom de classe (copier-coller)
     const wsClasses = XLSX.utils.aoa_to_sheet([
-      ["Classes disponibles"],
-      ...classes.map((c) => [c.nom]),
+      ["Classes disponibles", "Identifiant"],
+      ...classes.map((c) => [c.nom, c.id]),
     ]);
     XLSX.utils.book_append_sheet(wb, ws, "Élèves");
     XLSX.utils.book_append_sheet(wb, wsClasses, "Classes");
@@ -229,13 +229,27 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
           return;
         }
 
-        const classesByName = new Map<string, Classe[]>();
-        for (const availableClass of classes) {
-          const key = normalizeClassName(availableClass.nom);
-          classesByName.set(key, [
-            ...(classesByName.get(key) ?? []),
-            availableClass,
-          ]);
+        const classSheet = wb.Sheets["Classes"];
+        const classRows = classSheet
+          ? (XLSX.utils.sheet_to_json(classSheet, {
+              header: 1,
+              defval: "",
+            }) as unknown[][])
+          : [];
+        if (
+          classRows[0]?.[0] !== "Classes disponibles" ||
+          classRows[0]?.[1] !== "Identifiant"
+        ) {
+          toast.error("Téléchargez un nouveau modèle contenant les identifiants des classes.");
+          return;
+        }
+        const classesByName = new Map<string, string[]>();
+        for (const classRow of classRows.slice(1)) {
+          const name = String(classRow[0] ?? "").trim();
+          const id = String(classRow[1] ?? "").trim();
+          if (!name || !id) continue;
+          const key = normalizeClassName(name);
+          classesByName.set(key, [...(classesByName.get(key) ?? []), id]);
         }
 
         const parsed: ImportRow[] = [];
@@ -284,8 +298,11 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
             _error = "Classe manquante";
           } else {
             const matches = classesByName.get(normalizeClassName(classe)) ?? [];
-            if (matches.length === 1) {
-              classeId = matches[0]!.id;
+            if (matches.length === 1 && classes.some((item) => item.id === matches[0])) {
+              classeId = matches[0]!;
+            } else if (matches.length === 1) {
+              _valid = false;
+              _error = `Classe "${classe}" supprimée ou indisponible`;
             } else if (matches.length === 0) {
               _valid = false;
               _error = `Classe "${classe}" inconnue`;
@@ -392,6 +409,7 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
 
   const handleClose = () => {
     if (importMutation.isPending) return;
+    parseGeneration.current++;
     setRows([]);
     setResult(null);
     onClose();

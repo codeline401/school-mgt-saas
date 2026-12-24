@@ -379,6 +379,9 @@ export const deleteClasse = async (req: Request, res: Response) => {
       classe: existingClasse,
     });
   } catch (err) {
+    if ((err as { code?: string }).code === "P2003") {
+      return res.status(409).json({ error: "Impossible de supprimer une classe encore utilisée." });
+    }
     console.error("Erreur lors de la suppression de la classe :", err);
     res
       .status(500)

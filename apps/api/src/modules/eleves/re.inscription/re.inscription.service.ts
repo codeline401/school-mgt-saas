@@ -35,23 +35,24 @@ export class InscriptionService {
       throw new Error("INVALID_CLASSE_SCHOOL_MISMATCH");
     }
 
-    const dernierEleve = await prisma.eleve.findFirst({
-      where: { schoolId: targetSchoolId },
-      orderBy: { matricule: "desc" },
-      select: { matricule: true },
-    });
+    return await prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`eleve-matricule:${targetSchoolId}`}, 0))`;
+      const dernierEleve = await tx.eleve.findFirst({
+        where: { schoolId: targetSchoolId },
+        orderBy: { matricule: "desc" },
+        select: { matricule: true },
+      });
 
-    const prochainMatricule = (dernierEleve?.matricule ?? 0) + 1;
-
-    return await prisma.eleve.create({
-      data: {
-        matricule: prochainMatricule,
-        nom: data.nom,
-        prenom: data.prenom,
-        dateNaissance: data.dateNaissance ? new Date(data.dateNaissance) : null,
-        classeId: data.classeId,
-        schoolId: targetSchoolId,
-      },
+      return tx.eleve.create({
+        data: {
+          matricule: (dernierEleve?.matricule ?? 0) + 1,
+          nom: data.nom,
+          prenom: data.prenom,
+          dateNaissance: data.dateNaissance ? new Date(data.dateNaissance) : null,
+          classeId: data.classeId,
+          schoolId: targetSchoolId,
+        },
+      });
     });
   }
 

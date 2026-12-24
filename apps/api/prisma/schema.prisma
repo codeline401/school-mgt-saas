@@ -1858,7 +1858,7 @@ model Eleve {
 
   // Classe actuelle (optionnelle si l'élève est inscrit mais pas encore affecté)
   classeId String?
-  classe   Classe? @relation(fields: [classeId], references: [id], onDelete: SetNull)
+  classe   Classe? @relation(fields: [classeId], references: [id], onDelete: Restrict)
 
   // Historique des classes parcourues
   historiqueClasses HistoriqueClasse[]
