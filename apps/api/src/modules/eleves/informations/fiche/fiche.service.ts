@@ -1,6 +1,7 @@
 import { Prisma } from "../../../../generated/prisma/client.js";
 import { prisma } from "../../../../lib/prisma.js";
 import { CreateEleveInput, UpdateEleveInput } from "./fiche.schema.js";
+import { allocateMatricule } from "../../matricule.js";
 import {
   presenterPhotoProfil,
   verifierReservationPhotoProfil,
@@ -287,13 +288,7 @@ export class FicheEleveService {
     const eleve = await prisma.$transaction(async (tx) => {
       if (photoUrl) await verifierReservationPhotoProfil(tx, photoUrl);
 
-      const lastEleve = await tx.eleve.findFirst({
-        where: { schoolId: targetSchoolId },
-        orderBy: { matricule: "desc" },
-        select: { matricule: true },
-      });
-
-      const nextMatricule = (lastEleve?.matricule ?? 0) + 1;
+      const nextMatricule = await allocateMatricule(tx, targetSchoolId);
 
       return tx.eleve.create({
         data: {

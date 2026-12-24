@@ -1,4 +1,4 @@
-import { Router } from "express";
+import express, { Router } from "express";
 import progressionRoutes from "./parcours/progression/progression.routes.js";
 
 import sanctionRoutes from "./absences/sanctions/sanction.routes.js";
@@ -20,9 +20,23 @@ import regleRoutes from "./absences/regles/regle.routes.js";
 import noteRoutes from "./parcours/notes/note.routes.js";
 import factureRoutes from "./ecolages/factures/facture.routes.js";
 import attestationRoutes from "./dossiers/attestations/attestation.routes.js";
+import {
+  authenticate,
+  authorizeRoles,
+} from "../../middlewares/authMiddleware.js";
+import { Role } from "../../generated/prisma/enums.js";
+import { importElevesController } from "./informations/fiche/importEleves.controller.js";
 // import santeRoutes from "./vie-scolaire/sante/sante.routes.js";
 
 const router = Router();
+
+router.post(
+  "/import",
+  authenticate,
+  authorizeRoles(Role.ADMIN, Role.SUDO_ADMIN),
+  express.json({ limit: "1mb" }),
+  importElevesController,
+);
 
 /**
  * ROUTES CENTRALES DU MODULE ELEVES

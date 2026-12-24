@@ -1,12 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../lib/api";
-import { FileSpreadsheet, PlusIcon, Users, RefreshCw } from "lucide-react";
+import { PlusIcon, Users, RefreshCw } from "lucide-react";
 import type { Eleve, Classe } from "@school-mgt/types";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
 import CreateEleveModal from "../components/CreateEleveModal";
-import ImportElevesModal from "../components/ImportElevesModal";
 import ReinscribeEleveModal from "../components/ReinscribeEleveModal";
 
 type EleveWithClasse = Omit<Eleve, "classeId"> & { classe?: Classe };
@@ -25,7 +24,6 @@ function ElevesPage() {
   });
 
   const [showCreate, setShowCreate] = useState(false);
-  const [showImport, setShowImport] = useState(false);
   const [showReinscribe, setShowReinscribe] = useState(false); // État pour le nouveau modal
 
   return (
@@ -38,14 +36,6 @@ function ElevesPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <button
-            className="btn btn-outline btn-sm gap-2"
-            onClick={() => setShowImport(true)}
-          >
-            <FileSpreadsheet size={16} />
-            Importer Excel
-          </button>
-
           {/* Nouveau bouton Réinscription avec style DaisyUI */}
           <button
             className="btn btn-neutral btn-sm gap-2"
@@ -138,10 +128,6 @@ function ElevesPage() {
       <CreateEleveModal
         isOpen={showCreate}
         onClose={() => setShowCreate(false)}
-      />
-      <ImportElevesModal
-        isOpen={showImport}
-        onClose={() => setShowImport(false)}
       />
       {/* Intégration du nouveau Modal de Réinscription */}
       <ReinscribeEleveModal

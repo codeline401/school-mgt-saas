@@ -18,6 +18,7 @@ WORKDIR /app
 COPY --from=builder /app/apps/api/dist ./dist
 COPY --from=builder /app/apps/api/package.json ./package.json
 COPY --from=builder /app/apps/api/prisma ./prisma
+COPY --from=builder /app/apps/api/prisma.config.ts ./prisma.config.ts
 
 # 1. Copier node_modules (contient un symlink cassé pour @school-mgt/types)
 COPY --from=builder /app/node_modules ./node_modules

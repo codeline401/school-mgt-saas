@@ -80,7 +80,16 @@ app.set(
 );
 app.use(cors(corsOptions));
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-app.use(express.json()); // Middleware pour parser les requêtes JSON
+const jsonParser = express.json();
+app.use((req, res, next) => {
+  if (
+    req.method === "POST" &&
+    req.path.replace(/\/+$/, "") === "/api/eleves/import"
+  ) {
+    return next();
+  }
+  return jsonParser(req, res, next);
+});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/schools", schoolRoutes);

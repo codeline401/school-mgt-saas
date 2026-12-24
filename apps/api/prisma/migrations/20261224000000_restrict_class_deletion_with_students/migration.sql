@@ -1,0 +1,3 @@
+ALTER TABLE "Eleve" DROP CONSTRAINT "Eleve_classeId_fkey";
+ALTER TABLE "Eleve" ADD CONSTRAINT "Eleve_classeId_fkey"
+  FOREIGN KEY ("classeId") REFERENCES "Classe"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

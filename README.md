@@ -83,3 +83,24 @@ Le dépôt utilise 3 workflows :
 - `PROD_VPS_SSH_FINGERPRINT` (empreinte hôte SSH, recommandé)
 - `PROD_APP_PATH` (ex: `/var/www/school-mgt-saas-production`)
 - `PROD_RESTART_COMMAND` (ex: `docker compose up -d --build` ou `sudo systemctl restart school-saas`)
+
+### Migrations avant activation de l'import
+
+Appliquez les migrations à la base cible avant de redémarrer l'API. Avec une
+installation système et `DATABASE_URL` configurée :
+
+```sh
+npx prisma migrate deploy --config apps/api/prisma.config.ts
+```
+
+Avec Docker Compose, démarrez d'abord la base, puis utilisez la nouvelle image :
+
+```sh
+docker compose build api
+docker compose run --rm --no-deps api npx prisma migrate deploy --config prisma.config.ts
+docker compose up -d
+```
+
+Intégrez ces étapes à la commande de redémarrage de l'environnement. L'import
+renvoie une erreur 503 tant que la contrainte restrictive de classe n'est pas
+présente et validée dans la base.
