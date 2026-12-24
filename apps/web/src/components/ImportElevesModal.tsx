@@ -243,13 +243,13 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
           toast.error("Téléchargez un nouveau modèle contenant les identifiants des classes.");
           return;
         }
-        const classesByName = new Map<string, string[]>();
+        const classesByName = new Map<string, { id: string; name: string }[]>();
         for (const classRow of classRows.slice(1)) {
           const name = String(classRow[0] ?? "").trim();
           const id = String(classRow[1] ?? "").trim();
           if (!name || !id) continue;
           const key = normalizeClassName(name);
-          classesByName.set(key, [...(classesByName.get(key) ?? []), id]);
+          classesByName.set(key, [...(classesByName.get(key) ?? []), { id, name }]);
         }
 
         const parsed: ImportRow[] = [];
@@ -298,8 +298,14 @@ export default function ImportElevesModal({ isOpen, onClose }: Props) {
             _error = "Classe manquante";
           } else {
             const matches = classesByName.get(normalizeClassName(classe)) ?? [];
-            if (matches.length === 1 && classes.some((item) => item.id === matches[0])) {
-              classeId = matches[0]!;
+            const resolvedClass = matches.length === 1
+              ? classes.find((item) => item.id === matches[0]!.id)
+              : undefined;
+            if (resolvedClass && resolvedClass.nom.trim() === matches[0]!.name) {
+              classeId = resolvedClass.id;
+            } else if (resolvedClass) {
+              _valid = false;
+              _error = `La classe "${classe}" a changé de nom. Téléchargez un nouveau modèle.`;
             } else if (matches.length === 1) {
               _valid = false;
               _error = `Classe "${classe}" supprimée ou indisponible`;

@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
-import { importerEleves } from "./importEleves.service.js";
+import { importerEleves, ImportSchemaNotReadyError } from "./importEleves.service.js";
 
 const importBodySchema = z.object({
   eleves: z.array(z.unknown()).min(1).max(500),
@@ -34,6 +34,9 @@ export async function importElevesController(req: Request, res: Response) {
     });
     return res.status(200).json(result);
   } catch (error) {
+    if (error instanceof ImportSchemaNotReadyError) {
+      return res.status(503).json({ message: error.message });
+    }
     console.error("Erreur lors de l'import des élèves :", error);
     return res.status(500).json({
       message: "Erreur serveur lors de l'import.",

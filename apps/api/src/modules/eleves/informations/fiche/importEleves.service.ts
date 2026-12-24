@@ -5,6 +5,38 @@ import { createEleveSchema } from "./fiche.schema.js";
 
 const MAX_IMPORT_ROWS = 500;
 
+export class ImportSchemaNotReadyError extends Error {}
+
+async function assertImportSchemaReady() {
+  try {
+    const [result] = await prisma.$queryRaw<{ ready: boolean }[]>`
+      SELECT EXISTS (
+        SELECT 1 FROM pg_constraint c
+        WHERE c.contype = 'f'
+          AND c.conrelid = to_regclass('"Eleve"')
+          AND c.confrelid = to_regclass('"Classe"')
+          AND c.convalidated
+          AND c.confdeltype = 'r'
+          AND c.conkey = ARRAY[(SELECT attnum FROM pg_attribute
+            WHERE attrelid = c.conrelid AND attname = 'classeId' AND NOT attisdropped)]::smallint[]
+          AND c.confkey = ARRAY[(SELECT attnum FROM pg_attribute
+            WHERE attrelid = c.confrelid AND attname = 'id' AND NOT attisdropped)]::smallint[]
+          AND NOT EXISTS (
+            SELECT 1 FROM pg_constraint other
+            WHERE other.contype = 'f' AND other.conrelid = c.conrelid
+              AND other.confdeltype <> 'r'
+              AND (SELECT attnum FROM pg_attribute WHERE attrelid = c.conrelid
+                AND attname = 'classeId' AND NOT attisdropped) = ANY(other.conkey)
+          )
+      ) AS ready
+    `;
+    if (result?.ready) return;
+  } catch (error) {
+    console.error("Impossible de vérifier la contrainte d'import des élèves :", error);
+  }
+  throw new ImportSchemaNotReadyError("La base de données n'est pas prête pour l'import.");
+}
+
 const dateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Date attendue au format AAAA-MM-JJ")
@@ -41,6 +73,8 @@ export async function importerEleves(rows: unknown[], user: ImportUser) {
       `L'import doit contenir entre 1 et ${MAX_IMPORT_ROWS} lignes.`,
     );
   }
+
+  await assertImportSchemaReady();
 
   const classes = await prisma.classe.findMany({
     where: { schoolId: user.schoolId },
