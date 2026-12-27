@@ -74,7 +74,7 @@ export type Note = Prisma.NoteModel
 export type Document = Prisma.DocumentModel
 /**
  * Model R2OrphanCleanup
- *
+ * 
  */
 export type R2OrphanCleanup = Prisma.R2OrphanCleanupModel
 /**
