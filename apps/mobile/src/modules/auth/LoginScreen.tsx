@@ -12,21 +12,45 @@ import {
 
 import { styles } from "./LoginScreen.style";
 
-export default function LoginScreen() {
+import { saveToken } from "./sessionStorage"; // Fonction pour enregistrer le jeton de manière sécurisée
+
+import { login } from "./authServices"; // Fonction pour effectuer la connexion de l'utilisateur
+
+type LoginScreenProps = {
+  onAuthenticated: () => void; // Fonction appelée lorsque l'utilisateur est authentifié
+};
+
+export default function LoginScreen({ onAuthenticated }: LoginScreenProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  function handleLogin() {
-    // L'authetification sera branchee a l'api puls tard
+  const [isLoading, setIsLoading] = useState(false); // Indique si la connexion est en cours
+
+  async function handleLogin() {
+    if (isLoading) return;
+
     if (!email.trim() || !password) {
-      Alert.alert("Champs requis", "Veuillez remplir tous les champs");
+      Alert.alert("Champs requis", "Veuillez remplir tous les champs.");
       return;
     }
 
-    Alert.alert(
-      "A venir",
-      "Cette fonctionnalité sera disponible prochainement",
-    );
+    setIsLoading(true);
+
+    try {
+      const result = await login({ email, password });
+
+      await saveToken(result.token); // Enregistre le jeton de manière sécurisée
+      onAuthenticated(); // Appelle la fonction lorsque l'utilisateur est authentifié
+      setPassword(""); // Réinitialise le champ du mot de passe après la connexion réussie
+      Alert.alert("Connexion vérifiée", `Bienvenue ${result.user.prenom}.`);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Une erreur est survenue.";
+
+      Alert.alert("Connexion impossible", message);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -75,10 +99,14 @@ export default function LoginScreen() {
 
           <Pressable
             accessibilityRole="button"
-            style={styles.button}
+            accessibilityState={{ disabled: isLoading, busy: isLoading }}
+            disabled={isLoading}
+            style={[styles.button, isLoading && styles.buttonDisabled]}
             onPress={handleLogin}
           >
-            <Text style={styles.buttonText}>Se connecter</Text>
+            <Text style={styles.buttonText}>
+              {isLoading ? "Connexion..." : "Se connecter"}
+            </Text>
           </Pressable>
         </View>
       </ScrollView>

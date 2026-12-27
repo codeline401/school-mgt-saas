@@ -43,7 +43,7 @@ export async function login(input: LoginInput): Promise<LoginResult> {
       }), // Corps de la requête contenant les informations de connexion
     });
   } catch (error) {
-    throw new Error("Imppossible de joindrele serveur");
+    throw new Error("Imppossible de joindre le serveur");
   }
 
   let data: unknown; // Les données de la réponse de l'API
@@ -87,4 +87,30 @@ export async function login(input: LoginInput): Promise<LoginResult> {
       role: data.user.role,
     },
   };
+}
+
+/**
+ * Valide un token d'authentification
+ * @param token Le token d'authentification à valider
+ * @returns `true` si le token est valide, `false` si le token est invalide
+ */
+export async function validateToken(token: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/notifications`, {
+      headers: {
+        Authorization: `Bearer ${token}`, // Ajoute le token d'authentification dans l'en-tête
+      },
+    });
+
+    if (response.status === 401) return false; // Le token n'est pas valide
+    if (!response.ok) {
+      // Si la réponse n'est pas OK et n'est pas 401, il y a un problème avec la vérification de la session
+      throw new Error("Impossible de verifier la session.");
+    }
+
+    return true; // Le token est valide
+  } catch (error) {
+    if (error instanceof Error) throw error; // Relance l'erreur si c'est une instance d'Error
+    throw new Error("Impossible de joindre le serveur."); // Erreur lors de la tentative de connexion au serveur
+  }
 }

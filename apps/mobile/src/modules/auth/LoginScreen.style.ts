@@ -46,4 +46,7 @@ export const styles = StyleSheet.create({
     marginTop: 8,
   },
   buttonText: { color: "#ffffff", fontSize: 16, fontWeight: "700" },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
 });
