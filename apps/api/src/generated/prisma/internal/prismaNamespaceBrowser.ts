@@ -128,7 +128,10 @@ export const ModelName = {
   AffectationCantine: 'AffectationCantine',
   EleveAttachement: 'EleveAttachement',
   ConfigAttestationScolarite: 'ConfigAttestationScolarite',
-  AttestationScolarite: 'AttestationScolarite'
+  AttestationScolarite: 'AttestationScolarite',
+  Conversation: 'Conversation',
+  ConversationParticipant: 'ConversationParticipant',
+  Message: 'Message'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1441,6 +1444,45 @@ export const AttestationScolariteScalarFieldEnum = {
 } as const
 
 export type AttestationScolariteScalarFieldEnum = (typeof AttestationScolariteScalarFieldEnum)[keyof typeof AttestationScolariteScalarFieldEnum]
+
+
+export const ConversationScalarFieldEnum = {
+  id: 'id',
+  sujet: 'sujet',
+  schoolId: 'schoolId',
+  createdById: 'createdById',
+  archived: 'archived',
+  clientRequestId: 'clientRequestId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+export const ConversationParticipantScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  userId: 'userId',
+  joinedAt: 'joinedAt',
+  lastReadAt: 'lastReadAt',
+  archivedAt: 'archivedAt'
+} as const
+
+export type ConversationParticipantScalarFieldEnum = (typeof ConversationParticipantScalarFieldEnum)[keyof typeof ConversationParticipantScalarFieldEnum]
+
+
+export const MessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  senderId: 'senderId',
+  contenu: 'contenu',
+  clientRequestId: 'clientRequestId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
 
 
 export const SortOrder = {
