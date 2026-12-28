@@ -45,8 +45,6 @@ export function useConversations() {
 }
 
 export function useConversation(conversationId: string | null) {
-  const queryClient = useQueryClient();
-
   return useQuery<ConversationDetail>({
     queryKey: messagerieKeys.conversation(conversationId ?? ""),
     enabled: Boolean(conversationId),
@@ -56,10 +54,32 @@ export function useConversation(conversationId: string | null) {
       const { data } = await api.get<ConversationDetail>(
         `${BASE_URL}/conversations/${conversationId}`,
       );
-      await queryClient.invalidateQueries({
+      return data;
+    },
+  });
+}
+
+export function useMarkConversationRead() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      conversationId,
+      messageId,
+    }: {
+      conversationId: string;
+      messageId: string;
+    }) => {
+      const { data } = await api.patch(
+        `${BASE_URL}/conversations/${conversationId}/read`,
+        { messageId },
+      );
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
         queryKey: messagerieKeys.conversations(),
       });
-      return data;
     },
   });
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -20,13 +20,18 @@ import {
   getConversation,
   sendMessage,
 } from "./messagerieService";
-import { getUserId } from "../auth/sessionStorage";
+import { getToken, getUserId } from "../auth/sessionStorage";
 import { styles } from "./styles";
 import type {
   ConversationDetail,
   ConversationSummary,
   MessagingUser,
 } from "./types";
+
+function createRequestId(prefix: string): string {
+  const randomPart = Math.random().toString(36).slice(2, 12);
+  return `${prefix}-${Date.now()}-${randomPart}`;
+}
 
 export default function MessagerieScreen() {
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
@@ -51,6 +56,11 @@ export default function MessagerieScreen() {
   const [creating, setCreating] = useState(false);
   const [composeError, setComposeError] = useState<string | null>(null);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [sessionToken, setSessionToken] = useState<string | null>(null);
+  const selectedIdRef = useRef<string | null>(null);
+  const replyDrafts = useRef<Record<string, string>>({});
+  const replyRequestIds = useRef<Record<string, string>>({});
+  const composeRequestId = useRef<string | null>(null);
 
   const loadConversations = useCallback(async (refresh = false) => {
     if (refresh) setRefreshing(true);
@@ -80,25 +90,44 @@ export default function MessagerieScreen() {
   async function handleSendReply() {
     if (!selectedId || !reply.trim() || sending) return;
 
+    const conversationId = selectedId;
     setSending(true);
     setReplyError(null);
 
-    const clientRequestId = `${selectedId}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    replyDrafts.current[conversationId] = reply.trim();
+    replyRequestIds.current[conversationId] ??= createRequestId(
+      `reply-${conversationId}`,
+    );
 
     try {
-      await sendMessage(selectedId, reply.trim(), clientRequestId);
-      setReply("");
-
-      const updatedConversation = await getConversation(selectedId);
-      setConversation(updatedConversation);
-    } catch (sendError) {
-      setReplyError(
-        sendError instanceof Error
-          ? sendError.message
-          : "Impossible d'envoyer le message.",
+      await sendMessage(
+        conversationId,
+        replyDrafts.current[conversationId],
+        replyRequestIds.current[conversationId],
       );
+
+      if (selectedIdRef.current !== conversationId) return;
+
+      setReply("");
+      replyDrafts.current[conversationId] = "";
+      delete replyRequestIds.current[conversationId];
+
+      const updatedConversation = await getConversation(conversationId);
+      if (selectedIdRef.current === conversationId) {
+        setConversation(updatedConversation);
+      }
+    } catch (sendError) {
+      if (selectedIdRef.current === conversationId) {
+        setReplyError(
+          sendError instanceof Error
+            ? sendError.message
+            : "Impossible d'envoyer le message.",
+        );
+      }
     } finally {
-      setSending(false);
+      if (selectedIdRef.current === conversationId) {
+        setSending(false);
+      }
     }
   }
 
@@ -127,6 +156,7 @@ export default function MessagerieScreen() {
   function closeComposer() {
     if (creating) return;
 
+    composeRequestId.current = null;
     setComposeOpen(false);
     setSelectedRecipientId("");
     setSubject("");
@@ -147,16 +177,17 @@ export default function MessagerieScreen() {
     setCreating(true);
     setComposeError(null);
 
-    const clientRequestId = `conversation-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    composeRequestId.current ??= createRequestId("conversation");
 
     try {
       const created = await createConversation({
         sujet: subject.trim(),
         destinataireId: selectedRecipientId,
         contenu: newMessage.trim(),
-        clientRequestId,
+        clientRequestId: composeRequestId.current,
       });
 
+      composeRequestId.current = null;
       setComposeOpen(false);
       setSelectedRecipientId("");
       setSubject("");
@@ -176,20 +207,30 @@ export default function MessagerieScreen() {
   }
 
   async function openConversation(conversationId: string) {
+    selectedIdRef.current = conversationId;
+    setSending(false);
     setSelectedId(conversationId);
+    setReply(replyDrafts.current[conversationId] ?? "");
+    setReplyError(null);
     setDetailLoading(true);
 
     try {
       const data = await getConversation(conversationId);
-      setConversation(data);
+      if (selectedIdRef.current === conversationId) {
+        setConversation(data);
+      }
     } catch (detailError) {
-      setError(
-        detailError instanceof Error
-          ? detailError.message
-          : "Impossible de charger cette conversation.",
-      );
+      if (selectedIdRef.current === conversationId) {
+        setError(
+          detailError instanceof Error
+            ? detailError.message
+            : "Impossible de charger cette conversation.",
+        );
+      }
     } finally {
-      setDetailLoading(false);
+      if (selectedIdRef.current === conversationId) {
+        setDetailLoading(false);
+      }
     }
   }
 
@@ -224,10 +265,12 @@ export default function MessagerieScreen() {
           <Pressable
             accessibilityRole="button"
             onPress={() => {
+              selectedIdRef.current = null;
               setSelectedId(null);
               setConversation(null);
               setReply("");
               setReplyError(null);
+              setSending(false);
             }}
           >
             <Text style={styles.preview}>Retour</Text>
@@ -314,7 +357,15 @@ export default function MessagerieScreen() {
                   paddingVertical: 10,
                 }}
                 value={reply}
-                onChangeText={setReply}
+                onChangeText={(text) => {
+                  setReply(text);
+                  if (selectedId) {
+                    if (text !== reply) {
+                      delete replyRequestIds.current[selectedId];
+                    }
+                    replyDrafts.current[selectedId] = text;
+                  }
+                }}
                 placeholder="Écrire une réponse..."
                 placeholderTextColor="#687773"
                 multiline
@@ -445,7 +496,10 @@ export default function MessagerieScreen() {
                     <Pressable
                       key={contact.id}
                       accessibilityRole="button"
-                      onPress={() => setSelectedRecipientId(contact.id)}
+                      onPress={() => {
+                        setSelectedRecipientId(contact.id);
+                        composeRequestId.current = null;
+                      }}
                       style={[
                         styles.contactItem,
                         selected && styles.contactItemSelected,
@@ -465,7 +519,10 @@ export default function MessagerieScreen() {
             <TextInput
               style={styles.composeInput}
               value={subject}
-              onChangeText={setSubject}
+              onChangeText={(text) => {
+                setSubject(text);
+                composeRequestId.current = null;
+              }}
               placeholder="Objet de la conversation"
               placeholderTextColor="#687773"
               maxLength={150}
@@ -476,7 +533,10 @@ export default function MessagerieScreen() {
             <TextInput
               style={[styles.composeInput, styles.composeMessageInput]}
               value={newMessage}
-              onChangeText={setNewMessage}
+              onChangeText={(text) => {
+                setNewMessage(text);
+                composeRequestId.current = null;
+              }}
               placeholder="Écrire votre message..."
               placeholderTextColor="#687773"
               multiline

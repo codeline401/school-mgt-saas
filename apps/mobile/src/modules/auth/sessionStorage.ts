@@ -10,8 +10,19 @@ const USER_ID_KEY = "auth_user_id";
  */
 export async function saveToken(token: string): Promise<void> {
   try {
-    await SecureStore.setItemAsync(TOKEN_KEY, token); // Stocke le jeton de manière sécurisée
+    await SecureStore.setItemAsync(TOKEN_KEY, token);
   } catch {
+    throw new Error("Impossible d'enregistrer la session sur cet appareil");
+  }
+}
+
+export async function saveSession(token: string, userId: string): Promise<void> {
+  try {
+    await SecureStore.setItemAsync(TOKEN_KEY, token);
+    await SecureStore.setItemAsync(USER_ID_KEY, userId);
+  } catch {
+    await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => undefined);
+    await SecureStore.deleteItemAsync(USER_ID_KEY).catch(() => undefined);
     throw new Error("Impossible d'enregistrer la session sur cet appareil");
   }
 }
@@ -36,10 +47,15 @@ export async function getUserId(): Promise<string | null> {
  * Supprime le jeton d'authentification stocké de manière sécurisée sur l'appareil
  */
 export async function deleteToken(): Promise<void> {
-  try {
-    await SecureStore.deleteItemAsync(TOKEN_KEY); // Supprime le jeton de manière sécurisée
-    await SecureStore.deleteItemAsync(USER_ID_KEY);
-  } catch {
-    throw new Error("Impossible de supprimer la session sur cet appareil");
+  const tokenDeleted = await SecureStore.deleteItemAsync(TOKEN_KEY)
+    .then(() => true)
+    .catch(() => false);
+
+  const userIdDeleted = await SecureStore.deleteItemAsync(USER_ID_KEY)
+    .then(() => true)
+    .catch(() => false);
+
+  if (!tokenDeleted || !userIdDeleted) {
+    throw new Error("SESSION_CLEANUP_INCOMPLETE");
   }
 }

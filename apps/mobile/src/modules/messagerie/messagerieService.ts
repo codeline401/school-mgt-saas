@@ -6,8 +6,8 @@ import { getToken } from "../auth/sessionStorage";
  * @returns {Promise<any>} La liste des conversations de l'utilisateur connecté
  * @returns {Promise<any>} Les détails de la conversation spécifiée
  */
-export async function getConversations() {
-  const token = await getToken(); // Retrieve the authentication token for the current user
+export async function getConversations(sessionToken?: string) {
+  const token = sessionToken ?? (await getToken()); // Retrieve the authentication token for the current user
 
   if (!token) {
     throw new Error("Session expiree. Reconnectez-vous."); // Throw an error if the authentication token is not available
@@ -38,8 +38,11 @@ export async function getConversations() {
  * @param conversationId L'identifiant de la conversation à récupérer
  * @returns {Promise<any>} Les détails de la conversation spécifiée
  */
-export async function getConversation(conversationId: string) {
-  const token = await getToken();
+export async function getConversation(
+  conversationId: string,
+  sessionToken?: string,
+) {
+  const token = sessionToken ?? (await getToken());
 
   if (!token) {
     throw new Error("Session expirée. Reconnecte-toi.");
@@ -76,8 +79,9 @@ export async function sendMessage(
   conversationId: string,
   contenu: string,
   clientRequestId: string,
+  sessionToken?: string,
 ) {
-  const token = await getToken();
+  const token = sessionToken ?? (await getToken());
 
   if (!token) {
     throw new Error("Session expirée. Reconnecte-toi.");
@@ -109,8 +113,8 @@ export async function sendMessage(
   return response.json();
 }
 
-export async function getContacts() {
-  const token = await getToken();
+export async function getContacts(sessionToken?: string) {
+  const token = sessionToken ?? (await getToken());
 
   if (!token) {
     throw new Error("Session expirée. Reconnecte-toi.");
@@ -136,13 +140,16 @@ export async function getContacts() {
   return response.json();
 }
 
-export async function createConversation(input: {
-  sujet: string;
-  destinataireId: string;
-  contenu: string;
-  clientRequestId: string;
-}) {
-  const token = await getToken();
+export async function createConversation(
+  input: {
+    sujet: string;
+    destinataireId: string;
+    contenu: string;
+    clientRequestId: string;
+  },
+  sessionToken?: string,
+) {
+  const token = sessionToken ?? (await getToken());
 
   if (!token) {
     throw new Error("Session expirée. Reconnecte-toi.");

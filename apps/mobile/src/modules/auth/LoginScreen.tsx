@@ -12,7 +12,7 @@ import {
 
 import { styles } from "./LoginScreen.style";
 
-import { saveToken, saveUserId } from "./sessionStorage"; // Stocke la session de manière sécurisée
+import { saveSession } from "./sessionStorage";
 
 import { login } from "./authServices"; // Fonction pour effectuer la connexion de l'utilisateur
 
@@ -39,8 +39,7 @@ export default function LoginScreen({ onAuthenticated }: LoginScreenProps) {
     try {
       const result = await login({ email, password });
 
-      await saveToken(result.token); // Enregistre le jeton de manière sécurisée
-      await saveUserId(result.user.id);
+      await saveSession(result.token, result.user.id);
       onAuthenticated(); // Appelle la fonction lorsque l'utilisateur est authentifié
       setPassword(""); // Réinitialise le champ du mot de passe après la connexion réussie
       Alert.alert("Connexion vérifiée", `Bienvenue ${result.user.prenom}.`);

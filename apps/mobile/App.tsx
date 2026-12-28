@@ -8,7 +8,11 @@ import {
 } from "react-native";
 
 import LoginScreen from "./src/modules/auth/LoginScreen";
-import { deleteToken, getToken } from "./src/modules/auth/sessionStorage";
+import {
+  deleteToken,
+  getToken,
+  getUserId,
+} from "./src/modules/auth/sessionStorage";
 import { validateToken } from "./src/modules/auth/authServices";
 import MessagerieScreen from "./src/modules/messagerie/MessagerieScreen";
 
@@ -19,12 +23,15 @@ export default function App() {
   useEffect(() => {
     async function restoreSession() {
       try {
-        const token = await getToken();
+        const [token, userId] = await Promise.all([
+          getToken(),
+          getUserId(),
+        ]);
 
-        if (token && (await validateToken(token))) {
+        if (token && userId && (await validateToken(token))) {
           setIsAuthenticated(true);
-        } else if (token) {
-          await deleteToken();
+        } else {
+          await deleteToken().catch(() => undefined);
         }
       } finally {
         setIsCheckingSession(false);
@@ -35,8 +42,8 @@ export default function App() {
   }, []);
 
   async function logout() {
-    await deleteToken();
     setIsAuthenticated(false);
+    await deleteToken().catch(() => undefined);
   }
 
   if (isCheckingSession) {

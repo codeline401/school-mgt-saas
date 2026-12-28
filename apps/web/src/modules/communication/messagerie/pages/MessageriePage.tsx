@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { Inbox, Plus, Send } from "lucide-react";
 
 import { useAuthStore } from "../../../../store/authStore";
@@ -6,6 +6,7 @@ import {
   useArchiveConversation,
   useConversation,
   useConversations,
+  useMarkConversationRead,
   useSendMessage,
 } from "../hooks/useMessagerie";
 import ConversationList from "../components/ConversationList";
@@ -20,6 +21,8 @@ export default function MessageriePage() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const replyRequestIds = useRef<Record<string, string>>({});
+  const initialSelectionCaptured = useRef(false);
+  const markConversationRead = useMarkConversationRead();
 
   const activeConversationId =
     selectedId ?? conversations.data?.[0]?.id ?? null;
@@ -37,9 +40,32 @@ export default function MessageriePage() {
 
   const handleSelectConversation = (conversationId: string) => {
     setSelectedId(conversationId);
+
+    const conversation = conversations.data?.find(
+      (item) => item.id === conversationId,
+    );
+    const lastMessage = conversation?.messages[0];
+
+    if (lastMessage) {
+      markConversationRead.mutate({
+        conversationId,
+        messageId: lastMessage.id,
+      });
+    }
   };
 
-  const handleSendReply = (event: FormEvent) => {
+  useEffect(() => {
+    if (
+      !initialSelectionCaptured.current &&
+      !selectedId &&
+      conversations.data?.length
+    ) {
+      initialSelectionCaptured.current = true;
+      setSelectedId(conversations.data[0].id);
+    }
+  }, [conversations.data, selectedId]);
+
+  const handleSendReply = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!activeConversationId || !reply.trim()) return;
 

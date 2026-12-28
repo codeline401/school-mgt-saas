@@ -164,6 +164,28 @@ export async function sendMessage(req: Request, res: Response) {
  * @param res La réponse Express utilisée pour envoyer le résultat de l'archivage ou l'erreur
  * @returns La réponse Express contenant le résultat de l'archivage ou l'erreur
  */
+export async function markConversationRead(req: Request, res: Response) {
+  try {
+    const conversationId = String(req.params.id);
+    const messageId =
+      typeof req.body?.messageId === "string" ? req.body.messageId : "";
+
+    if (!messageId) {
+      return res.status(400).json({ message: "Message lu requis." });
+    }
+
+    const result = await MessagerieService.markConversationRead(
+      conversationId,
+      messageId,
+      getContext(req),
+    );
+
+    return res.status(200).json(result);
+  } catch (error) {
+    return sendError(res, error, "Erreur lors de la mise à jour de la lecture");
+  }
+}
+
 export async function archiveConversation(req: Request, res: Response) {
   try {
     const conversationId = String(req.params.id); // Récupère l'ID de la conversation depuis les paramètres de la requête
