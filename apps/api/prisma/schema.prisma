@@ -78,6 +78,9 @@ model User {
   affectationCantines                AffectationCantine[]      @relation("AffectationsCantineCrees")
   eleveAttachements                  EleveAttachement[]        @relation("EleveAttachementsCrees")
   attestationScolarites              AttestationScolarite[]    @relation("AttestationScolariteCrees")
+  conversationsCrees                 Conversation[]            @relation("ConversationCreator")
+  conversationParticipations         ConversationParticipant[]
+  messagesEnvoyes                    Message[]                  @relation("MessageSender")
 }
 
 // Modele SAAS
@@ -160,6 +163,7 @@ model School {
   eleveAttachements          EleveAttachement[]
   configAttestationScolaires ConfigAttestationScolarite[]
   attestationScolarites      AttestationScolarite[]
+  conversations              Conversation[]
 }
 
 model Classe {
@@ -2736,4 +2740,56 @@ model AttestationScolarite {
   @@unique([schoolId, numero])
   @@index([schoolId, eleveId, createdAt])
   @@index([eleveId, anneeScolaire])
+}
+
+// MODULE - COMMUNICATION
+
+model Conversation {
+  id       String @id @default(uuid()) // Identifiant unique de la conversation
+  sujet String // Sujet ou titre de la conversation
+  schoolId String
+  createdById String // Identifiant de l'utilisateur ayant créé la conversation
+  archived Boolean @default(false) // Indique si la conversation est archivée ou non
+  createdAt DateTime @default(now()) // Date de création de la conversation
+  updatedAt DateTime @updatedAt // Date de mise à jour de la conversation
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  createdBy User @relation("ConversationCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@index([schoolId, updatedAt])
+  @@index([createdById])
+}
+
+model ConversationParticipant {
+  id String @id @default(uuid()) // Identifiant unique du participant à la conversation
+  conversationId String // Identifiant de la conversation à laquelle le participant appartient
+  userId String // Identifiant de l'utilisateur participant à la conversation
+  joinedAt DateTime @default(now()) // Date à laquelle l'utilisateur a rejoint la conversation
+  lastReadAt DateTime? // Date à laquelle l'utilisateur a lu pour la dernière fois la conversation
+  archivedAt DateTime? // Date à laquelle l'utilisateur a archivé la conversation
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+  @@index([conversationId])
+  @@index([userId, archivedAt])
+}
+
+model Message {
+  id String @id @default(uuid()) // Identifiant unique du message
+  conversationId String // Identifiant de la conversation à laquelle le message appartient
+  senderId String // Identifiant de l'utilisateur ayant envoyé le message
+  contenu String // Contenu du message
+  createdAt DateTime @default(now()) // Date de création du message
+  updatedAt DateTime @updatedAt // Date de mise à jour du message
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender User @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
 }

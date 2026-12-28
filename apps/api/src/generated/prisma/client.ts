@@ -431,3 +431,18 @@ export type ConfigAttestationScolarite = Prisma.ConfigAttestationScolariteModel
  * 
  */
 export type AttestationScolarite = Prisma.AttestationScolariteModel
+/**
+ * Model Conversation
+ * 
+ */
+export type Conversation = Prisma.ConversationModel
+/**
+ * Model ConversationParticipant
+ * 
+ */
+export type ConversationParticipant = Prisma.ConversationParticipantModel
+/**
+ * Model Message
+ * 
+ */
+export type Message = Prisma.MessageModel

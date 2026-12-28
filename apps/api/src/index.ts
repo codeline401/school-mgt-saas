@@ -13,6 +13,7 @@ import schoolRoutes from "./routes/schoolRoute.js"; // Importation des routes po
 import classesRoutes from "./routes/classesRoute.js"; // Importation des routes pour les classes
 import profilsRoutes from "./routes/profilsRoute.js"; // Importation des routes pour les profils
 import notificationRoutes from "./routes/notificationRoute.js";
+import communicationRoute from "./modules/communication/communication.routes.js"; // Importation des routes pour la communication
 import { authenticate } from "./middlewares/authMiddleware.js"; // Importation du middleware d'authentification
 
 import bulletinTemplateRoute from "./routes/bulletinTemplateRoute.js"; // Importation des routes pour le canevas de bulletin
@@ -148,6 +149,7 @@ app.use("/api", inscriptionRoutes); // Ajout des routes pour l'inscription et la
 
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/bulletin-template", bulletinTemplateRoute);
+app.use("/api/communication", communicationRoute);
 
 // Route authentifiée pour servir les feuilles corrigées uploadées.
 // Vérifie que l'utilisateur a accès à l'école de la note avant d'envoyer le fichier.
