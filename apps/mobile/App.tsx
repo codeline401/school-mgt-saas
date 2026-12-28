@@ -10,6 +10,7 @@ import {
 import LoginScreen from "./src/modules/auth/LoginScreen";
 import { deleteToken, getToken } from "./src/modules/auth/sessionStorage";
 import { validateToken } from "./src/modules/auth/authServices";
+import MessagerieScreen from "./src/modules/messagerie/MessagerieScreen";
 
 export default function App() {
   const [isCheckingSession, setIsCheckingSession] = useState(true);
@@ -63,24 +64,15 @@ export default function App() {
   }
 
   return (
-    <View
-      style={{
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 24,
-      }}
-    >
+    <View style={{ flex: 1, backgroundColor: "#f4f7f5" }}>
       <StatusBar barStyle="dark-content" />
-      <Text style={{ fontSize: 20, fontWeight: "700" }}>Session active</Text>
+      <MessagerieScreen />
 
       <Pressable
         onPress={logout}
         style={{
           backgroundColor: "#28725c",
-          borderRadius: 6,
           minHeight: 52,
-          minWidth: 180,
           alignItems: "center",
           justifyContent: "center",
         }}

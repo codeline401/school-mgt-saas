@@ -1,6 +1,7 @@
 import * as SecureStore from "expo-secure-store"; // Utilisé pour stocker de manière sécurisée les informations de session
 
 const TOKEN_KEY = "auth_token"; // Clé utilisée pour stocker le token dans SecureStore
+const USER_ID_KEY = "auth_user_id";
 
 // Enregistre uniquement le jeton, jamais le mot de passe
 /**
@@ -23,12 +24,21 @@ export async function getToken(): Promise<string | null> {
   return SecureStore.getItemAsync(TOKEN_KEY); // Récupère le jeton de manière sécurisée
 }
 
+export async function saveUserId(userId: string): Promise<void> {
+  await SecureStore.setItemAsync(USER_ID_KEY, userId);
+}
+
+export async function getUserId(): Promise<string | null> {
+  return SecureStore.getItemAsync(USER_ID_KEY);
+}
+
 /**
  * Supprime le jeton d'authentification stocké de manière sécurisée sur l'appareil
  */
 export async function deleteToken(): Promise<void> {
   try {
     await SecureStore.deleteItemAsync(TOKEN_KEY); // Supprime le jeton de manière sécurisée
+    await SecureStore.deleteItemAsync(USER_ID_KEY);
   } catch {
     throw new Error("Impossible de supprimer la session sur cet appareil");
   }

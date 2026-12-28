@@ -24,7 +24,7 @@ export default function MessageriePage() {
   const activeConversationId =
     selectedId ?? conversations.data?.[0]?.id ?? null;
   const reply = activeConversationId
-    ? replyDrafts[activeConversationId] ?? ""
+    ? (replyDrafts[activeConversationId] ?? "")
     : "";
   const conversation = useConversation(activeConversationId);
   const sendMessage = useSendMessage(activeConversationId ?? "");
@@ -43,8 +43,7 @@ export default function MessageriePage() {
     event.preventDefault();
     if (!activeConversationId || !reply.trim()) return;
 
-    replyRequestIds.current[activeConversationId] ??=
-      crypto.randomUUID();
+    replyRequestIds.current[activeConversationId] ??= crypto.randomUUID();
 
     sendMessage.mutate(
       {

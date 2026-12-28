@@ -33,6 +33,8 @@ export function useContacts() {
 export function useConversations() {
   return useQuery<ConversationSummary[]>({
     queryKey: messagerieKeys.conversations(),
+    refetchInterval: 3000,
+    refetchIntervalInBackground: false,
     queryFn: async () => {
       const { data } = await api.get<ConversationSummary[]>(
         `${BASE_URL}/conversations`,
@@ -48,6 +50,8 @@ export function useConversation(conversationId: string | null) {
   return useQuery<ConversationDetail>({
     queryKey: messagerieKeys.conversation(conversationId ?? ""),
     enabled: Boolean(conversationId),
+    refetchInterval: 3000,
+    refetchIntervalInBackground: false,
     queryFn: async () => {
       const { data } = await api.get<ConversationDetail>(
         `${BASE_URL}/conversations/${conversationId}`,
