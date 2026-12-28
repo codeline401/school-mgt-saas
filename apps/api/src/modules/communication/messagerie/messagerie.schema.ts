@@ -15,6 +15,7 @@ export const createConversationSchema = z.object({
     .trim()
     .min(1, "Le contenu du message est requis")
     .max(5000, "Le contenu du message ne peut pas dépasser 5000 caractères"),
+  clientRequestId: z.string().trim().min(1).max(100).optional(),
 });
 
 export const sendMessageSchema = z.object({
@@ -23,6 +24,7 @@ export const sendMessageSchema = z.object({
     .trim()
     .min(1, "Le contenu du message est requis")
     .max(5000, "Le contenu du message ne peut pas dépasser 5000 caractères"),
+  clientRequestId: z.string().trim().min(1).max(100).optional(),
 });
 
 export type CreateConversationInput = z.infer<typeof createConversationSchema>;

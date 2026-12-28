@@ -149,6 +149,7 @@ export async function sendMessage(req: Request, res: Response) {
       conversationId,
       input.contenu,
       getContext(req),
+      input.clientRequestId,
     ); // Envoie le message
 
     return res.status(201).json(message); // Renvoie le message envoyé en réponse avec un statut 201

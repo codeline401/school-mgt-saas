@@ -23,9 +23,13 @@ export default function NouvelleConversationModal({
   const [destinataireId, setDestinataireId] = useState("");
   const [sujet, setSujet] = useState("");
   const [contenu, setContenu] = useState("");
+  const [clientRequestId, setClientRequestId] = useState("");
 
   const canWrite =
-    user?.role === "PARENT" || user?.role === "USER" || user?.role === "ADMIN";
+    user?.role === "PARENT" ||
+    user?.role === "USER" ||
+    user?.role === "ADMIN" ||
+    user?.role === "PROF";
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -40,17 +44,22 @@ export default function NouvelleConversationModal({
 
     if (!destinataireId || !sujet.trim() || !contenu.trim()) return;
 
+    const requestId = clientRequestId || crypto.randomUUID();
+    if (!clientRequestId) setClientRequestId(requestId);
+
     createConversation.mutate(
       {
         destinataireId,
         sujet: sujet.trim(),
         contenu: contenu.trim(),
+        clientRequestId: requestId,
       },
       {
         onSuccess: (conversation) => {
           setDestinataireId("");
           setSujet("");
           setContenu("");
+          setClientRequestId("");
           onCreated(conversation.id);
           onClose();
         },

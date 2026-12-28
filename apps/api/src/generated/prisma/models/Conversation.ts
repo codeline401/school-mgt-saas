@@ -30,6 +30,7 @@ export type ConversationMinAggregateOutputType = {
   schoolId: string | null
   createdById: string | null
   archived: boolean | null
+  clientRequestId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -40,6 +41,7 @@ export type ConversationMaxAggregateOutputType = {
   schoolId: string | null
   createdById: string | null
   archived: boolean | null
+  clientRequestId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +52,7 @@ export type ConversationCountAggregateOutputType = {
   schoolId: number
   createdById: number
   archived: number
+  clientRequestId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -62,6 +65,7 @@ export type ConversationMinAggregateInputType = {
   schoolId?: true
   createdById?: true
   archived?: true
+  clientRequestId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -72,6 +76,7 @@ export type ConversationMaxAggregateInputType = {
   schoolId?: true
   createdById?: true
   archived?: true
+  clientRequestId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +87,7 @@ export type ConversationCountAggregateInputType = {
   schoolId?: true
   createdById?: true
   archived?: true
+  clientRequestId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -165,6 +171,7 @@ export type ConversationGroupByOutputType = {
   schoolId: string
   createdById: string
   archived: boolean
+  clientRequestId: string | null
   createdAt: Date
   updatedAt: Date
   _count: ConversationCountAggregateOutputType | null
@@ -196,6 +203,7 @@ export type ConversationWhereInput = {
   schoolId?: Prisma.StringFilter<"Conversation"> | string
   createdById?: Prisma.StringFilter<"Conversation"> | string
   archived?: Prisma.BoolFilter<"Conversation"> | boolean
+  clientRequestId?: Prisma.StringNullableFilter<"Conversation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
@@ -210,6 +218,7 @@ export type ConversationOrderByWithRelationInput = {
   schoolId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   archived?: Prisma.SortOrder
+  clientRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
@@ -220,6 +229,7 @@ export type ConversationOrderByWithRelationInput = {
 
 export type ConversationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  schoolId_createdById_clientRequestId?: Prisma.ConversationSchoolIdCreatedByIdClientRequestIdCompoundUniqueInput
   AND?: Prisma.ConversationWhereInput | Prisma.ConversationWhereInput[]
   OR?: Prisma.ConversationWhereInput[]
   NOT?: Prisma.ConversationWhereInput | Prisma.ConversationWhereInput[]
@@ -227,13 +237,14 @@ export type ConversationWhereUniqueInput = Prisma.AtLeast<{
   schoolId?: Prisma.StringFilter<"Conversation"> | string
   createdById?: Prisma.StringFilter<"Conversation"> | string
   archived?: Prisma.BoolFilter<"Conversation"> | boolean
+  clientRequestId?: Prisma.StringNullableFilter<"Conversation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   participants?: Prisma.ConversationParticipantListRelationFilter
   messages?: Prisma.MessageListRelationFilter
-}, "id">
+}, "id" | "schoolId_createdById_clientRequestId">
 
 export type ConversationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -241,6 +252,7 @@ export type ConversationOrderByWithAggregationInput = {
   schoolId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   archived?: Prisma.SortOrder
+  clientRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ConversationCountOrderByAggregateInput
@@ -257,6 +269,7 @@ export type ConversationScalarWhereWithAggregatesInput = {
   schoolId?: Prisma.StringWithAggregatesFilter<"Conversation"> | string
   createdById?: Prisma.StringWithAggregatesFilter<"Conversation"> | string
   archived?: Prisma.BoolWithAggregatesFilter<"Conversation"> | boolean
+  clientRequestId?: Prisma.StringNullableWithAggregatesFilter<"Conversation"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Conversation"> | Date | string
 }
@@ -265,6 +278,7 @@ export type ConversationCreateInput = {
   id?: string
   sujet: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutConversationsInput
@@ -279,6 +293,7 @@ export type ConversationUncheckedCreateInput = {
   schoolId: string
   createdById: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutConversationInput
@@ -289,6 +304,7 @@ export type ConversationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutConversationsNestedInput
@@ -303,6 +319,7 @@ export type ConversationUncheckedUpdateInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutConversationNestedInput
@@ -315,6 +332,7 @@ export type ConversationCreateManyInput = {
   schoolId: string
   createdById: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -323,6 +341,7 @@ export type ConversationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -333,6 +352,7 @@ export type ConversationUncheckedUpdateManyInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -347,12 +367,19 @@ export type ConversationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ConversationSchoolIdCreatedByIdClientRequestIdCompoundUniqueInput = {
+  schoolId: string
+  createdById: string
+  clientRequestId: string
+}
+
 export type ConversationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sujet?: Prisma.SortOrder
   schoolId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   archived?: Prisma.SortOrder
+  clientRequestId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -363,6 +390,7 @@ export type ConversationMaxOrderByAggregateInput = {
   schoolId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   archived?: Prisma.SortOrder
+  clientRequestId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -373,6 +401,7 @@ export type ConversationMinOrderByAggregateInput = {
   schoolId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   archived?: Prisma.SortOrder
+  clientRequestId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -498,6 +527,7 @@ export type ConversationCreateWithoutCreatedByInput = {
   id?: string
   sujet: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutConversationsInput
@@ -510,6 +540,7 @@ export type ConversationUncheckedCreateWithoutCreatedByInput = {
   sujet: string
   schoolId: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutConversationInput
@@ -551,6 +582,7 @@ export type ConversationScalarWhereInput = {
   schoolId?: Prisma.StringFilter<"Conversation"> | string
   createdById?: Prisma.StringFilter<"Conversation"> | string
   archived?: Prisma.BoolFilter<"Conversation"> | boolean
+  clientRequestId?: Prisma.StringNullableFilter<"Conversation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
 }
@@ -559,6 +591,7 @@ export type ConversationCreateWithoutSchoolInput = {
   id?: string
   sujet: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutConversationsCreesInput
@@ -571,6 +604,7 @@ export type ConversationUncheckedCreateWithoutSchoolInput = {
   sujet: string
   createdById: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutConversationInput
@@ -607,6 +641,7 @@ export type ConversationCreateWithoutParticipantsInput = {
   id?: string
   sujet: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutConversationsInput
@@ -620,6 +655,7 @@ export type ConversationUncheckedCreateWithoutParticipantsInput = {
   schoolId: string
   createdById: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
@@ -645,6 +681,7 @@ export type ConversationUpdateWithoutParticipantsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutConversationsNestedInput
@@ -658,6 +695,7 @@ export type ConversationUncheckedUpdateWithoutParticipantsInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
@@ -667,6 +705,7 @@ export type ConversationCreateWithoutMessagesInput = {
   id?: string
   sujet: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutConversationsInput
@@ -680,6 +719,7 @@ export type ConversationUncheckedCreateWithoutMessagesInput = {
   schoolId: string
   createdById: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutConversationInput
@@ -705,6 +745,7 @@ export type ConversationUpdateWithoutMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutConversationsNestedInput
@@ -718,6 +759,7 @@ export type ConversationUncheckedUpdateWithoutMessagesInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutConversationNestedInput
@@ -728,6 +770,7 @@ export type ConversationCreateManyCreatedByInput = {
   sujet: string
   schoolId: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -736,6 +779,7 @@ export type ConversationUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutConversationsNestedInput
@@ -748,6 +792,7 @@ export type ConversationUncheckedUpdateWithoutCreatedByInput = {
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutConversationNestedInput
@@ -759,6 +804,7 @@ export type ConversationUncheckedUpdateManyWithoutCreatedByInput = {
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -768,6 +814,7 @@ export type ConversationCreateManySchoolInput = {
   sujet: string
   createdById: string
   archived?: boolean
+  clientRequestId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -776,6 +823,7 @@ export type ConversationUpdateWithoutSchoolInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutConversationsCreesNestedInput
@@ -788,6 +836,7 @@ export type ConversationUncheckedUpdateWithoutSchoolInput = {
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutConversationNestedInput
@@ -799,6 +848,7 @@ export type ConversationUncheckedUpdateManyWithoutSchoolInput = {
   sujet?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   archived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -849,6 +899,7 @@ export type ConversationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   schoolId?: boolean
   createdById?: boolean
   archived?: boolean
+  clientRequestId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -864,6 +915,7 @@ export type ConversationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   schoolId?: boolean
   createdById?: boolean
   archived?: boolean
+  clientRequestId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -876,6 +928,7 @@ export type ConversationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   schoolId?: boolean
   createdById?: boolean
   archived?: boolean
+  clientRequestId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -888,11 +941,12 @@ export type ConversationSelectScalar = {
   schoolId?: boolean
   createdById?: boolean
   archived?: boolean
+  clientRequestId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sujet" | "schoolId" | "createdById" | "archived" | "createdAt" | "updatedAt", ExtArgs["result"]["conversation"]>
+export type ConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sujet" | "schoolId" | "createdById" | "archived" | "clientRequestId" | "createdAt" | "updatedAt", ExtArgs["result"]["conversation"]>
 export type ConversationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -923,6 +977,7 @@ export type $ConversationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     schoolId: string
     createdById: string
     archived: boolean
+    clientRequestId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["conversation"]>
@@ -1357,6 +1412,7 @@ export interface ConversationFieldRefs {
   readonly schoolId: Prisma.FieldRef<"Conversation", 'String'>
   readonly createdById: Prisma.FieldRef<"Conversation", 'String'>
   readonly archived: Prisma.FieldRef<"Conversation", 'Boolean'>
+  readonly clientRequestId: Prisma.FieldRef<"Conversation", 'String'>
   readonly createdAt: Prisma.FieldRef<"Conversation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Conversation", 'DateTime'>
 }

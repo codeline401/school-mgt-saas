@@ -43,6 +43,8 @@ export function useConversations() {
 }
 
 export function useConversation(conversationId: string | null) {
+  const queryClient = useQueryClient();
+
   return useQuery<ConversationDetail>({
     queryKey: messagerieKeys.conversation(conversationId ?? ""),
     enabled: Boolean(conversationId),
@@ -50,6 +52,9 @@ export function useConversation(conversationId: string | null) {
       const { data } = await api.get<ConversationDetail>(
         `${BASE_URL}/conversations/${conversationId}`,
       );
+      await queryClient.invalidateQueries({
+        queryKey: messagerieKeys.conversations(),
+      });
       return data;
     },
   });
@@ -77,6 +82,9 @@ export function useCreateConversation() {
       toast.success("Conversation créée.");
     },
     onError: (error) => {
+      queryClient.invalidateQueries({
+        queryKey: messagerieKeys.conversations(),
+      });
       toast.error(getApiError(error, "Impossible de créer la conversation."));
     },
   });
@@ -102,6 +110,12 @@ export function useSendMessage(conversationId: string) {
       });
     },
     onError: (error) => {
+      queryClient.invalidateQueries({
+        queryKey: messagerieKeys.conversation(conversationId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: messagerieKeys.conversations(),
+      });
       toast.error(getApiError(error, "Impossible d'envoyer le message."));
     },
   });

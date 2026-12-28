@@ -7832,6 +7832,7 @@ export const ConversationScalarFieldEnum = {
   schoolId: 'schoolId',
   createdById: 'createdById',
   archived: 'archived',
+  clientRequestId: 'clientRequestId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -7856,6 +7857,7 @@ export const MessageScalarFieldEnum = {
   conversationId: 'conversationId',
   senderId: 'senderId',
   contenu: 'contenu',
+  clientRequestId: 'clientRequestId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

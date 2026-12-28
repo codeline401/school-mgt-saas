@@ -64,8 +64,10 @@ export interface CreateConversationInput {
   sujet: string;
   destinataireId: string;
   contenu: string;
+  clientRequestId?: string;
 }
 
 export interface SendMessageInput {
   contenu: string;
+  clientRequestId?: string;
 }

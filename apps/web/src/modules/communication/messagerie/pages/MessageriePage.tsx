@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Inbox, Plus, Send } from "lucide-react";
 
 import { useAuthStore } from "../../../../store/authStore";
@@ -18,28 +18,48 @@ export default function MessageriePage() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [reply, setReply] = useState("");
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+  const replyRequestIds = useRef<Record<string, string>>({});
 
   const activeConversationId =
     selectedId ?? conversations.data?.[0]?.id ?? null;
+  const reply = activeConversationId
+    ? replyDrafts[activeConversationId] ?? ""
+    : "";
   const conversation = useConversation(activeConversationId);
   const sendMessage = useSendMessage(activeConversationId ?? "");
 
   const canWrite =
-    user?.role === "PARENT" || user?.role === "USER" || user?.role === "ADMIN";
+    user?.role === "PARENT" ||
+    user?.role === "USER" ||
+    user?.role === "ADMIN" ||
+    user?.role === "PROF";
 
   const handleSelectConversation = (conversationId: string) => {
     setSelectedId(conversationId);
-    setReply("");
   };
 
   const handleSendReply = (event: FormEvent) => {
     event.preventDefault();
     if (!activeConversationId || !reply.trim()) return;
 
+    replyRequestIds.current[activeConversationId] ??=
+      crypto.randomUUID();
+
     sendMessage.mutate(
-      { contenu: reply.trim() },
-      { onSuccess: () => setReply("") },
+      {
+        contenu: reply.trim(),
+        clientRequestId: replyRequestIds.current[activeConversationId],
+      },
+      {
+        onSuccess: () => {
+          setReplyDrafts((drafts) => ({
+            ...drafts,
+            [activeConversationId]: "",
+          }));
+          delete replyRequestIds.current[activeConversationId];
+        },
+      },
     );
   };
 
@@ -48,7 +68,6 @@ export default function MessageriePage() {
       onSuccess: () => {
         if (activeConversationId === conversationId) {
           setSelectedId(null);
-          setReply("");
         }
       },
     });
@@ -167,7 +186,13 @@ export default function MessageriePage() {
                     value={reply}
                     maxLength={5000}
                     placeholder="Écrire une réponse..."
-                    onChange={(event) => setReply(event.target.value)}
+                    onChange={(event) => {
+                      if (!activeConversationId) return;
+                      setReplyDrafts((drafts) => ({
+                        ...drafts,
+                        [activeConversationId]: event.target.value,
+                      }));
+                    }}
                   />
                   <button
                     type="submit"

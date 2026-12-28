@@ -17,7 +17,12 @@ export class MessagerieError extends Error {
   }
 }
 
-const WRITING_ROLES: Role[] = [Role.ADMIN, Role.PROF, Role.ADMIN]; // Roles allowed to write messages
+const WRITING_ROLES: Role[] = [
+  Role.ADMIN,
+  Role.PARENT,
+  Role.PROF,
+  Role.USER,
+]; // Roles allowed to create and receive conversations
 
 export class MessagerieService {
   /**
@@ -177,20 +182,23 @@ export class MessagerieService {
       throw new MessagerieError("Conversation non trouvée", 404);
     }
 
-    // Update the last read timestamp for the current user in this conversation
-    await prisma.conversationParticipant.update({
-      where: {
-        conversationId_userId: {
+    // Marque uniquement les messages réellement retournés comme lus.
+    const lastReturnedMessage = conversation.messages.at(-1);
+    if (lastReturnedMessage) {
+      await prisma.conversationParticipant.updateMany({
+        where: {
           conversationId,
           userId: user.userId,
+          OR: [
+            { lastReadAt: null },
+            { lastReadAt: { lt: lastReturnedMessage.createdAt } },
+          ],
         },
-      },
-      data: {
-        lastReadAt: new Date(), // Update the last read timestamp for the current user in this conversation
-      },
-    });
+        data: { lastReadAt: lastReturnedMessage.createdAt },
+      });
+    }
 
-    return conversation; // Return the conversation after updating the last read timestamp for the current user
+    return conversation;
   }
 
   /**
@@ -204,11 +212,26 @@ export class MessagerieService {
       sujet: string;
       destinataireId: string;
       contenu: string;
+      clientRequestId?: string;
     },
     user: UserContext,
   ) {
     this.requireSchool(user); // Ensure the user is associated with a school
     this.requireWritingRole(user); // Ensure the user has the writing role
+
+    if (input.clientRequestId) {
+      const existing = await prisma.conversation.findFirst({
+        where: {
+          schoolId: user.schoolId,
+          createdById: user.userId,
+          clientRequestId: input.clientRequestId,
+        },
+        select: { id: true },
+      });
+      if (existing) {
+        return this.getConversationById(existing.id, user);
+      }
+    }
 
     if (input.destinataireId === user.userId) {
       throw new MessagerieError(
@@ -239,6 +262,7 @@ export class MessagerieService {
           sujet: input.sujet,
           schoolId: user.schoolId,
           createdById: user.userId,
+          clientRequestId: input.clientRequestId ?? null,
           participants: {
             create: [{ userId: user.userId }, { userId: destinataire.id }],
           },
@@ -281,8 +305,25 @@ export class MessagerieService {
     conversationId: string,
     contenu: string,
     user: UserContext,
+    clientRequestId?: string,
   ) {
     this.requireSchool(user); // Ensure the user is associated with a school
+
+    if (clientRequestId) {
+      const existing = await prisma.message.findFirst({
+        where: {
+          conversationId,
+          senderId: user.userId,
+          clientRequestId,
+        },
+        include: {
+          sender: {
+            select: { id: true, nom: true, prenom: true, role: true },
+          },
+        },
+      });
+      if (existing) return existing;
+    }
 
     const participant = await prisma.conversationParticipant.findFirst({
       where: {
@@ -309,6 +350,7 @@ export class MessagerieService {
           conversationId,
           senderId: user.userId,
           contenu,
+          clientRequestId: clientRequestId ?? null,
         },
       });
 
@@ -318,18 +360,7 @@ export class MessagerieService {
         data: { updatedAt: new Date() },
       });
 
-      // Update the last read timestamp for the current user in the conversation participants table
-      await tx.conversationParticipant.update({
-        where: {
-          conversationId_userId: {
-            conversationId,
-            userId: user.userId,
-          },
-        },
-        data: { lastReadAt: new Date() },
-      });
-
-      return created; // Return the newly created message after updating conversation and participant timestamps
+      return created;
     });
 
     // Return the full message details including the sender information after creation
