@@ -39,6 +39,9 @@ import CirculairesTab from "./modules/communication/CirculairesTab";
 import LandingPage from "./pages/LandingPage";
 import NotificationsPage from "./modules/communication/notifications/pages/NotificationsPage";
 
+import AnnoncesPage from "./modules/communication/annonces/pages/AnnoncesPage";
+import AnnonceDetailPage from "./modules/communication/annonces/pages/AnnoncesDetailPage";
+
 const DashboardTemp = () => (
   <div>
     <p className="text-2xl font-bold">Bienvenu(e) sur School Management</p>
@@ -73,6 +76,9 @@ function App() {
           <Route element={<DashboardLayout />}>
             <Route path="/" element={<DashboardTemp />} />
             <Route path="/notifications" element={<NotificationsPage />} />
+
+            <Route path="/annonces" element={<AnnoncesPage />} />
+            <Route path="/annonces/:id" element={<AnnonceDetailPage />} />
 
             <Route
               element={

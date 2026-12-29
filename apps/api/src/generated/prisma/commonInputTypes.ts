@@ -1513,6 +1513,57 @@ export type EnumTypeAttestationScolariteWithAggregatesFilter<$PrismaModel = neve
   _max?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel>
 }
 
+export type EnumTypeAnnonceFilter<$PrismaModel = never> = {
+  equals?: $Enums.TypeAnnonce | Prisma.EnumTypeAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.TypeAnnonce[] | Prisma.ListEnumTypeAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TypeAnnonce[] | Prisma.ListEnumTypeAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTypeAnnonceFilter<$PrismaModel> | $Enums.TypeAnnonce
+}
+
+export type EnumStatutAnnonceFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatutAnnonce | Prisma.EnumStatutAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.StatutAnnonce[] | Prisma.ListEnumStatutAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatutAnnonce[] | Prisma.ListEnumStatutAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatutAnnonceFilter<$PrismaModel> | $Enums.StatutAnnonce
+}
+
+export type EnumCibleAnnonceFilter<$PrismaModel = never> = {
+  equals?: $Enums.CibleAnnonce | Prisma.EnumCibleAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.CibleAnnonce[] | Prisma.ListEnumCibleAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CibleAnnonce[] | Prisma.ListEnumCibleAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCibleAnnonceFilter<$PrismaModel> | $Enums.CibleAnnonce
+}
+
+export type EnumTypeAnnonceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TypeAnnonce | Prisma.EnumTypeAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.TypeAnnonce[] | Prisma.ListEnumTypeAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TypeAnnonce[] | Prisma.ListEnumTypeAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTypeAnnonceWithAggregatesFilter<$PrismaModel> | $Enums.TypeAnnonce
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTypeAnnonceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTypeAnnonceFilter<$PrismaModel>
+}
+
+export type EnumStatutAnnonceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatutAnnonce | Prisma.EnumStatutAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.StatutAnnonce[] | Prisma.ListEnumStatutAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatutAnnonce[] | Prisma.ListEnumStatutAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatutAnnonceWithAggregatesFilter<$PrismaModel> | $Enums.StatutAnnonce
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatutAnnonceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatutAnnonceFilter<$PrismaModel>
+}
+
+export type EnumCibleAnnonceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CibleAnnonce | Prisma.EnumCibleAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.CibleAnnonce[] | Prisma.ListEnumCibleAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CibleAnnonce[] | Prisma.ListEnumCibleAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCibleAnnonceWithAggregatesFilter<$PrismaModel> | $Enums.CibleAnnonce
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCibleAnnonceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCibleAnnonceFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -2947,6 +2998,57 @@ export type NestedEnumTypeAttestationScolariteWithAggregatesFilter<$PrismaModel 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel>
   _max?: Prisma.NestedEnumTypeAttestationScolariteFilter<$PrismaModel>
+}
+
+export type NestedEnumTypeAnnonceFilter<$PrismaModel = never> = {
+  equals?: $Enums.TypeAnnonce | Prisma.EnumTypeAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.TypeAnnonce[] | Prisma.ListEnumTypeAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TypeAnnonce[] | Prisma.ListEnumTypeAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTypeAnnonceFilter<$PrismaModel> | $Enums.TypeAnnonce
+}
+
+export type NestedEnumStatutAnnonceFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatutAnnonce | Prisma.EnumStatutAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.StatutAnnonce[] | Prisma.ListEnumStatutAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatutAnnonce[] | Prisma.ListEnumStatutAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatutAnnonceFilter<$PrismaModel> | $Enums.StatutAnnonce
+}
+
+export type NestedEnumCibleAnnonceFilter<$PrismaModel = never> = {
+  equals?: $Enums.CibleAnnonce | Prisma.EnumCibleAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.CibleAnnonce[] | Prisma.ListEnumCibleAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CibleAnnonce[] | Prisma.ListEnumCibleAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCibleAnnonceFilter<$PrismaModel> | $Enums.CibleAnnonce
+}
+
+export type NestedEnumTypeAnnonceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TypeAnnonce | Prisma.EnumTypeAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.TypeAnnonce[] | Prisma.ListEnumTypeAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TypeAnnonce[] | Prisma.ListEnumTypeAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTypeAnnonceWithAggregatesFilter<$PrismaModel> | $Enums.TypeAnnonce
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTypeAnnonceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTypeAnnonceFilter<$PrismaModel>
+}
+
+export type NestedEnumStatutAnnonceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatutAnnonce | Prisma.EnumStatutAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.StatutAnnonce[] | Prisma.ListEnumStatutAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatutAnnonce[] | Prisma.ListEnumStatutAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatutAnnonceWithAggregatesFilter<$PrismaModel> | $Enums.StatutAnnonce
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatutAnnonceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatutAnnonceFilter<$PrismaModel>
+}
+
+export type NestedEnumCibleAnnonceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CibleAnnonce | Prisma.EnumCibleAnnonceFieldRefInput<$PrismaModel>
+  in?: $Enums.CibleAnnonce[] | Prisma.ListEnumCibleAnnonceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CibleAnnonce[] | Prisma.ListEnumCibleAnnonceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCibleAnnonceWithAggregatesFilter<$PrismaModel> | $Enums.CibleAnnonce
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCibleAnnonceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCibleAnnonceFilter<$PrismaModel>
 }
 
 

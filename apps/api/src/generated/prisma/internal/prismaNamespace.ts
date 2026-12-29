@@ -477,7 +477,9 @@ export const ModelName = {
   AttestationScolarite: 'AttestationScolarite',
   Conversation: 'Conversation',
   ConversationParticipant: 'ConversationParticipant',
-  Message: 'Message'
+  Message: 'Message',
+  Annonce: 'Annonce',
+  AnnonceDestinataire: 'AnnonceDestinataire'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -493,7 +495,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "school" | "classe" | "professeur" | "dossierAdmission" | "contrat" | "remplacement" | "matiere" | "periode" | "note" | "document" | "r2OrphanCleanup" | "creneauHoraire" | "appel" | "presence" | "justificationAbsence" | "billetEntree" | "notification" | "cahierTexte" | "devoir" | "quiz" | "question" | "soumission" | "reponse" | "bulletinTemplate" | "deliberationSession" | "deliberationDecision" | "examenSalle" | "examenSession" | "examenSurveillance" | "examenIncident" | "signature" | "chapitre" | "sousChapitre" | "batiment" | "salle" | "reservationSalle" | "articleStock" | "mouvementStock" | "equipement" | "pretEquipement" | "ticketMaintenance" | "interventionMaintenance" | "vehicule" | "chauffeur" | "route" | "affectationTransport" | "sortieScolaire" | "participantSortie" | "autorisationParent" | "eleve" | "historiqueClasse" | "adresse" | "professionEleve" | "droitInscription" | "ecolage" | "paiementEcolage" | "ecolageConfig" | "ecolageEcheance" | "ajournement" | "ajournementLigne" | "relancePaiement" | "parent" | "responsableEleve" | "niveau" | "section" | "option" | "affectationClasse" | "regleAlerte" | "palierAlerte" | "alerteDeclenchee" | "sanctionEleve" | "suiviSante" | "offreCantine" | "affectationCantine" | "eleveAttachement" | "configAttestationScolarite" | "attestationScolarite" | "conversation" | "conversationParticipant" | "message"
+    modelProps: "user" | "school" | "classe" | "professeur" | "dossierAdmission" | "contrat" | "remplacement" | "matiere" | "periode" | "note" | "document" | "r2OrphanCleanup" | "creneauHoraire" | "appel" | "presence" | "justificationAbsence" | "billetEntree" | "notification" | "cahierTexte" | "devoir" | "quiz" | "question" | "soumission" | "reponse" | "bulletinTemplate" | "deliberationSession" | "deliberationDecision" | "examenSalle" | "examenSession" | "examenSurveillance" | "examenIncident" | "signature" | "chapitre" | "sousChapitre" | "batiment" | "salle" | "reservationSalle" | "articleStock" | "mouvementStock" | "equipement" | "pretEquipement" | "ticketMaintenance" | "interventionMaintenance" | "vehicule" | "chauffeur" | "route" | "affectationTransport" | "sortieScolaire" | "participantSortie" | "autorisationParent" | "eleve" | "historiqueClasse" | "adresse" | "professionEleve" | "droitInscription" | "ecolage" | "paiementEcolage" | "ecolageConfig" | "ecolageEcheance" | "ajournement" | "ajournementLigne" | "relancePaiement" | "parent" | "responsableEleve" | "niveau" | "section" | "option" | "affectationClasse" | "regleAlerte" | "palierAlerte" | "alerteDeclenchee" | "sanctionEleve" | "suiviSante" | "offreCantine" | "affectationCantine" | "eleveAttachement" | "configAttestationScolarite" | "attestationScolarite" | "conversation" | "conversationParticipant" | "message" | "annonce" | "annonceDestinataire"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6491,6 +6493,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Annonce: {
+      payload: Prisma.$AnnoncePayload<ExtArgs>
+      fields: Prisma.AnnonceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AnnonceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AnnonceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>
+        }
+        findFirst: {
+          args: Prisma.AnnonceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AnnonceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>
+        }
+        findMany: {
+          args: Prisma.AnnonceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>[]
+        }
+        create: {
+          args: Prisma.AnnonceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>
+        }
+        createMany: {
+          args: Prisma.AnnonceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AnnonceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>[]
+        }
+        delete: {
+          args: Prisma.AnnonceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>
+        }
+        update: {
+          args: Prisma.AnnonceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>
+        }
+        deleteMany: {
+          args: Prisma.AnnonceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AnnonceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AnnonceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>[]
+        }
+        upsert: {
+          args: Prisma.AnnonceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnoncePayload>
+        }
+        aggregate: {
+          args: Prisma.AnnonceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAnnonce>
+        }
+        groupBy: {
+          args: Prisma.AnnonceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnonceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AnnonceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnonceCountAggregateOutputType> | number
+        }
+      }
+    }
+    AnnonceDestinataire: {
+      payload: Prisma.$AnnonceDestinatairePayload<ExtArgs>
+      fields: Prisma.AnnonceDestinataireFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AnnonceDestinataireFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AnnonceDestinataireFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>
+        }
+        findFirst: {
+          args: Prisma.AnnonceDestinataireFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AnnonceDestinataireFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>
+        }
+        findMany: {
+          args: Prisma.AnnonceDestinataireFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>[]
+        }
+        create: {
+          args: Prisma.AnnonceDestinataireCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>
+        }
+        createMany: {
+          args: Prisma.AnnonceDestinataireCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AnnonceDestinataireCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>[]
+        }
+        delete: {
+          args: Prisma.AnnonceDestinataireDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>
+        }
+        update: {
+          args: Prisma.AnnonceDestinataireUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>
+        }
+        deleteMany: {
+          args: Prisma.AnnonceDestinataireDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AnnonceDestinataireUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AnnonceDestinataireUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>[]
+        }
+        upsert: {
+          args: Prisma.AnnonceDestinataireUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnonceDestinatairePayload>
+        }
+        aggregate: {
+          args: Prisma.AnnonceDestinataireAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAnnonceDestinataire>
+        }
+        groupBy: {
+          args: Prisma.AnnonceDestinataireGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnonceDestinataireGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AnnonceDestinataireCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnonceDestinataireCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -7865,6 +8015,39 @@ export const MessageScalarFieldEnum = {
 export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
 
 
+export const AnnonceScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  createdById: 'createdById',
+  type: 'type',
+  titre: 'titre',
+  contenu: 'contenu',
+  statut: 'statut',
+  cible: 'cible',
+  roles: 'roles',
+  classeIds: 'classeIds',
+  accuseRequis: 'accuseRequis',
+  publieLe: 'publieLe',
+  expireLe: 'expireLe',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AnnonceScalarFieldEnum = (typeof AnnonceScalarFieldEnum)[keyof typeof AnnonceScalarFieldEnum]
+
+
+export const AnnonceDestinataireScalarFieldEnum = {
+  id: 'id',
+  annonceId: 'annonceId',
+  userId: 'userId',
+  luAt: 'luAt',
+  accuseLe: 'accuseLe',
+  createdAt: 'createdAt'
+} as const
+
+export type AnnonceDestinataireScalarFieldEnum = (typeof AnnonceDestinataireScalarFieldEnum)[keyof typeof AnnonceDestinataireScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -8905,6 +9088,48 @@ export type EnumTypeAttestationScolariteFieldRefInput<$PrismaModel> = FieldRefIn
 export type ListEnumTypeAttestationScolariteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TypeAttestationScolarite[]'>
     
 
+
+/**
+ * Reference to a field of type 'TypeAnnonce'
+ */
+export type EnumTypeAnnonceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TypeAnnonce'>
+    
+
+
+/**
+ * Reference to a field of type 'TypeAnnonce[]'
+ */
+export type ListEnumTypeAnnonceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TypeAnnonce[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StatutAnnonce'
+ */
+export type EnumStatutAnnonceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatutAnnonce'>
+    
+
+
+/**
+ * Reference to a field of type 'StatutAnnonce[]'
+ */
+export type ListEnumStatutAnnonceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatutAnnonce[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CibleAnnonce'
+ */
+export type EnumCibleAnnonceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CibleAnnonce'>
+    
+
+
+/**
+ * Reference to a field of type 'CibleAnnonce[]'
+ */
+export type ListEnumCibleAnnonceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CibleAnnonce[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -9137,6 +9362,8 @@ export type GlobalOmitConfig = {
   conversation?: Prisma.ConversationOmit
   conversationParticipant?: Prisma.ConversationParticipantOmit
   message?: Prisma.MessageOmit
+  annonce?: Prisma.AnnonceOmit
+  annonceDestinataire?: Prisma.AnnonceDestinataireOmit
 }
 
 /* Types for Logging */

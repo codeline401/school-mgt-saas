@@ -131,7 +131,9 @@ export const ModelName = {
   AttestationScolarite: 'AttestationScolarite',
   Conversation: 'Conversation',
   ConversationParticipant: 'ConversationParticipant',
-  Message: 'Message'
+  Message: 'Message',
+  Annonce: 'Annonce',
+  AnnonceDestinataire: 'AnnonceDestinataire'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1483,6 +1485,39 @@ export const MessageScalarFieldEnum = {
 } as const
 
 export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
+
+
+export const AnnonceScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  createdById: 'createdById',
+  type: 'type',
+  titre: 'titre',
+  contenu: 'contenu',
+  statut: 'statut',
+  cible: 'cible',
+  roles: 'roles',
+  classeIds: 'classeIds',
+  accuseRequis: 'accuseRequis',
+  publieLe: 'publieLe',
+  expireLe: 'expireLe',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AnnonceScalarFieldEnum = (typeof AnnonceScalarFieldEnum)[keyof typeof AnnonceScalarFieldEnum]
+
+
+export const AnnonceDestinataireScalarFieldEnum = {
+  id: 'id',
+  annonceId: 'annonceId',
+  userId: 'userId',
+  luAt: 'luAt',
+  accuseLe: 'accuseLe',
+  createdAt: 'createdAt'
+} as const
+
+export type AnnonceDestinataireScalarFieldEnum = (typeof AnnonceDestinataireScalarFieldEnum)[keyof typeof AnnonceDestinataireScalarFieldEnum]
 
 
 export const SortOrder = {

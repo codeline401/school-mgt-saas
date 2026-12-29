@@ -38,6 +38,7 @@ import ecolageConfigRoutes from "./modules/parametres/ecolage/ecolageConfig.rout
 import { demarrerPlanificateurRelances } from "./modules/eleves/ecolages/relances/relance.service.js";
 import { demarrerPlanificateurAlertes } from "./modules/eleves/absences/alertes/alerte.moteur.js";
 import { demarrerNettoyageDocuments } from "./services/document.service.js";
+import { demarrerPlanificateurAnnonces } from "./modules/communication/annonces/annonce.planificateur.js";
 
 const app = express(); // Création de l'application Express
 const PORT = process.env.PORT || 5000;
@@ -265,6 +266,8 @@ demarrerPlanificateurRelances();
 demarrerPlanificateurAlertes();
 // Démarrage du planificateur de nettoyage des documents locaux
 demarrerNettoyageDocuments();
+// Démarrage du planificateur des annonces
+demarrerPlanificateurAnnonces();
 
 // Lancement du serveur
 app.listen(PORT, () => {

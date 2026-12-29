@@ -663,3 +663,30 @@ export const TypeAttestationScolarite = {
 } as const
 
 export type TypeAttestationScolarite = (typeof TypeAttestationScolarite)[keyof typeof TypeAttestationScolarite]
+
+
+export const TypeAnnonce = {
+  ANNONCE: 'ANNONCE',
+  CIRCULAIRE: 'CIRCULAIRE'
+} as const
+
+export type TypeAnnonce = (typeof TypeAnnonce)[keyof typeof TypeAnnonce]
+
+
+export const StatutAnnonce = {
+  BROUILLON: 'BROUILLON',
+  PROGRAMMEE: 'PROGRAMMEE',
+  PUBLIEE: 'PUBLIEE',
+  ARCHIVEE: 'ARCHIVEE'
+} as const
+
+export type StatutAnnonce = (typeof StatutAnnonce)[keyof typeof StatutAnnonce]
+
+
+export const CibleAnnonce = {
+  ECOLE: 'ECOLE',
+  ROLES: 'ROLES',
+  CLASSES: 'CLASSES'
+} as const
+
+export type CibleAnnonce = (typeof CibleAnnonce)[keyof typeof CibleAnnonce]
