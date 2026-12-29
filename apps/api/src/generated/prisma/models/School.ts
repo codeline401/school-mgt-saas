@@ -260,6 +260,7 @@ export type SchoolWhereInput = {
   creneauHoraires?: Prisma.CreneauHoraireListRelationFilter
   appels?: Prisma.AppelListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  annonces?: Prisma.AnnonceListRelationFilter
   cahierTextes?: Prisma.CahierTexteListRelationFilter
   quizzes?: Prisma.QuizListRelationFilter
   bulletinTemplate?: Prisma.XOR<Prisma.BulletinTemplateNullableScalarRelationFilter, Prisma.BulletinTemplateWhereInput> | null
@@ -336,6 +337,7 @@ export type SchoolOrderByWithRelationInput = {
   creneauHoraires?: Prisma.CreneauHoraireOrderByRelationAggregateInput
   appels?: Prisma.AppelOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  annonces?: Prisma.AnnonceOrderByRelationAggregateInput
   cahierTextes?: Prisma.CahierTexteOrderByRelationAggregateInput
   quizzes?: Prisma.QuizOrderByRelationAggregateInput
   bulletinTemplate?: Prisma.BulletinTemplateOrderByWithRelationInput
@@ -415,6 +417,7 @@ export type SchoolWhereUniqueInput = Prisma.AtLeast<{
   creneauHoraires?: Prisma.CreneauHoraireListRelationFilter
   appels?: Prisma.AppelListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  annonces?: Prisma.AnnonceListRelationFilter
   cahierTextes?: Prisma.CahierTexteListRelationFilter
   quizzes?: Prisma.QuizListRelationFilter
   bulletinTemplate?: Prisma.XOR<Prisma.BulletinTemplateNullableScalarRelationFilter, Prisma.BulletinTemplateWhereInput> | null
@@ -529,6 +532,7 @@ export type SchoolCreateInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -605,6 +609,7 @@ export type SchoolUncheckedCreateInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -681,6 +686,7 @@ export type SchoolUpdateInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -757,6 +763,7 @@ export type SchoolUncheckedUpdateInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -1757,6 +1764,20 @@ export type SchoolUpdateOneRequiredWithoutConversationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutConversationsInput, Prisma.SchoolUpdateWithoutConversationsInput>, Prisma.SchoolUncheckedUpdateWithoutConversationsInput>
 }
 
+export type SchoolCreateNestedOneWithoutAnnoncesInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutAnnoncesInput, Prisma.SchoolUncheckedCreateWithoutAnnoncesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutAnnoncesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutAnnoncesNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutAnnoncesInput, Prisma.SchoolUncheckedCreateWithoutAnnoncesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutAnnoncesInput
+  upsert?: Prisma.SchoolUpsertWithoutAnnoncesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutAnnoncesInput, Prisma.SchoolUpdateWithoutAnnoncesInput>, Prisma.SchoolUncheckedUpdateWithoutAnnoncesInput>
+}
+
 export type SchoolCreateWithoutUsersInput = {
   id?: string
   nom: string
@@ -1784,6 +1805,7 @@ export type SchoolCreateWithoutUsersInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -1859,6 +1881,7 @@ export type SchoolUncheckedCreateWithoutUsersInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -1950,6 +1973,7 @@ export type SchoolUpdateWithoutUsersInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -2025,6 +2049,7 @@ export type SchoolUncheckedUpdateWithoutUsersInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -2100,6 +2125,7 @@ export type SchoolCreateWithoutClassesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -2175,6 +2201,7 @@ export type SchoolUncheckedCreateWithoutClassesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -2266,6 +2293,7 @@ export type SchoolUpdateWithoutClassesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -2341,6 +2369,7 @@ export type SchoolUncheckedUpdateWithoutClassesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -2416,6 +2445,7 @@ export type SchoolCreateWithoutProfsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -2491,6 +2521,7 @@ export type SchoolUncheckedCreateWithoutProfsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -2582,6 +2613,7 @@ export type SchoolUpdateWithoutProfsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -2657,6 +2689,7 @@ export type SchoolUncheckedUpdateWithoutProfsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -2732,6 +2765,7 @@ export type SchoolCreateWithoutDossierAdmissionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -2807,6 +2841,7 @@ export type SchoolUncheckedCreateWithoutDossierAdmissionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -2898,6 +2933,7 @@ export type SchoolUpdateWithoutDossierAdmissionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -2973,6 +3009,7 @@ export type SchoolUncheckedUpdateWithoutDossierAdmissionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -3048,6 +3085,7 @@ export type SchoolCreateWithoutContratsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -3123,6 +3161,7 @@ export type SchoolUncheckedCreateWithoutContratsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -3214,6 +3253,7 @@ export type SchoolUpdateWithoutContratsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -3289,6 +3329,7 @@ export type SchoolUncheckedUpdateWithoutContratsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -3364,6 +3405,7 @@ export type SchoolCreateWithoutRemplacementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -3439,6 +3481,7 @@ export type SchoolUncheckedCreateWithoutRemplacementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -3530,6 +3573,7 @@ export type SchoolUpdateWithoutRemplacementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -3605,6 +3649,7 @@ export type SchoolUncheckedUpdateWithoutRemplacementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -3680,6 +3725,7 @@ export type SchoolCreateWithoutMatieresInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -3755,6 +3801,7 @@ export type SchoolUncheckedCreateWithoutMatieresInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -3846,6 +3893,7 @@ export type SchoolUpdateWithoutMatieresInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -3921,6 +3969,7 @@ export type SchoolUncheckedUpdateWithoutMatieresInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -3997,6 +4046,7 @@ export type SchoolCreateWithoutPeriodesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -4072,6 +4122,7 @@ export type SchoolUncheckedCreateWithoutPeriodesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -4163,6 +4214,7 @@ export type SchoolUpdateWithoutPeriodesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -4238,6 +4290,7 @@ export type SchoolUncheckedUpdateWithoutPeriodesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -4312,6 +4365,7 @@ export type SchoolCreateWithoutNotesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -4387,6 +4441,7 @@ export type SchoolUncheckedCreateWithoutNotesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -4478,6 +4533,7 @@ export type SchoolUpdateWithoutNotesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -4553,6 +4609,7 @@ export type SchoolUncheckedUpdateWithoutNotesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -4628,6 +4685,7 @@ export type SchoolCreateWithoutDocumentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -4703,6 +4761,7 @@ export type SchoolUncheckedCreateWithoutDocumentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -4794,6 +4853,7 @@ export type SchoolUpdateWithoutDocumentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -4869,6 +4929,7 @@ export type SchoolUncheckedUpdateWithoutDocumentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -4944,6 +5005,7 @@ export type SchoolCreateWithoutCreneauHorairesInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -5019,6 +5081,7 @@ export type SchoolUncheckedCreateWithoutCreneauHorairesInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -5110,6 +5173,7 @@ export type SchoolUpdateWithoutCreneauHorairesInput = {
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -5185,6 +5249,7 @@ export type SchoolUncheckedUpdateWithoutCreneauHorairesInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -5260,6 +5325,7 @@ export type SchoolCreateWithoutAppelsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -5335,6 +5401,7 @@ export type SchoolUncheckedCreateWithoutAppelsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -5426,6 +5493,7 @@ export type SchoolUpdateWithoutAppelsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -5501,6 +5569,7 @@ export type SchoolUncheckedUpdateWithoutAppelsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -5577,6 +5646,7 @@ export type SchoolCreateWithoutJustificationAbsencesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -5652,6 +5722,7 @@ export type SchoolUncheckedCreateWithoutJustificationAbsencesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -5743,6 +5814,7 @@ export type SchoolUpdateWithoutJustificationAbsencesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -5818,6 +5890,7 @@ export type SchoolUncheckedUpdateWithoutJustificationAbsencesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -5893,6 +5966,7 @@ export type SchoolCreateWithoutBilletEntreesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -5968,6 +6042,7 @@ export type SchoolUncheckedCreateWithoutBilletEntreesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -6059,6 +6134,7 @@ export type SchoolUpdateWithoutBilletEntreesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -6134,6 +6210,7 @@ export type SchoolUncheckedUpdateWithoutBilletEntreesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -6208,6 +6285,7 @@ export type SchoolCreateWithoutNotificationsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -6283,6 +6361,7 @@ export type SchoolUncheckedCreateWithoutNotificationsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -6374,6 +6453,7 @@ export type SchoolUpdateWithoutNotificationsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -6449,6 +6529,7 @@ export type SchoolUncheckedUpdateWithoutNotificationsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -6525,6 +6606,7 @@ export type SchoolCreateWithoutCahierTextesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
   deliberationSessions?: Prisma.DeliberationSessionCreateNestedManyWithoutSchoolInput
@@ -6600,6 +6682,7 @@ export type SchoolUncheckedCreateWithoutCahierTextesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
   deliberationSessions?: Prisma.DeliberationSessionUncheckedCreateNestedManyWithoutSchoolInput
@@ -6691,6 +6774,7 @@ export type SchoolUpdateWithoutCahierTextesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
   deliberationSessions?: Prisma.DeliberationSessionUpdateManyWithoutSchoolNestedInput
@@ -6766,6 +6850,7 @@ export type SchoolUncheckedUpdateWithoutCahierTextesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
   deliberationSessions?: Prisma.DeliberationSessionUncheckedUpdateManyWithoutSchoolNestedInput
@@ -6841,6 +6926,7 @@ export type SchoolCreateWithoutQuizzesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
   deliberationSessions?: Prisma.DeliberationSessionCreateNestedManyWithoutSchoolInput
@@ -6916,6 +7002,7 @@ export type SchoolUncheckedCreateWithoutQuizzesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
   deliberationSessions?: Prisma.DeliberationSessionUncheckedCreateNestedManyWithoutSchoolInput
@@ -7007,6 +7094,7 @@ export type SchoolUpdateWithoutQuizzesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
   deliberationSessions?: Prisma.DeliberationSessionUpdateManyWithoutSchoolNestedInput
@@ -7082,6 +7170,7 @@ export type SchoolUncheckedUpdateWithoutQuizzesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
   deliberationSessions?: Prisma.DeliberationSessionUncheckedUpdateManyWithoutSchoolNestedInput
@@ -7157,6 +7246,7 @@ export type SchoolCreateWithoutBulletinTemplateInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   deliberationSessions?: Prisma.DeliberationSessionCreateNestedManyWithoutSchoolInput
@@ -7232,6 +7322,7 @@ export type SchoolUncheckedCreateWithoutBulletinTemplateInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   deliberationSessions?: Prisma.DeliberationSessionUncheckedCreateNestedManyWithoutSchoolInput
@@ -7323,6 +7414,7 @@ export type SchoolUpdateWithoutBulletinTemplateInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   deliberationSessions?: Prisma.DeliberationSessionUpdateManyWithoutSchoolNestedInput
@@ -7398,6 +7490,7 @@ export type SchoolUncheckedUpdateWithoutBulletinTemplateInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   deliberationSessions?: Prisma.DeliberationSessionUncheckedUpdateManyWithoutSchoolNestedInput
@@ -7473,6 +7566,7 @@ export type SchoolCreateWithoutDeliberationSessionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -7548,6 +7642,7 @@ export type SchoolUncheckedCreateWithoutDeliberationSessionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -7639,6 +7734,7 @@ export type SchoolUpdateWithoutDeliberationSessionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -7714,6 +7810,7 @@ export type SchoolUncheckedUpdateWithoutDeliberationSessionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -7789,6 +7886,7 @@ export type SchoolCreateWithoutExamenSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -7864,6 +7962,7 @@ export type SchoolUncheckedCreateWithoutExamenSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -7955,6 +8054,7 @@ export type SchoolUpdateWithoutExamenSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -8030,6 +8130,7 @@ export type SchoolUncheckedUpdateWithoutExamenSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -8105,6 +8206,7 @@ export type SchoolCreateWithoutExamenSessionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -8180,6 +8282,7 @@ export type SchoolUncheckedCreateWithoutExamenSessionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -8271,6 +8374,7 @@ export type SchoolUpdateWithoutExamenSessionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -8346,6 +8450,7 @@ export type SchoolUncheckedUpdateWithoutExamenSessionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -8421,6 +8526,7 @@ export type SchoolCreateWithoutChapitresInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -8496,6 +8602,7 @@ export type SchoolUncheckedCreateWithoutChapitresInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -8587,6 +8694,7 @@ export type SchoolUpdateWithoutChapitresInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -8662,6 +8770,7 @@ export type SchoolUncheckedUpdateWithoutChapitresInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -8737,6 +8846,7 @@ export type SchoolCreateWithoutBatimentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -8812,6 +8922,7 @@ export type SchoolUncheckedCreateWithoutBatimentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -8903,6 +9014,7 @@ export type SchoolUpdateWithoutBatimentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -8978,6 +9090,7 @@ export type SchoolUncheckedUpdateWithoutBatimentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -9053,6 +9166,7 @@ export type SchoolCreateWithoutSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -9128,6 +9242,7 @@ export type SchoolUncheckedCreateWithoutSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -9219,6 +9334,7 @@ export type SchoolUpdateWithoutSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -9294,6 +9410,7 @@ export type SchoolUncheckedUpdateWithoutSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -9369,6 +9486,7 @@ export type SchoolCreateWithoutReservationSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -9444,6 +9562,7 @@ export type SchoolUncheckedCreateWithoutReservationSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -9535,6 +9654,7 @@ export type SchoolUpdateWithoutReservationSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -9610,6 +9730,7 @@ export type SchoolUncheckedUpdateWithoutReservationSallesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -9685,6 +9806,7 @@ export type SchoolCreateWithoutArticleStocksInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -9760,6 +9882,7 @@ export type SchoolUncheckedCreateWithoutArticleStocksInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -9851,6 +9974,7 @@ export type SchoolUpdateWithoutArticleStocksInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -9926,6 +10050,7 @@ export type SchoolUncheckedUpdateWithoutArticleStocksInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -10001,6 +10126,7 @@ export type SchoolCreateWithoutMouvementStocksInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -10076,6 +10202,7 @@ export type SchoolUncheckedCreateWithoutMouvementStocksInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -10167,6 +10294,7 @@ export type SchoolUpdateWithoutMouvementStocksInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -10242,6 +10370,7 @@ export type SchoolUncheckedUpdateWithoutMouvementStocksInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -10317,6 +10446,7 @@ export type SchoolCreateWithoutEquipementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -10392,6 +10522,7 @@ export type SchoolUncheckedCreateWithoutEquipementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -10483,6 +10614,7 @@ export type SchoolUpdateWithoutEquipementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -10558,6 +10690,7 @@ export type SchoolUncheckedUpdateWithoutEquipementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -10633,6 +10766,7 @@ export type SchoolCreateWithoutPretEquipementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -10708,6 +10842,7 @@ export type SchoolUncheckedCreateWithoutPretEquipementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -10799,6 +10934,7 @@ export type SchoolUpdateWithoutPretEquipementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -10874,6 +11010,7 @@ export type SchoolUncheckedUpdateWithoutPretEquipementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -10949,6 +11086,7 @@ export type SchoolCreateWithoutTicketMaintenancesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -11024,6 +11162,7 @@ export type SchoolUncheckedCreateWithoutTicketMaintenancesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -11115,6 +11254,7 @@ export type SchoolUpdateWithoutTicketMaintenancesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -11190,6 +11330,7 @@ export type SchoolUncheckedUpdateWithoutTicketMaintenancesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -11265,6 +11406,7 @@ export type SchoolCreateWithoutInterventionMaintenancesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -11340,6 +11482,7 @@ export type SchoolUncheckedCreateWithoutInterventionMaintenancesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -11431,6 +11574,7 @@ export type SchoolUpdateWithoutInterventionMaintenancesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -11506,6 +11650,7 @@ export type SchoolUncheckedUpdateWithoutInterventionMaintenancesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -11581,6 +11726,7 @@ export type SchoolCreateWithoutVehiculesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -11656,6 +11802,7 @@ export type SchoolUncheckedCreateWithoutVehiculesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -11747,6 +11894,7 @@ export type SchoolUpdateWithoutVehiculesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -11822,6 +11970,7 @@ export type SchoolUncheckedUpdateWithoutVehiculesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -11897,6 +12046,7 @@ export type SchoolCreateWithoutChauffeursInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -11972,6 +12122,7 @@ export type SchoolUncheckedCreateWithoutChauffeursInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -12063,6 +12214,7 @@ export type SchoolUpdateWithoutChauffeursInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -12138,6 +12290,7 @@ export type SchoolUncheckedUpdateWithoutChauffeursInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -12213,6 +12366,7 @@ export type SchoolCreateWithoutRoutesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -12288,6 +12442,7 @@ export type SchoolUncheckedCreateWithoutRoutesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -12379,6 +12534,7 @@ export type SchoolUpdateWithoutRoutesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -12454,6 +12610,7 @@ export type SchoolUncheckedUpdateWithoutRoutesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -12529,6 +12686,7 @@ export type SchoolCreateWithoutAffectationTransportsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -12604,6 +12762,7 @@ export type SchoolUncheckedCreateWithoutAffectationTransportsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -12695,6 +12854,7 @@ export type SchoolUpdateWithoutAffectationTransportsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -12770,6 +12930,7 @@ export type SchoolUncheckedUpdateWithoutAffectationTransportsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -12845,6 +13006,7 @@ export type SchoolCreateWithoutSortieScolairesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -12920,6 +13082,7 @@ export type SchoolUncheckedCreateWithoutSortieScolairesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -13011,6 +13174,7 @@ export type SchoolUpdateWithoutSortieScolairesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -13086,6 +13250,7 @@ export type SchoolUncheckedUpdateWithoutSortieScolairesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -13161,6 +13326,7 @@ export type SchoolCreateWithoutParticipantSortiesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -13236,6 +13402,7 @@ export type SchoolUncheckedCreateWithoutParticipantSortiesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -13327,6 +13494,7 @@ export type SchoolUpdateWithoutParticipantSortiesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -13402,6 +13570,7 @@ export type SchoolUncheckedUpdateWithoutParticipantSortiesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -13477,6 +13646,7 @@ export type SchoolCreateWithoutAutorisationParentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -13552,6 +13722,7 @@ export type SchoolUncheckedCreateWithoutAutorisationParentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -13643,6 +13814,7 @@ export type SchoolUpdateWithoutAutorisationParentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -13718,6 +13890,7 @@ export type SchoolUncheckedUpdateWithoutAutorisationParentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -13792,6 +13965,7 @@ export type SchoolCreateWithoutElevesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -13867,6 +14041,7 @@ export type SchoolUncheckedCreateWithoutElevesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -13958,6 +14133,7 @@ export type SchoolUpdateWithoutElevesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -14033,6 +14209,7 @@ export type SchoolUncheckedUpdateWithoutElevesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -14109,6 +14286,7 @@ export type SchoolCreateWithoutDroitInscriptionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -14184,6 +14362,7 @@ export type SchoolUncheckedCreateWithoutDroitInscriptionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -14275,6 +14454,7 @@ export type SchoolUpdateWithoutDroitInscriptionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -14350,6 +14530,7 @@ export type SchoolUncheckedUpdateWithoutDroitInscriptionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -14425,6 +14606,7 @@ export type SchoolCreateWithoutEcolagesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -14500,6 +14682,7 @@ export type SchoolUncheckedCreateWithoutEcolagesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -14591,6 +14774,7 @@ export type SchoolUpdateWithoutEcolagesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -14666,6 +14850,7 @@ export type SchoolUncheckedUpdateWithoutEcolagesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -14741,6 +14926,7 @@ export type SchoolCreateWithoutPaiementEcolagesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -14816,6 +15002,7 @@ export type SchoolUncheckedCreateWithoutPaiementEcolagesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -14907,6 +15094,7 @@ export type SchoolUpdateWithoutPaiementEcolagesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -14982,6 +15170,7 @@ export type SchoolUncheckedUpdateWithoutPaiementEcolagesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -15057,6 +15246,7 @@ export type SchoolCreateWithoutEcolageConfigsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -15132,6 +15322,7 @@ export type SchoolUncheckedCreateWithoutEcolageConfigsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -15223,6 +15414,7 @@ export type SchoolUpdateWithoutEcolageConfigsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -15298,6 +15490,7 @@ export type SchoolUncheckedUpdateWithoutEcolageConfigsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -15373,6 +15566,7 @@ export type SchoolCreateWithoutAjournementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -15448,6 +15642,7 @@ export type SchoolUncheckedCreateWithoutAjournementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -15539,6 +15734,7 @@ export type SchoolUpdateWithoutAjournementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -15614,6 +15810,7 @@ export type SchoolUncheckedUpdateWithoutAjournementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -15689,6 +15886,7 @@ export type SchoolCreateWithoutRelancePaiementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -15764,6 +15962,7 @@ export type SchoolUncheckedCreateWithoutRelancePaiementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -15855,6 +16054,7 @@ export type SchoolUpdateWithoutRelancePaiementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -15930,6 +16130,7 @@ export type SchoolUncheckedUpdateWithoutRelancePaiementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -16004,6 +16205,7 @@ export type SchoolCreateWithoutParentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -16079,6 +16281,7 @@ export type SchoolUncheckedCreateWithoutParentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -16170,6 +16373,7 @@ export type SchoolUpdateWithoutParentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -16245,6 +16449,7 @@ export type SchoolUncheckedUpdateWithoutParentsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -16321,6 +16526,7 @@ export type SchoolCreateWithoutNiveausInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -16396,6 +16602,7 @@ export type SchoolUncheckedCreateWithoutNiveausInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -16487,6 +16694,7 @@ export type SchoolUpdateWithoutNiveausInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -16562,6 +16770,7 @@ export type SchoolUncheckedUpdateWithoutNiveausInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -16637,6 +16846,7 @@ export type SchoolCreateWithoutSectionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -16712,6 +16922,7 @@ export type SchoolUncheckedCreateWithoutSectionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -16803,6 +17014,7 @@ export type SchoolUpdateWithoutSectionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -16878,6 +17090,7 @@ export type SchoolUncheckedUpdateWithoutSectionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -16953,6 +17166,7 @@ export type SchoolCreateWithoutOptionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -17028,6 +17242,7 @@ export type SchoolUncheckedCreateWithoutOptionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -17119,6 +17334,7 @@ export type SchoolUpdateWithoutOptionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -17194,6 +17410,7 @@ export type SchoolUncheckedUpdateWithoutOptionsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -17269,6 +17486,7 @@ export type SchoolCreateWithoutAffectationClassesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -17344,6 +17562,7 @@ export type SchoolUncheckedCreateWithoutAffectationClassesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -17435,6 +17654,7 @@ export type SchoolUpdateWithoutAffectationClassesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -17510,6 +17730,7 @@ export type SchoolUncheckedUpdateWithoutAffectationClassesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -17585,6 +17806,7 @@ export type SchoolCreateWithoutRegleAlertesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -17660,6 +17882,7 @@ export type SchoolUncheckedCreateWithoutRegleAlertesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -17751,6 +17974,7 @@ export type SchoolUpdateWithoutRegleAlertesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -17826,6 +18050,7 @@ export type SchoolUncheckedUpdateWithoutRegleAlertesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -17901,6 +18126,7 @@ export type SchoolCreateWithoutAlerteDeclencheesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -17976,6 +18202,7 @@ export type SchoolUncheckedCreateWithoutAlerteDeclencheesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -18067,6 +18294,7 @@ export type SchoolUpdateWithoutAlerteDeclencheesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -18142,6 +18370,7 @@ export type SchoolUncheckedUpdateWithoutAlerteDeclencheesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -18217,6 +18446,7 @@ export type SchoolCreateWithoutSanctionElevesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -18292,6 +18522,7 @@ export type SchoolUncheckedCreateWithoutSanctionElevesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -18383,6 +18614,7 @@ export type SchoolUpdateWithoutSanctionElevesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -18458,6 +18690,7 @@ export type SchoolUncheckedUpdateWithoutSanctionElevesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -18533,6 +18766,7 @@ export type SchoolCreateWithoutSuiviSantesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -18608,6 +18842,7 @@ export type SchoolUncheckedCreateWithoutSuiviSantesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -18699,6 +18934,7 @@ export type SchoolUpdateWithoutSuiviSantesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -18774,6 +19010,7 @@ export type SchoolUncheckedUpdateWithoutSuiviSantesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -18849,6 +19086,7 @@ export type SchoolCreateWithoutOffreCantinesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -18924,6 +19162,7 @@ export type SchoolUncheckedCreateWithoutOffreCantinesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -19015,6 +19254,7 @@ export type SchoolUpdateWithoutOffreCantinesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -19090,6 +19330,7 @@ export type SchoolUncheckedUpdateWithoutOffreCantinesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -19165,6 +19406,7 @@ export type SchoolCreateWithoutAffectationCantinesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -19240,6 +19482,7 @@ export type SchoolUncheckedCreateWithoutAffectationCantinesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -19331,6 +19574,7 @@ export type SchoolUpdateWithoutAffectationCantinesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -19406,6 +19650,7 @@ export type SchoolUncheckedUpdateWithoutAffectationCantinesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -19481,6 +19726,7 @@ export type SchoolCreateWithoutEleveAttachementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -19556,6 +19802,7 @@ export type SchoolUncheckedCreateWithoutEleveAttachementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -19647,6 +19894,7 @@ export type SchoolUpdateWithoutEleveAttachementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -19722,6 +19970,7 @@ export type SchoolUncheckedUpdateWithoutEleveAttachementsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -19797,6 +20046,7 @@ export type SchoolCreateWithoutConfigAttestationScolairesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -19872,6 +20122,7 @@ export type SchoolUncheckedCreateWithoutConfigAttestationScolairesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -19963,6 +20214,7 @@ export type SchoolUpdateWithoutConfigAttestationScolairesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -20038,6 +20290,7 @@ export type SchoolUncheckedUpdateWithoutConfigAttestationScolairesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -20113,6 +20366,7 @@ export type SchoolCreateWithoutAttestationScolaritesInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -20188,6 +20442,7 @@ export type SchoolUncheckedCreateWithoutAttestationScolaritesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -20279,6 +20534,7 @@ export type SchoolUpdateWithoutAttestationScolaritesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -20354,6 +20610,7 @@ export type SchoolUncheckedUpdateWithoutAttestationScolaritesInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -20429,6 +20686,7 @@ export type SchoolCreateWithoutConversationsInput = {
   creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
@@ -20504,6 +20762,7 @@ export type SchoolUncheckedCreateWithoutConversationsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
   appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  annonces?: Prisma.AnnonceUncheckedCreateNestedManyWithoutSchoolInput
   cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
   quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
@@ -20595,6 +20854,7 @@ export type SchoolUpdateWithoutConversationsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
@@ -20670,6 +20930,7 @@ export type SchoolUncheckedUpdateWithoutConversationsInput = {
   creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
   appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  annonces?: Prisma.AnnonceUncheckedUpdateManyWithoutSchoolNestedInput
   cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
   quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
   bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
@@ -20717,6 +20978,326 @@ export type SchoolUncheckedUpdateWithoutConversationsInput = {
   attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
+export type SchoolCreateWithoutAnnoncesInput = {
+  id?: string
+  nom: string
+  tenantKey?: string
+  inviteCode?: string
+  adresse?: string | null
+  telephone?: string | null
+  email?: string | null
+  logoUrl?: string | null
+  devise?: string | null
+  slogan?: string | null
+  siteWeb?: string | null
+  numAutorisation?: string | null
+  createdAt?: Date | string
+  classes?: Prisma.ClasseCreateNestedManyWithoutSchoolInput
+  eleves?: Prisma.EleveCreateNestedManyWithoutSchoolInput
+  profs?: Prisma.ProfesseurCreateNestedManyWithoutSchoolInput
+  users?: Prisma.UserCreateNestedManyWithoutSchoolInput
+  parents?: Prisma.ParentCreateNestedManyWithoutSchoolInput
+  dossierAdmissions?: Prisma.DossierAdmissionCreateNestedManyWithoutSchoolInput
+  contrats?: Prisma.ContratCreateNestedManyWithoutSchoolInput
+  remplacements?: Prisma.RemplacementCreateNestedManyWithoutSchoolInput
+  matieres?: Prisma.MatiereCreateNestedManyWithoutSchoolInput
+  notes?: Prisma.NoteCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutSchoolInput
+  creneauHoraires?: Prisma.CreneauHoraireCreateNestedManyWithoutSchoolInput
+  appels?: Prisma.AppelCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  cahierTextes?: Prisma.CahierTexteCreateNestedManyWithoutSchoolInput
+  quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
+  bulletinTemplate?: Prisma.BulletinTemplateCreateNestedOneWithoutSchoolInput
+  deliberationSessions?: Prisma.DeliberationSessionCreateNestedManyWithoutSchoolInput
+  examenSalles?: Prisma.ExamenSalleCreateNestedManyWithoutSchoolInput
+  examenSessions?: Prisma.ExamenSessionCreateNestedManyWithoutSchoolInput
+  periodes?: Prisma.PeriodeCreateNestedManyWithoutSchoolInput
+  chapitres?: Prisma.ChapitreCreateNestedManyWithoutSchoolInput
+  batiments?: Prisma.BatimentCreateNestedManyWithoutSchoolInput
+  salles?: Prisma.SalleCreateNestedManyWithoutSchoolInput
+  reservationSalles?: Prisma.ReservationSalleCreateNestedManyWithoutSchoolInput
+  articleStocks?: Prisma.ArticleStockCreateNestedManyWithoutSchoolInput
+  mouvementStocks?: Prisma.MouvementStockCreateNestedManyWithoutSchoolInput
+  equipements?: Prisma.EquipementCreateNestedManyWithoutSchoolInput
+  pretEquipements?: Prisma.PretEquipementCreateNestedManyWithoutSchoolInput
+  ticketMaintenances?: Prisma.TicketMaintenanceCreateNestedManyWithoutSchoolInput
+  interventionMaintenances?: Prisma.InterventionMaintenanceCreateNestedManyWithoutSchoolInput
+  vehicules?: Prisma.VehiculeCreateNestedManyWithoutSchoolInput
+  chauffeurs?: Prisma.ChauffeurCreateNestedManyWithoutSchoolInput
+  routes?: Prisma.RouteCreateNestedManyWithoutSchoolInput
+  affectationTransports?: Prisma.AffectationTransportCreateNestedManyWithoutSchoolInput
+  sortieScolaires?: Prisma.SortieScolaireCreateNestedManyWithoutSchoolInput
+  participantSorties?: Prisma.ParticipantSortieCreateNestedManyWithoutSchoolInput
+  autorisationParents?: Prisma.AutorisationParentCreateNestedManyWithoutSchoolInput
+  droitInscriptions?: Prisma.DroitInscriptionCreateNestedManyWithoutSchoolInput
+  ecolages?: Prisma.EcolageCreateNestedManyWithoutSchoolInput
+  niveaus?: Prisma.NiveauCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  options?: Prisma.OptionCreateNestedManyWithoutSchoolInput
+  affectationClasses?: Prisma.AffectationClasseCreateNestedManyWithoutSchoolInput
+  paiementEcolages?: Prisma.PaiementEcolageCreateNestedManyWithoutSchoolInput
+  ecolageConfigs?: Prisma.EcolageConfigCreateNestedManyWithoutSchoolInput
+  ajournements?: Prisma.AjournementCreateNestedManyWithoutSchoolInput
+  relancePaiements?: Prisma.RelancePaiementCreateNestedManyWithoutSchoolInput
+  justificationAbsences?: Prisma.JustificationAbsenceCreateNestedManyWithoutSchoolInput
+  billetEntrees?: Prisma.BilletEntreeCreateNestedManyWithoutSchoolInput
+  regleAlertes?: Prisma.RegleAlerteCreateNestedManyWithoutSchoolInput
+  alerteDeclenchees?: Prisma.AlerteDeclencheeCreateNestedManyWithoutSchoolInput
+  sanctionEleves?: Prisma.SanctionEleveCreateNestedManyWithoutSchoolInput
+  suiviSantes?: Prisma.SuiviSanteCreateNestedManyWithoutSchoolInput
+  offreCantines?: Prisma.OffreCantineCreateNestedManyWithoutSchoolInput
+  affectationCantines?: Prisma.AffectationCantineCreateNestedManyWithoutSchoolInput
+  eleveAttachements?: Prisma.EleveAttachementCreateNestedManyWithoutSchoolInput
+  configAttestationScolaires?: Prisma.ConfigAttestationScolariteCreateNestedManyWithoutSchoolInput
+  attestationScolarites?: Prisma.AttestationScolariteCreateNestedManyWithoutSchoolInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutAnnoncesInput = {
+  id?: string
+  nom: string
+  tenantKey?: string
+  inviteCode?: string
+  adresse?: string | null
+  telephone?: string | null
+  email?: string | null
+  logoUrl?: string | null
+  devise?: string | null
+  slogan?: string | null
+  siteWeb?: string | null
+  numAutorisation?: string | null
+  createdAt?: Date | string
+  classes?: Prisma.ClasseUncheckedCreateNestedManyWithoutSchoolInput
+  eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutSchoolInput
+  profs?: Prisma.ProfesseurUncheckedCreateNestedManyWithoutSchoolInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutSchoolInput
+  parents?: Prisma.ParentUncheckedCreateNestedManyWithoutSchoolInput
+  dossierAdmissions?: Prisma.DossierAdmissionUncheckedCreateNestedManyWithoutSchoolInput
+  contrats?: Prisma.ContratUncheckedCreateNestedManyWithoutSchoolInput
+  remplacements?: Prisma.RemplacementUncheckedCreateNestedManyWithoutSchoolInput
+  matieres?: Prisma.MatiereUncheckedCreateNestedManyWithoutSchoolInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutSchoolInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutSchoolInput
+  creneauHoraires?: Prisma.CreneauHoraireUncheckedCreateNestedManyWithoutSchoolInput
+  appels?: Prisma.AppelUncheckedCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  cahierTextes?: Prisma.CahierTexteUncheckedCreateNestedManyWithoutSchoolInput
+  quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
+  bulletinTemplate?: Prisma.BulletinTemplateUncheckedCreateNestedOneWithoutSchoolInput
+  deliberationSessions?: Prisma.DeliberationSessionUncheckedCreateNestedManyWithoutSchoolInput
+  examenSalles?: Prisma.ExamenSalleUncheckedCreateNestedManyWithoutSchoolInput
+  examenSessions?: Prisma.ExamenSessionUncheckedCreateNestedManyWithoutSchoolInput
+  periodes?: Prisma.PeriodeUncheckedCreateNestedManyWithoutSchoolInput
+  chapitres?: Prisma.ChapitreUncheckedCreateNestedManyWithoutSchoolInput
+  batiments?: Prisma.BatimentUncheckedCreateNestedManyWithoutSchoolInput
+  salles?: Prisma.SalleUncheckedCreateNestedManyWithoutSchoolInput
+  reservationSalles?: Prisma.ReservationSalleUncheckedCreateNestedManyWithoutSchoolInput
+  articleStocks?: Prisma.ArticleStockUncheckedCreateNestedManyWithoutSchoolInput
+  mouvementStocks?: Prisma.MouvementStockUncheckedCreateNestedManyWithoutSchoolInput
+  equipements?: Prisma.EquipementUncheckedCreateNestedManyWithoutSchoolInput
+  pretEquipements?: Prisma.PretEquipementUncheckedCreateNestedManyWithoutSchoolInput
+  ticketMaintenances?: Prisma.TicketMaintenanceUncheckedCreateNestedManyWithoutSchoolInput
+  interventionMaintenances?: Prisma.InterventionMaintenanceUncheckedCreateNestedManyWithoutSchoolInput
+  vehicules?: Prisma.VehiculeUncheckedCreateNestedManyWithoutSchoolInput
+  chauffeurs?: Prisma.ChauffeurUncheckedCreateNestedManyWithoutSchoolInput
+  routes?: Prisma.RouteUncheckedCreateNestedManyWithoutSchoolInput
+  affectationTransports?: Prisma.AffectationTransportUncheckedCreateNestedManyWithoutSchoolInput
+  sortieScolaires?: Prisma.SortieScolaireUncheckedCreateNestedManyWithoutSchoolInput
+  participantSorties?: Prisma.ParticipantSortieUncheckedCreateNestedManyWithoutSchoolInput
+  autorisationParents?: Prisma.AutorisationParentUncheckedCreateNestedManyWithoutSchoolInput
+  droitInscriptions?: Prisma.DroitInscriptionUncheckedCreateNestedManyWithoutSchoolInput
+  ecolages?: Prisma.EcolageUncheckedCreateNestedManyWithoutSchoolInput
+  niveaus?: Prisma.NiveauUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  options?: Prisma.OptionUncheckedCreateNestedManyWithoutSchoolInput
+  affectationClasses?: Prisma.AffectationClasseUncheckedCreateNestedManyWithoutSchoolInput
+  paiementEcolages?: Prisma.PaiementEcolageUncheckedCreateNestedManyWithoutSchoolInput
+  ecolageConfigs?: Prisma.EcolageConfigUncheckedCreateNestedManyWithoutSchoolInput
+  ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutSchoolInput
+  relancePaiements?: Prisma.RelancePaiementUncheckedCreateNestedManyWithoutSchoolInput
+  justificationAbsences?: Prisma.JustificationAbsenceUncheckedCreateNestedManyWithoutSchoolInput
+  billetEntrees?: Prisma.BilletEntreeUncheckedCreateNestedManyWithoutSchoolInput
+  regleAlertes?: Prisma.RegleAlerteUncheckedCreateNestedManyWithoutSchoolInput
+  alerteDeclenchees?: Prisma.AlerteDeclencheeUncheckedCreateNestedManyWithoutSchoolInput
+  sanctionEleves?: Prisma.SanctionEleveUncheckedCreateNestedManyWithoutSchoolInput
+  suiviSantes?: Prisma.SuiviSanteUncheckedCreateNestedManyWithoutSchoolInput
+  offreCantines?: Prisma.OffreCantineUncheckedCreateNestedManyWithoutSchoolInput
+  affectationCantines?: Prisma.AffectationCantineUncheckedCreateNestedManyWithoutSchoolInput
+  eleveAttachements?: Prisma.EleveAttachementUncheckedCreateNestedManyWithoutSchoolInput
+  configAttestationScolaires?: Prisma.ConfigAttestationScolariteUncheckedCreateNestedManyWithoutSchoolInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedCreateNestedManyWithoutSchoolInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutAnnoncesInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutAnnoncesInput, Prisma.SchoolUncheckedCreateWithoutAnnoncesInput>
+}
+
+export type SchoolUpsertWithoutAnnoncesInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutAnnoncesInput, Prisma.SchoolUncheckedUpdateWithoutAnnoncesInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutAnnoncesInput, Prisma.SchoolUncheckedCreateWithoutAnnoncesInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutAnnoncesInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutAnnoncesInput, Prisma.SchoolUncheckedUpdateWithoutAnnoncesInput>
+}
+
+export type SchoolUpdateWithoutAnnoncesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantKey?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  devise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  siteWeb?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numAutorisation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classes?: Prisma.ClasseUpdateManyWithoutSchoolNestedInput
+  eleves?: Prisma.EleveUpdateManyWithoutSchoolNestedInput
+  profs?: Prisma.ProfesseurUpdateManyWithoutSchoolNestedInput
+  users?: Prisma.UserUpdateManyWithoutSchoolNestedInput
+  parents?: Prisma.ParentUpdateManyWithoutSchoolNestedInput
+  dossierAdmissions?: Prisma.DossierAdmissionUpdateManyWithoutSchoolNestedInput
+  contrats?: Prisma.ContratUpdateManyWithoutSchoolNestedInput
+  remplacements?: Prisma.RemplacementUpdateManyWithoutSchoolNestedInput
+  matieres?: Prisma.MatiereUpdateManyWithoutSchoolNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutSchoolNestedInput
+  creneauHoraires?: Prisma.CreneauHoraireUpdateManyWithoutSchoolNestedInput
+  appels?: Prisma.AppelUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  cahierTextes?: Prisma.CahierTexteUpdateManyWithoutSchoolNestedInput
+  quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
+  bulletinTemplate?: Prisma.BulletinTemplateUpdateOneWithoutSchoolNestedInput
+  deliberationSessions?: Prisma.DeliberationSessionUpdateManyWithoutSchoolNestedInput
+  examenSalles?: Prisma.ExamenSalleUpdateManyWithoutSchoolNestedInput
+  examenSessions?: Prisma.ExamenSessionUpdateManyWithoutSchoolNestedInput
+  periodes?: Prisma.PeriodeUpdateManyWithoutSchoolNestedInput
+  chapitres?: Prisma.ChapitreUpdateManyWithoutSchoolNestedInput
+  batiments?: Prisma.BatimentUpdateManyWithoutSchoolNestedInput
+  salles?: Prisma.SalleUpdateManyWithoutSchoolNestedInput
+  reservationSalles?: Prisma.ReservationSalleUpdateManyWithoutSchoolNestedInput
+  articleStocks?: Prisma.ArticleStockUpdateManyWithoutSchoolNestedInput
+  mouvementStocks?: Prisma.MouvementStockUpdateManyWithoutSchoolNestedInput
+  equipements?: Prisma.EquipementUpdateManyWithoutSchoolNestedInput
+  pretEquipements?: Prisma.PretEquipementUpdateManyWithoutSchoolNestedInput
+  ticketMaintenances?: Prisma.TicketMaintenanceUpdateManyWithoutSchoolNestedInput
+  interventionMaintenances?: Prisma.InterventionMaintenanceUpdateManyWithoutSchoolNestedInput
+  vehicules?: Prisma.VehiculeUpdateManyWithoutSchoolNestedInput
+  chauffeurs?: Prisma.ChauffeurUpdateManyWithoutSchoolNestedInput
+  routes?: Prisma.RouteUpdateManyWithoutSchoolNestedInput
+  affectationTransports?: Prisma.AffectationTransportUpdateManyWithoutSchoolNestedInput
+  sortieScolaires?: Prisma.SortieScolaireUpdateManyWithoutSchoolNestedInput
+  participantSorties?: Prisma.ParticipantSortieUpdateManyWithoutSchoolNestedInput
+  autorisationParents?: Prisma.AutorisationParentUpdateManyWithoutSchoolNestedInput
+  droitInscriptions?: Prisma.DroitInscriptionUpdateManyWithoutSchoolNestedInput
+  ecolages?: Prisma.EcolageUpdateManyWithoutSchoolNestedInput
+  niveaus?: Prisma.NiveauUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  options?: Prisma.OptionUpdateManyWithoutSchoolNestedInput
+  affectationClasses?: Prisma.AffectationClasseUpdateManyWithoutSchoolNestedInput
+  paiementEcolages?: Prisma.PaiementEcolageUpdateManyWithoutSchoolNestedInput
+  ecolageConfigs?: Prisma.EcolageConfigUpdateManyWithoutSchoolNestedInput
+  ajournements?: Prisma.AjournementUpdateManyWithoutSchoolNestedInput
+  relancePaiements?: Prisma.RelancePaiementUpdateManyWithoutSchoolNestedInput
+  justificationAbsences?: Prisma.JustificationAbsenceUpdateManyWithoutSchoolNestedInput
+  billetEntrees?: Prisma.BilletEntreeUpdateManyWithoutSchoolNestedInput
+  regleAlertes?: Prisma.RegleAlerteUpdateManyWithoutSchoolNestedInput
+  alerteDeclenchees?: Prisma.AlerteDeclencheeUpdateManyWithoutSchoolNestedInput
+  sanctionEleves?: Prisma.SanctionEleveUpdateManyWithoutSchoolNestedInput
+  suiviSantes?: Prisma.SuiviSanteUpdateManyWithoutSchoolNestedInput
+  offreCantines?: Prisma.OffreCantineUpdateManyWithoutSchoolNestedInput
+  affectationCantines?: Prisma.AffectationCantineUpdateManyWithoutSchoolNestedInput
+  eleveAttachements?: Prisma.EleveAttachementUpdateManyWithoutSchoolNestedInput
+  configAttestationScolaires?: Prisma.ConfigAttestationScolariteUpdateManyWithoutSchoolNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUpdateManyWithoutSchoolNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutAnnoncesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantKey?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  devise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  siteWeb?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numAutorisation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classes?: Prisma.ClasseUncheckedUpdateManyWithoutSchoolNestedInput
+  eleves?: Prisma.EleveUncheckedUpdateManyWithoutSchoolNestedInput
+  profs?: Prisma.ProfesseurUncheckedUpdateManyWithoutSchoolNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutSchoolNestedInput
+  parents?: Prisma.ParentUncheckedUpdateManyWithoutSchoolNestedInput
+  dossierAdmissions?: Prisma.DossierAdmissionUncheckedUpdateManyWithoutSchoolNestedInput
+  contrats?: Prisma.ContratUncheckedUpdateManyWithoutSchoolNestedInput
+  remplacements?: Prisma.RemplacementUncheckedUpdateManyWithoutSchoolNestedInput
+  matieres?: Prisma.MatiereUncheckedUpdateManyWithoutSchoolNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutSchoolNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  creneauHoraires?: Prisma.CreneauHoraireUncheckedUpdateManyWithoutSchoolNestedInput
+  appels?: Prisma.AppelUncheckedUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  cahierTextes?: Prisma.CahierTexteUncheckedUpdateManyWithoutSchoolNestedInput
+  quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
+  bulletinTemplate?: Prisma.BulletinTemplateUncheckedUpdateOneWithoutSchoolNestedInput
+  deliberationSessions?: Prisma.DeliberationSessionUncheckedUpdateManyWithoutSchoolNestedInput
+  examenSalles?: Prisma.ExamenSalleUncheckedUpdateManyWithoutSchoolNestedInput
+  examenSessions?: Prisma.ExamenSessionUncheckedUpdateManyWithoutSchoolNestedInput
+  periodes?: Prisma.PeriodeUncheckedUpdateManyWithoutSchoolNestedInput
+  chapitres?: Prisma.ChapitreUncheckedUpdateManyWithoutSchoolNestedInput
+  batiments?: Prisma.BatimentUncheckedUpdateManyWithoutSchoolNestedInput
+  salles?: Prisma.SalleUncheckedUpdateManyWithoutSchoolNestedInput
+  reservationSalles?: Prisma.ReservationSalleUncheckedUpdateManyWithoutSchoolNestedInput
+  articleStocks?: Prisma.ArticleStockUncheckedUpdateManyWithoutSchoolNestedInput
+  mouvementStocks?: Prisma.MouvementStockUncheckedUpdateManyWithoutSchoolNestedInput
+  equipements?: Prisma.EquipementUncheckedUpdateManyWithoutSchoolNestedInput
+  pretEquipements?: Prisma.PretEquipementUncheckedUpdateManyWithoutSchoolNestedInput
+  ticketMaintenances?: Prisma.TicketMaintenanceUncheckedUpdateManyWithoutSchoolNestedInput
+  interventionMaintenances?: Prisma.InterventionMaintenanceUncheckedUpdateManyWithoutSchoolNestedInput
+  vehicules?: Prisma.VehiculeUncheckedUpdateManyWithoutSchoolNestedInput
+  chauffeurs?: Prisma.ChauffeurUncheckedUpdateManyWithoutSchoolNestedInput
+  routes?: Prisma.RouteUncheckedUpdateManyWithoutSchoolNestedInput
+  affectationTransports?: Prisma.AffectationTransportUncheckedUpdateManyWithoutSchoolNestedInput
+  sortieScolaires?: Prisma.SortieScolaireUncheckedUpdateManyWithoutSchoolNestedInput
+  participantSorties?: Prisma.ParticipantSortieUncheckedUpdateManyWithoutSchoolNestedInput
+  autorisationParents?: Prisma.AutorisationParentUncheckedUpdateManyWithoutSchoolNestedInput
+  droitInscriptions?: Prisma.DroitInscriptionUncheckedUpdateManyWithoutSchoolNestedInput
+  ecolages?: Prisma.EcolageUncheckedUpdateManyWithoutSchoolNestedInput
+  niveaus?: Prisma.NiveauUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  options?: Prisma.OptionUncheckedUpdateManyWithoutSchoolNestedInput
+  affectationClasses?: Prisma.AffectationClasseUncheckedUpdateManyWithoutSchoolNestedInput
+  paiementEcolages?: Prisma.PaiementEcolageUncheckedUpdateManyWithoutSchoolNestedInput
+  ecolageConfigs?: Prisma.EcolageConfigUncheckedUpdateManyWithoutSchoolNestedInput
+  ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutSchoolNestedInput
+  relancePaiements?: Prisma.RelancePaiementUncheckedUpdateManyWithoutSchoolNestedInput
+  justificationAbsences?: Prisma.JustificationAbsenceUncheckedUpdateManyWithoutSchoolNestedInput
+  billetEntrees?: Prisma.BilletEntreeUncheckedUpdateManyWithoutSchoolNestedInput
+  regleAlertes?: Prisma.RegleAlerteUncheckedUpdateManyWithoutSchoolNestedInput
+  alerteDeclenchees?: Prisma.AlerteDeclencheeUncheckedUpdateManyWithoutSchoolNestedInput
+  sanctionEleves?: Prisma.SanctionEleveUncheckedUpdateManyWithoutSchoolNestedInput
+  suiviSantes?: Prisma.SuiviSanteUncheckedUpdateManyWithoutSchoolNestedInput
+  offreCantines?: Prisma.OffreCantineUncheckedUpdateManyWithoutSchoolNestedInput
+  affectationCantines?: Prisma.AffectationCantineUncheckedUpdateManyWithoutSchoolNestedInput
+  eleveAttachements?: Prisma.EleveAttachementUncheckedUpdateManyWithoutSchoolNestedInput
+  configAttestationScolaires?: Prisma.ConfigAttestationScolariteUncheckedUpdateManyWithoutSchoolNestedInput
+  attestationScolarites?: Prisma.AttestationScolariteUncheckedUpdateManyWithoutSchoolNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
 
 /**
  * Count Type SchoolCountOutputType
@@ -20737,6 +21318,7 @@ export type SchoolCountOutputType = {
   creneauHoraires: number
   appels: number
   notifications: number
+  annonces: number
   cahierTextes: number
   quizzes: number
   deliberationSessions: number
@@ -20799,6 +21381,7 @@ export type SchoolCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   creneauHoraires?: boolean | SchoolCountOutputTypeCountCreneauHorairesArgs
   appels?: boolean | SchoolCountOutputTypeCountAppelsArgs
   notifications?: boolean | SchoolCountOutputTypeCountNotificationsArgs
+  annonces?: boolean | SchoolCountOutputTypeCountAnnoncesArgs
   cahierTextes?: boolean | SchoolCountOutputTypeCountCahierTextesArgs
   quizzes?: boolean | SchoolCountOutputTypeCountQuizzesArgs
   deliberationSessions?: boolean | SchoolCountOutputTypeCountDeliberationSessionsArgs
@@ -20952,6 +21535,13 @@ export type SchoolCountOutputTypeCountAppelsArgs<ExtArgs extends runtime.Types.E
  */
 export type SchoolCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.NotificationWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountAnnoncesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AnnonceWhereInput
 }
 
 /**
@@ -21298,6 +21888,7 @@ export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   creneauHoraires?: boolean | Prisma.School$creneauHorairesArgs<ExtArgs>
   appels?: boolean | Prisma.School$appelsArgs<ExtArgs>
   notifications?: boolean | Prisma.School$notificationsArgs<ExtArgs>
+  annonces?: boolean | Prisma.School$annoncesArgs<ExtArgs>
   cahierTextes?: boolean | Prisma.School$cahierTextesArgs<ExtArgs>
   quizzes?: boolean | Prisma.School$quizzesArgs<ExtArgs>
   bulletinTemplate?: boolean | Prisma.School$bulletinTemplateArgs<ExtArgs>
@@ -21411,6 +22002,7 @@ export type SchoolInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   creneauHoraires?: boolean | Prisma.School$creneauHorairesArgs<ExtArgs>
   appels?: boolean | Prisma.School$appelsArgs<ExtArgs>
   notifications?: boolean | Prisma.School$notificationsArgs<ExtArgs>
+  annonces?: boolean | Prisma.School$annoncesArgs<ExtArgs>
   cahierTextes?: boolean | Prisma.School$cahierTextesArgs<ExtArgs>
   quizzes?: boolean | Prisma.School$quizzesArgs<ExtArgs>
   bulletinTemplate?: boolean | Prisma.School$bulletinTemplateArgs<ExtArgs>
@@ -21479,6 +22071,7 @@ export type $SchoolPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     creneauHoraires: Prisma.$CreneauHorairePayload<ExtArgs>[]
     appels: Prisma.$AppelPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    annonces: Prisma.$AnnoncePayload<ExtArgs>[]
     cahierTextes: Prisma.$CahierTextePayload<ExtArgs>[]
     quizzes: Prisma.$QuizPayload<ExtArgs>[]
     bulletinTemplate: Prisma.$BulletinTemplatePayload<ExtArgs> | null
@@ -21948,6 +22541,7 @@ export interface Prisma__SchoolClient<T, Null = never, ExtArgs extends runtime.T
   creneauHoraires<T extends Prisma.School$creneauHorairesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$creneauHorairesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreneauHorairePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appels<T extends Prisma.School$appelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$appelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.School$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  annonces<T extends Prisma.School$annoncesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$annoncesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnoncePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cahierTextes<T extends Prisma.School$cahierTextesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$cahierTextesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CahierTextePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   quizzes<T extends Prisma.School$quizzesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$quizzesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuizPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bulletinTemplate<T extends Prisma.School$bulletinTemplateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$bulletinTemplateArgs<ExtArgs>>): Prisma.Prisma__BulletinTemplateClient<runtime.Types.Result.GetResult<Prisma.$BulletinTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -22762,6 +23356,30 @@ export type School$notificationsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * School.annonces
+ */
+export type School$annoncesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Annonce
+   */
+  select?: Prisma.AnnonceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Annonce
+   */
+  omit?: Prisma.AnnonceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AnnonceInclude<ExtArgs> | null
+  where?: Prisma.AnnonceWhereInput
+  orderBy?: Prisma.AnnonceOrderByWithRelationInput | Prisma.AnnonceOrderByWithRelationInput[]
+  cursor?: Prisma.AnnonceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AnnonceScalarFieldEnum | Prisma.AnnonceScalarFieldEnum[]
 }
 
 /**

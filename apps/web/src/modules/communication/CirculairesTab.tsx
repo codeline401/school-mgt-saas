@@ -1,11 +1,18 @@
 import { useState } from "react";
 import { FileText, Send, CheckCheck, Archive, PlusIcon } from "lucide-react";
-import DevelopmentPlaceholder from "../../components/common/DevelopmentPlaceholder";
+
+import AnnonceFormModal from "./annonces/components/AnnonceFormModal";
+import AnnoncesGestionList from "./annonces/components/AnnoncesGestionList";
+import type { AnnonceGestion } from "./annonces/types/annonce.types";
 
 type SubTab = "publiees" | "brouillons" | "accuses" | "archives";
 
 function CirculairesTab() {
   const [activeSubTab, setActiveSubTab] = useState<SubTab>("publiees");
+  // null : modale fermée. { annonce: null } : création. { annonce } : modification
+  const [form, setForm] = useState<{ annonce: AnnonceGestion | null } | null>(
+    null,
+  );
 
   return (
     <div>
@@ -20,11 +27,17 @@ function CirculairesTab() {
           </div>
         </div>
         <div className="flex gap-2">
-          <button className="btn btn-outline btn-sm gap-2">
+          <button
+            className="btn btn-outline btn-sm gap-2"
+            onClick={() => setActiveSubTab("archives")}
+          >
             <Archive size={16} />
             Archives
           </button>
-          <button className="btn btn-primary btn-sm gap-2">
+          <button
+            className="btn btn-primary btn-sm gap-2"
+            onClick={() => setForm({ annonce: null })}
+          >
             <PlusIcon size={16} />
             Nouvelle circulaire
           </button>
@@ -67,34 +80,48 @@ function CirculairesTab() {
       </div>
 
       {activeSubTab === "publiees" && (
-        <DevelopmentPlaceholder
-          icon={Send}
-          title="Circulaires publiées"
-          description="Circulaires officielles diffusées au personnel et aux parents."
+        <AnnoncesGestionList
+          type="CIRCULAIRE"
+          statuts={["PUBLIEE"]}
+          emptyLabel="Aucune circulaire publiée"
+          onEdit={(annonce) => setForm({ annonce })}
         />
       )}
 
       {activeSubTab === "brouillons" && (
-        <DevelopmentPlaceholder
-          icon={FileText}
-          title="Brouillons de circulaires"
-          description="Circulaires en cours de rédaction non publiées."
+        <AnnoncesGestionList
+          type="CIRCULAIRE"
+          statuts={["BROUILLON", "PROGRAMMEE"]}
+          emptyLabel="Aucun brouillon"
+          onEdit={(annonce) => setForm({ annonce })}
         />
       )}
 
       {activeSubTab === "accuses" && (
-        <DevelopmentPlaceholder
-          icon={CheckCheck}
-          title="Accusés de réception"
-          description="Suivi des lectures et confirmations de réception."
+        <AnnoncesGestionList
+          type="CIRCULAIRE"
+          statuts={["PUBLIEE"]}
+          accuseRequis
+          emptyLabel="Aucune circulaire ne demande d'accusé de réception"
+          onEdit={(annonce) => setForm({ annonce })}
         />
       )}
 
       {activeSubTab === "archives" && (
-        <DevelopmentPlaceholder
-          icon={Archive}
-          title="Archives des circulaires"
-          description="Circulaires archivées des années antérieures."
+        <AnnoncesGestionList
+          type="CIRCULAIRE"
+          statuts={["ARCHIVEE"]}
+          emptyLabel="Aucune circulaire archivée"
+          onEdit={(annonce) => setForm({ annonce })}
+        />
+      )}
+
+      {form && (
+        <AnnonceFormModal
+          key={form.annonce?.id ?? "new"}
+          type="CIRCULAIRE"
+          annonce={form.annonce}
+          onClose={() => setForm(null)}
         />
       )}
     </div>

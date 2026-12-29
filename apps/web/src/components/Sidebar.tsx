@@ -18,6 +18,7 @@ import {
   GraduationCap,
   LayoutDashboard,
   Mail,
+  Megaphone,
   MessageCircle,
   MessageSquare,
   Monitor,
@@ -282,6 +283,12 @@ const MENU: MenuEntry[] = [
         icon: Mail,
         label: "Messagerie",
         path: "/communication/messagerie",
+        roles: null,
+      },
+      {
+        icon: Megaphone,
+        label: "Annonces",
+        path: "/annonces",
         roles: null,
       },
       {

@@ -4,10 +4,17 @@ import DevelopmentPlaceholder from "../../components/common/DevelopmentPlacehold
 
 import NotificationsList from "./notifications/components/NotificationsList"; //
 
+import AnnonceFormModal from "./annonces/components/AnnonceFormModal";
+import AnnoncesGestionList from "./annonces/components/AnnoncesGestionList";
+import type { AnnonceGestion } from "./annonces/types/annonce.types";
+
 type SubTab = "mes" | "actuelles" | "push" | "historique" | "parametres";
 
 function NotificationsTab() {
   const [activeSubTab, setActiveSubTab] = useState<SubTab>("mes"); // Default to "mes" notifications tab
+  const [form, setForm] = useState<{ annonce: AnnonceGestion | null } | null>(
+    null,
+  ); //
 
   return (
     <div>
@@ -21,16 +28,20 @@ function NotificationsTab() {
             </p>
           </div>
         </div>
-        <div className="flex gap-2">
-          <button className="btn btn-outline btn-sm gap-2">
-            <History size={16} />
-            Historique
-          </button>
-          <button className="btn btn-primary btn-sm gap-2">
-            <Megaphone size={16} />
-            Nouvelle annonce
-          </button>
-        </div>
+        <button
+          className="btn btn-outline btn-sm gap-2"
+          onClick={() => setActiveSubTab("historique")}
+        >
+          <History size={16} />
+          Historique
+        </button>
+        <button
+          className="btn btn-primary btn-sm gap-2"
+          onClick={() => setForm({ annonce: null })}
+        >
+          <Megaphone size={16} />
+          Nouvelle annonce
+        </button>
       </div>
 
       <div role="tablist" className="tabs tabs-bordered mb-6">
@@ -79,10 +90,20 @@ function NotificationsTab() {
       {activeSubTab === "mes" && <NotificationsList />}
 
       {activeSubTab === "actuelles" && (
-        <DevelopmentPlaceholder
-          icon={Megaphone}
-          title="Annonces actuelles"
-          description="Annonces en cours diffusées à l'ensemble de l'établissement."
+        <AnnoncesGestionList
+          type="ANNONCE"
+          statuts={["PUBLIEE", "PROGRAMMEE", "BROUILLON"]}
+          emptyLabel="Aucune annonce"
+          onEdit={(annonce) => setForm({ annonce })}
+        />
+      )}
+
+      {activeSubTab === "historique" && (
+        <AnnoncesGestionList
+          type="ANNONCE"
+          statuts={["ARCHIVEE"]}
+          emptyLabel="Aucune annonce archivée"
+          onEdit={(annonce) => setForm({ annonce })}
         />
       )}
 
@@ -94,19 +115,19 @@ function NotificationsTab() {
         />
       )}
 
-      {activeSubTab === "historique" && (
-        <DevelopmentPlaceholder
-          icon={History}
-          title="Historique des annonces"
-          description="Archive des annonces et notifications passées."
-        />
-      )}
-
       {activeSubTab === "parametres" && (
         <DevelopmentPlaceholder
           icon={Settings}
           title="Paramètres de notification"
           description="Configuration des canaux et préférences de notification."
+        />
+      )}
+      {form && (
+        <AnnonceFormModal
+          key={form.annonce?.id ?? "new"}
+          type="ANNONCE"
+          annonce={form.annonce}
+          onClose={() => setForm(null)}
         />
       )}
     </div>

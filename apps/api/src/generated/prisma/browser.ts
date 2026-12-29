@@ -422,3 +422,13 @@ export type ConversationParticipant = Prisma.ConversationParticipantModel
  * 
  */
 export type Message = Prisma.MessageModel
+/**
+ * Model Annonce
+ * 
+ */
+export type Annonce = Prisma.AnnonceModel
+/**
+ * Model AnnonceDestinataire
+ * 
+ */
+export type AnnonceDestinataire = Prisma.AnnonceDestinataireModel

@@ -81,6 +81,8 @@ model User {
   conversationsCrees                 Conversation[]            @relation("ConversationCreator")
   conversationParticipations         ConversationParticipant[]
   messagesEnvoyes                    Message[]                 @relation("MessageSender")
+  annoncesCreees                     Annonce[]                 @relation("AnnoncesCreees")
+  annoncesRecues                     AnnonceDestinataire[]     @relation("AnnoncesRecues")
 }
 
 // Modele SAAS
@@ -116,6 +118,7 @@ model School {
   creneauHoraires      CreneauHoraire[]
   appels               Appel[]
   notifications        Notification[]
+  annonces             Annonce[]
   cahierTextes         CahierTexte[]
   quizzes              Quiz[]
   bulletinTemplate     BulletinTemplate?
@@ -2796,4 +2799,64 @@ model Message {
   @@unique([conversationId, senderId, clientRequestId])
   @@index([conversationId, createdAt])
   @@index([senderId])
+}
+
+enum TypeAnnonce {
+  ANNONCE
+  CIRCULAIRE
+}
+
+enum StatutAnnonce {
+  BROUILLON
+  PROGRAMMEE
+  PUBLIEE
+  ARCHIVEE
+}
+
+enum CibleAnnonce {
+  ECOLE
+  ROLES
+  CLASSES
+}
+
+model Annonce {
+  id           String        @id @default(uuid())
+  schoolId     String
+  createdById  String
+  type         TypeAnnonce   @default(ANNONCE)
+  titre        String
+  contenu      String
+  statut       StatutAnnonce @default(BROUILLON)
+  cible        CibleAnnonce  @default(ECOLE)
+  roles        Role[] // Cible ROLES : rôles visés. Cible CLASSES : filtre (parents, profs, élèves)
+  classeIds    String[] // Cible CLASSES uniquement
+  accuseRequis Boolean       @default(false) // Les destinataires doivent confirmer la réception
+  publieLe     DateTime? // Date prévue (PROGRAMMEE) puis date effective (PUBLIEE)
+  expireLe     DateTime? // Au-delà, l'annonce n'est plus visible des destinataires
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  school        School                @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  createdBy     User                  @relation("AnnoncesCreees", fields: [createdById], references: [id], onDelete: Cascade)
+  destinataires AnnonceDestinataire[]
+
+  @@index([schoolId, statut, publieLe])
+  @@index([schoolId, type])
+  @@index([createdById])
+}
+
+model AnnonceDestinataire {
+  id        String    @id @default(uuid())
+  annonceId String
+  userId    String
+  luAt      DateTime? // Première ouverture
+  accuseLe  DateTime? // Confirmation de réception
+  createdAt DateTime  @default(now())
+
+  annonce Annonce @relation(fields: [annonceId], references: [id], onDelete: Cascade)
+  user    User    @relation("AnnoncesRecues", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([annonceId, userId])
+  @@index([userId, luAt])
+  @@index([annonceId])
 }

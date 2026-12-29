@@ -124,4 +124,17 @@ export class NotificationService {
       data: rows.map((row) => ({ ...row, lien: row.lien ?? null })),
     });
   }
+
+  /**
+   * Marque comme lues les notifications d'un utilisateur pointant vers un lien donné
+   * @param user L'utilisateur pour lequel marquer les notifications comme lues
+   * @param lien Le lien des notifications à marquer comme lues
+   * @returns Le nombre de notifications mises à jour
+   */
+  static async markReadByLien(user: UserContext, lien: string) {
+    return prisma.notification.updateMany({
+      where: { ...this.scope(user), lien, lu: false },
+      data: { lu: true },
+    });
+  }
 }
