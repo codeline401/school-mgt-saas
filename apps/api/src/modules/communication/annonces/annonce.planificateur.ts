@@ -30,7 +30,7 @@ export async function publierAnnoncesProgrammees(): Promise<void> {
 
   for (const { id } of dues) {
     try {
-      await AnnonceService.diffuser(id, ["PROGRAMMEE"]);
+      await AnnonceService.diffuser(id, { type: "planifiee" });
     } catch (error) {
       console.error(`Erreur lors de la publication de l'annonce ${id}`, error);
     }

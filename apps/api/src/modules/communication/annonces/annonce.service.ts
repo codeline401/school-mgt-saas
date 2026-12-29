@@ -20,6 +20,10 @@ type UserContext = {
 
 type Db = Prisma.TransactionClient;
 
+type DiffusionMode =
+  | { type: "manuelle"; updatedAt: Date }
+  | { type: "planifiee" };
+
 export class AnnonceError extends Error {
   constructor(
     message: string,
@@ -145,8 +149,12 @@ export class AnnonceService {
 
     const now = new Date();
     await prisma.annonceDestinataire.updateMany({
+      where: { annonceId: id, userId: user.userId, luAt: null },
+      data: { luAt: now },
+    });
+    await prisma.annonceDestinataire.updateMany({
       where: { annonceId: id, userId: user.userId, accuseLe: null },
-      data: { accuseLe: now, ...(row.luAt ? {} : { luAt: now }) },
+      data: { accuseLe: now },
     });
 
     await NotificationService.markReadByLien(user, `/annonces/${id}`);
@@ -361,7 +369,12 @@ export class AnnonceService {
       annonce.publieLe.getTime() > now + TOLERANCE_PUBLICATION_MS
     ) {
       const { count } = await prisma.annonce.updateMany({
-        where: { id, statut: { in: MODIFIABLES } },
+        where: {
+          id,
+          schoolId: user.schoolId,
+          statut: { in: MODIFIABLES },
+          updatedAt: annonce.updatedAt,
+        },
         data: { statut: "PROGRAMMEE" },
       });
 
@@ -372,10 +385,16 @@ export class AnnonceService {
       return this.result(await this.findOwned(id, user));
     }
 
-    const diffusion = await this.diffuser(id, MODIFIABLES);
+    const diffusion = await this.diffuser(id, {
+      type: "manuelle",
+      updatedAt: annonce.updatedAt,
+    });
 
     if (!diffusion) {
-      throw new AnnonceError("Cette annonce est déjà publiée.", 409);
+      throw new AnnonceError(
+        "Cette annonce a changé ou n'est plus publiable.",
+        409,
+      );
     }
 
     return this.result(diffusion.annonce, diffusion.nombreDestinataires);
@@ -405,7 +424,11 @@ export class AnnonceService {
       );
     }
 
-    return this.result(await this.findOwned(id, user));
+    const annonce = await this.findOwned(id, user);
+    const nombreDestinataires = await prisma.annonceDestinataire.count({
+      where: { annonceId: id },
+    });
+    return this.result(annonce, nombreDestinataires);
   }
 
   /**
@@ -438,15 +461,47 @@ export class AnnonceService {
    * Fige les destinataires, publie l'annonce et envoie les notifications, de façon atomique.
    * Le statut sert de verrou : si un autre processus a déjà publié, retourne null.
    * @param annonceId L'identifiant de l'annonce à diffuser
-   * @param depuis Les statuts depuis lesquels la diffusion est autorisée
+   * @param mode Les conditions de publication manuelle ou planifiée
    * @returns L'annonce diffusée avec le nombre de destinataires, ou null si déjà publiée
    */
-  static async diffuser(annonceId: string, depuis: StatutAnnonce[]) {
+  static async diffuser(annonceId: string, mode: DiffusionMode) {
     return prisma.$transaction(
       async (tx) => {
+        // Évalue les échéances après acquisition du verrou, pas avant une attente.
+        await tx.$queryRaw`SELECT "id" FROM "Annonce" WHERE "id" = ${annonceId} FOR UPDATE`;
+        const now = new Date();
+        await tx.annonce.updateMany({
+          where: {
+            id: annonceId,
+            statut: "PROGRAMMEE",
+            expireLe: { lte: now },
+          },
+          data: { statut: "ARCHIVEE" },
+        });
+
         const claim = await tx.annonce.updateMany({
-          where: { id: annonceId, statut: { in: depuis } },
-          data: { statut: "PUBLIEE", publieLe: new Date() },
+          where: {
+            id: annonceId,
+            statut:
+              mode.type === "planifiee" ? "PROGRAMMEE" : { in: MODIFIABLES },
+            ...(mode.type === "manuelle" ? { updatedAt: mode.updatedAt } : {}),
+            AND: [
+              { OR: [{ expireLe: null }, { expireLe: { gt: now } }] },
+              mode.type === "planifiee"
+                ? { publieLe: { lte: now } }
+                : {
+                    OR: [
+                      { publieLe: null },
+                      {
+                        publieLe: {
+                          lte: new Date(now.getTime() + TOLERANCE_PUBLICATION_MS),
+                        },
+                      },
+                    ],
+                  },
+            ],
+          },
+          data: { statut: "PUBLIEE", publieLe: now },
         });
 
         if (claim.count === 0) return null;

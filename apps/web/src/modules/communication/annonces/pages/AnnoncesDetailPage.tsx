@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import axios from "axios";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CheckCheck } from "lucide-react";
 
@@ -11,17 +12,29 @@ import { formatDateTime, TYPE_LABELS } from "../utils/annonce.format";
 
 export default function AnnonceDetailPage() {
   const { id = "" } = useParams();
-  const { data: annonce, isLoading, isError } = useMonAnnonce(id);
-  const { mutate: markRead } = useMarkAnnonceRead();
+  const { data: annonce, isLoading, isError, error, refetch } = useMonAnnonce(id);
+  const { mutate: markRead, isError: readError, variables: readId, isPending: reading } =
+    useMarkAnnonceRead();
   const accuser = useAccuserAnnonce();
   const markedId = useRef<string | null>(null);
 
+  const markAsRead = useCallback((annonceId: string) => {
+    if (markedId.current === annonceId) return;
+    markedId.current = annonceId;
+    markRead(annonceId, {
+      onError: () => {
+        if (markedId.current === annonceId) markedId.current = null;
+      },
+    });
+  }, [markRead]);
+
   useEffect(() => {
-    if (annonce && !annonce.lu && markedId.current !== annonce.id) {
-      markedId.current = annonce.id;
-      markRead(annonce.id);
+    if (annonce && !annonce.lu && !(readError && readId === annonce.id)) {
+      markAsRead(annonce.id);
     }
-  }, [annonce, markRead]);
+  }, [annonce, markAsRead, readError, readId]);
+
+  const notFound = axios.isAxiosError(error) && error.response?.status === 404;
 
   return (
     <div className="max-w-3xl">
@@ -39,7 +52,16 @@ export default function AnnonceDetailPage() {
       {isError && (
         <div className="card bg-base-100 border border-base-200">
           <div className="card-body text-center text-sm text-base-content/60">
-            Cette annonce n'est plus disponible (expirée ou archivée).
+            {notFound ? (
+              "Cette annonce n'est plus disponible (expirée ou archivée)."
+            ) : (
+              <>
+                <p>Impossible de charger l'annonce.</p>
+                <button className="btn btn-outline btn-sm mt-3" onClick={() => void refetch()}>
+                  Réessayer
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}
@@ -47,6 +69,19 @@ export default function AnnonceDetailPage() {
       {annonce && (
         <article className="card bg-base-100 shadow-sm border border-base-200">
           <div className="card-body">
+            {readError && readId === annonce.id && !annonce.lu && (
+              <div role="alert" className="text-sm text-error">
+                Impossible de marquer cette annonce comme lue.{" "}
+                <button
+                  type="button"
+                  className="underline"
+                  disabled={reading}
+                  onClick={() => markAsRead(annonce.id)}
+                >
+                  Réessayer
+                </button>
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-2">
               <span className="badge badge-outline badge-sm">
                 {TYPE_LABELS[annonce.type]}

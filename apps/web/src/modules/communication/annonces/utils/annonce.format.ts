@@ -76,9 +76,16 @@ export function toInputValue(value: string | null): string {
 /**
  * Formate la valeur d'un input de type "datetime-local" en ISO ou null
  * @param value La valeur de l'input de type "datetime-local"
+ * @param original La date initiale, si elle existe
+ * @param modifie Indique si l'utilisateur a modifié le champ
  * @returns La valeur au format ISO ou null si vide
  */
-export function fromInputValue(value: string): string | null {
+export function fromInputValue(
+  value: string,
+  original: string | null,
+  modifie: boolean,
+): string | null {
+  if (!modifie) return original;
   return value ? new Date(value).toISOString() : null;
 }
 

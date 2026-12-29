@@ -55,6 +55,8 @@ export default function AnnonceFormModal({ type, annonce, onClose }: Props) {
   const [expireLe, setExpireLe] = useState(
     toInputValue(annonce?.expireLe ?? null),
   );
+  const [publieLeModifie, setPublieLeModifie] = useState(false);
+  const [expireLeModifie, setExpireLeModifie] = useState(false);
 
   const classes = useClassesOptions(cible === "CLASSES");
 
@@ -71,11 +73,21 @@ export default function AnnonceFormModal({ type, annonce, onClose }: Props) {
   const ciblageValide =
     rolesValides && (cible !== "CLASSES" || classeIds.length > 0);
 
-  const debut = publieLe ? new Date(publieLe) : new Date();
-  const expireInvalide = expireLe !== "" && new Date(expireLe) <= debut;
+  const publication = fromInputValue(
+    publieLe,
+    annonce?.publieLe ?? null,
+    publieLeModifie,
+  );
+  const expiration = fromInputValue(
+    expireLe,
+    annonce?.expireLe ?? null,
+    expireLeModifie,
+  );
+  const debut = publication ? new Date(publication) : new Date();
+  const expireInvalide = expiration !== null && new Date(expiration) <= debut;
   const programmee =
-    publieLe !== "" &&
-    new Date(publieLe).getTime() - new Date().getTime() > 60_000;
+    publication !== null &&
+    new Date(publication).getTime() - new Date().getTime() > 60_000;
 
   const valid =
     titre.trim().length >= 3 &&
@@ -107,8 +119,8 @@ export default function AnnonceFormModal({ type, annonce, onClose }: Props) {
       roles: cible === "ECOLE" ? [] : roles,
       classeIds: cible === "CLASSES" ? classeIds : [],
       accuseRequis,
-      publieLe: fromInputValue(publieLe),
-      expireLe: fromInputValue(expireLe),
+      publieLe: publication,
+      expireLe: expiration,
       publier,
     };
 
@@ -269,7 +281,10 @@ export default function AnnonceFormModal({ type, annonce, onClose }: Props) {
                 type="datetime-local"
                 className="input input-bordered w-full"
                 value={publieLe}
-                onChange={(event) => setPublieLe(event.target.value)}
+                onChange={(event) => {
+                  setPublieLe(event.target.value);
+                  setPublieLeModifie(true);
+                }}
               />
             </fieldset>
             <fieldset>
@@ -280,7 +295,10 @@ export default function AnnonceFormModal({ type, annonce, onClose }: Props) {
                 type="datetime-local"
                 className="input input-bordered w-full"
                 value={expireLe}
-                onChange={(event) => setExpireLe(event.target.value)}
+                onChange={(event) => {
+                  setExpireLe(event.target.value);
+                  setExpireLeModifie(true);
+                }}
               />
             </fieldset>
           </div>
