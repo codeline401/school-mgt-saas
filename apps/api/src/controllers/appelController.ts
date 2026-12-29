@@ -315,7 +315,7 @@ export const updatePresence = async (req: Request, res: Response) => {
         await prisma.notification.create({
           data: {
             userId: parentUserId,
-            schoolId: appel.classeId,
+            schoolId: scope.schoolId, // Utiliser l'ID de l'école autorisée pour le scope actuel
             message: `${eleve!.prenom} ${eleve!.nom} a été marqué comme absent(e) le ${appel.date}.`,
             lien: `/classes/${classeId}`,
           },
