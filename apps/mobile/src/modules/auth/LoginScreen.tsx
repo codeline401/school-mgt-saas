@@ -17,7 +17,7 @@ import { saveSession } from "./sessionStorage";
 import { login } from "./authServices"; // Fonction pour effectuer la connexion de l'utilisateur
 
 type LoginScreenProps = {
-  onAuthenticated: () => void; // Fonction appelée lorsque l'utilisateur est authentifié
+  onAuthenticated: (token: string, userId: string) => void;
 };
 
 export default function LoginScreen({ onAuthenticated }: LoginScreenProps) {
@@ -40,7 +40,7 @@ export default function LoginScreen({ onAuthenticated }: LoginScreenProps) {
       const result = await login({ email, password });
 
       await saveSession(result.token, result.user.id);
-      onAuthenticated(); // Appelle la fonction lorsque l'utilisateur est authentifié
+      onAuthenticated(result.token, result.user.id);
       setPassword(""); // Réinitialise le champ du mot de passe après la connexion réussie
       Alert.alert("Connexion vérifiée", `Bienvenue ${result.user.prenom}.`);
     } catch (error) {

@@ -68,6 +68,34 @@ export async function getConversation(
   return response.json();
 }
 
+export async function markConversationRead(
+  conversationId: string,
+  messageId: string,
+  sessionToken?: string,
+): Promise<void> {
+  const token = sessionToken ?? (await getToken());
+  if (!token) throw new Error("Session expirée. Reconnecte-toi.");
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/communication/messagerie/conversations/${conversationId}/read`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ messageId }),
+    },
+  );
+
+  if (response.status === 401) {
+    throw new Error("Session expirée. Reconnecte-toi.");
+  }
+  if (!response.ok) {
+    throw new Error("Impossible de confirmer la lecture du message.");
+  }
+}
+
 /**
  * Envoie un message dans une conversation spécifiée
  * @param conversationId L'identifiant de la conversation à laquelle envoyer le message

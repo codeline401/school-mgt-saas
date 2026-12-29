@@ -2,6 +2,7 @@ import * as SecureStore from "expo-secure-store"; // Utilisé pour stocker de ma
 
 const TOKEN_KEY = "auth_token"; // Clé utilisée pour stocker le token dans SecureStore
 const USER_ID_KEY = "auth_user_id";
+const SESSION_INVALIDATED_KEY = "auth_session_invalidated";
 
 // Enregistre uniquement le jeton, jamais le mot de passe
 /**
@@ -16,10 +17,15 @@ export async function saveToken(token: string): Promise<void> {
   }
 }
 
-export async function saveSession(token: string, userId: string): Promise<void> {
+export async function saveSession(
+  token: string,
+  userId: string,
+): Promise<void> {
   try {
-    await SecureStore.setItemAsync(TOKEN_KEY, token);
+    await SecureStore.setItemAsync(SESSION_INVALIDATED_KEY, "1");
     await SecureStore.setItemAsync(USER_ID_KEY, userId);
+    await SecureStore.setItemAsync(TOKEN_KEY, token);
+    await SecureStore.deleteItemAsync(SESSION_INVALIDATED_KEY);
   } catch {
     await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => undefined);
     await SecureStore.deleteItemAsync(USER_ID_KEY).catch(() => undefined);
@@ -43,10 +49,21 @@ export async function getUserId(): Promise<string | null> {
   return SecureStore.getItemAsync(USER_ID_KEY);
 }
 
+export async function hasInvalidatedSession(): Promise<boolean> {
+  return (await SecureStore.getItemAsync(SESSION_INVALIDATED_KEY)) === "1";
+}
+
 /**
  * Supprime le jeton d'authentification stocké de manière sécurisée sur l'appareil
  */
-export async function deleteToken(): Promise<void> {
+export async function deleteToken(): Promise<{ logoutSafe: boolean }> {
+  const invalidationStored = await SecureStore.setItemAsync(
+    SESSION_INVALIDATED_KEY,
+    "1",
+  )
+    .then(() => true)
+    .catch(() => false);
+
   const tokenDeleted = await SecureStore.deleteItemAsync(TOKEN_KEY)
     .then(() => true)
     .catch(() => false);
@@ -55,7 +72,13 @@ export async function deleteToken(): Promise<void> {
     .then(() => true)
     .catch(() => false);
 
-  if (!tokenDeleted || !userIdDeleted) {
-    throw new Error("SESSION_CLEANUP_INCOMPLETE");
+  if (tokenDeleted && userIdDeleted) {
+    await SecureStore.deleteItemAsync(SESSION_INVALIDATED_KEY).catch(
+      () => undefined,
+    );
+    return { logoutSafe: true };
   }
+
+  // A saved marker blocks restore and lets startup retry a failed ID cleanup.
+  return { logoutSafe: tokenDeleted || invalidationStored };
 }

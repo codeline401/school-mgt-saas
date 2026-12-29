@@ -4,21 +4,17 @@
   },
   "build": {
     "preview": {
+      "environment": "preview",
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_API_URL": "https://school-mgt-saas.onrender.com"
       }
     },
     "production": {
+      "environment": "production",
       "distribution": "store",
       "android": {
         "buildType": "app-bundle"
-      },
-      "env": {
-        "EXPO_PUBLIC_API_URL": "https://school-mgt-saas.onrender.com"
       }
     }
   }

@@ -196,13 +196,20 @@ export class MessagerieService {
           participants: { some: { userId: user.userId } },
         },
       },
-      select: { createdAt: true },
+      select: { createdAt: true, senderId: true },
     });
 
     if (!message) {
       throw new MessagerieError(
         "Message non trouvé dans cette conversation",
         404,
+      );
+    }
+
+    if (message.senderId === user.userId) {
+      throw new MessagerieError(
+        "Un message envoyé ne peut pas être acquitté comme reçu.",
+        400,
       );
     }
 

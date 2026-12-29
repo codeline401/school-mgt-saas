@@ -28,6 +28,7 @@ jobs:
         uses: appleboy/ssh-action@v1.2.0
         env:
           APP_PATH: ${{ secrets.PROD_APP_PATH }}
+          POSTGRES_DATA_PATH: ${{ secrets.PROD_POSTGRES_DATA_PATH }}
           RESTART_COMMAND: ${{ secrets.PROD_RESTART_COMMAND }}
         with:
           host: ${{ secrets.PROD_VPS_HOST }}
@@ -35,13 +36,38 @@ jobs:
           key: ${{ secrets.PROD_VPS_SSH_KEY }}
           port: ${{ secrets.PROD_VPS_PORT }}
           fingerprint: ${{ secrets.PROD_VPS_SSH_FINGERPRINT }}
-          envs: APP_PATH,RESTART_COMMAND
+          envs: APP_PATH,POSTGRES_DATA_PATH,RESTART_COMMAND
           script: |
             set -e
             cd "$APP_PATH"
+            : "${POSTGRES_DATA_PATH:?Set PROD_POSTGRES_DATA_PATH to an absolute path outside APP_PATH}"
+            case "$POSTGRES_DATA_PATH" in
+              /*) ;;
+              *) echo "POSTGRES_DATA_PATH must be absolute"; exit 1 ;;
+            esac
+            case "$POSTGRES_DATA_PATH/" in
+              "$APP_PATH/"*) echo "POSTGRES_DATA_PATH must be outside APP_PATH"; exit 1 ;;
+            esac
+            mkdir -p "$(dirname "$POSTGRES_DATA_PATH")"
+            if [ ! -f "$POSTGRES_DATA_PATH/PG_VERSION" ] && [ ! -f postgres_data/PG_VERSION ]; then
+              echo "No initialized PostgreSQL data directory found; refusing deployment."
+              exit 1
+            fi
+            if [ -f postgres_data/PG_VERSION ] && [ ! -f "$POSTGRES_DATA_PATH/PG_VERSION" ] && [ -n "$(find "$POSTGRES_DATA_PATH" -mindepth 1 -maxdepth 1 -print -quit)" ]; then
+              echo "External PostgreSQL path is non-empty but has no PG_VERSION; refusing to overwrite it."
+              exit 1
+            fi
+            docker stop school_db >/dev/null 2>&1 || true
+            if [ -f postgres_data/PG_VERSION ] && [ ! -f "$POSTGRES_DATA_PATH/PG_VERSION" ]; then
+              mkdir -p "$POSTGRES_DATA_PATH"
+              cp -a postgres_data/. "$POSTGRES_DATA_PATH/"
+            fi
+            test -f "$POSTGRES_DATA_PATH/PG_VERSION"
+            export POSTGRES_DATA_PATH
             git fetch origin
             git checkout main
             git reset --hard origin/main
+            docker compose up -d db
             npm ci
             npm run build
             if [ -n "$RESTART_COMMAND" ]; then

@@ -18,9 +18,9 @@ import {
   getContacts,
   getConversations,
   getConversation,
+  markConversationRead,
   sendMessage,
 } from "./messagerieService";
-import { getToken, getUserId } from "../auth/sessionStorage";
 import { styles } from "./styles";
 import type {
   ConversationDetail,
@@ -33,7 +33,17 @@ function createRequestId(prefix: string): string {
   return `${prefix}-${Date.now()}-${randomPart}`;
 }
 
-export default function MessagerieScreen() {
+const MESSAGE_VIEWABILITY_CONFIG = { itemVisiblePercentThreshold: 60 };
+
+type MessagerieScreenProps = {
+  sessionToken: string;
+  currentUserId: string;
+};
+
+export default function MessagerieScreen({
+  sessionToken,
+  currentUserId,
+}: MessagerieScreenProps) {
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -55,33 +65,58 @@ export default function MessagerieScreen() {
   const [newMessage, setNewMessage] = useState("");
   const [creating, setCreating] = useState(false);
   const [composeError, setComposeError] = useState<string | null>(null);
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
-  const [sessionToken, setSessionToken] = useState<string | null>(null);
   const selectedIdRef = useRef<string | null>(null);
+  const detailRequestSequence = useRef(0);
+  const replyAttemptSequence = useRef(0);
   const replyDrafts = useRef<Record<string, string>>({});
   const replyRequestIds = useRef<Record<string, string>>({});
   const composeRequestId = useRef<string | null>(null);
+  const acknowledgedReads = useRef(new Set<string>());
 
-  const loadConversations = useCallback(async (refresh = false) => {
-    if (refresh) setRefreshing(true);
-    else setLoading(true);
-
-    setError(null);
-
-    try {
-      const data = await getConversations();
-      setConversations(data);
-    } catch (loadError) {
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : "Impossible de charger les conversations.",
+  const selectConversation = useCallback(
+    (
+      conversationId: string | null,
+      initialConversation?: ConversationDetail,
+    ) => {
+      detailRequestSequence.current += 1;
+      replyAttemptSequence.current += 1;
+      selectedIdRef.current = conversationId;
+      setSelectedId(conversationId);
+      setConversation(initialConversation ?? null);
+      setReply(
+        conversationId ? (replyDrafts.current[conversationId] ?? "") : "",
       );
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, []);
+      setReplyError(null);
+      setDetailLoading(false);
+      setSending(false);
+      return detailRequestSequence.current;
+    },
+    [],
+  );
+
+  const loadConversations = useCallback(
+    async (refresh = false) => {
+      if (refresh) setRefreshing(true);
+      else setLoading(true);
+
+      setError(null);
+
+      try {
+        const data = await getConversations(sessionToken);
+        setConversations(data);
+      } catch (loadError) {
+        setError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Impossible de charger les conversations.",
+        );
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    },
+    [sessionToken],
+  );
 
   /**
    * Ouvre une conversation spécifiée par son identifiant
@@ -91,33 +126,50 @@ export default function MessagerieScreen() {
     if (!selectedId || !reply.trim() || sending) return;
 
     const conversationId = selectedId;
+    const sentDraft = reply.trim();
+    const openSequence = detailRequestSequence.current;
+    const requestId =
+      replyRequestIds.current[conversationId] ??
+      (replyRequestIds.current[conversationId] = createRequestId(
+        `reply-${conversationId}`,
+      ));
+    const attempt = ++replyAttemptSequence.current;
     setSending(true);
     setReplyError(null);
-
-    replyDrafts.current[conversationId] = reply.trim();
-    replyRequestIds.current[conversationId] ??= createRequestId(
-      `reply-${conversationId}`,
-    );
+    replyDrafts.current[conversationId] = sentDraft;
 
     try {
-      await sendMessage(
-        conversationId,
-        replyDrafts.current[conversationId],
-        replyRequestIds.current[conversationId],
-      );
+      await sendMessage(conversationId, sentDraft, requestId, sessionToken);
 
-      if (selectedIdRef.current !== conversationId) return;
+      if (
+        replyRequestIds.current[conversationId] === requestId &&
+        replyDrafts.current[conversationId] === sentDraft
+      ) {
+        replyDrafts.current[conversationId] = "";
+        delete replyRequestIds.current[conversationId];
+        if (selectedIdRef.current === conversationId) setReply("");
+      }
 
-      setReply("");
-      replyDrafts.current[conversationId] = "";
-      delete replyRequestIds.current[conversationId];
-
-      const updatedConversation = await getConversation(conversationId);
-      if (selectedIdRef.current === conversationId) {
-        setConversation(updatedConversation);
+      if (
+        selectedIdRef.current === conversationId &&
+        detailRequestSequence.current === openSequence
+      ) {
+        const updatedConversation = await getConversation(
+          conversationId,
+          sessionToken,
+        );
+        if (
+          selectedIdRef.current === conversationId &&
+          detailRequestSequence.current === openSequence
+        ) {
+          setConversation(updatedConversation);
+        }
       }
     } catch (sendError) {
-      if (selectedIdRef.current === conversationId) {
+      if (
+        selectedIdRef.current === conversationId &&
+        detailRequestSequence.current === openSequence
+      ) {
         setReplyError(
           sendError instanceof Error
             ? sendError.message
@@ -125,7 +177,7 @@ export default function MessagerieScreen() {
         );
       }
     } finally {
-      if (selectedIdRef.current === conversationId) {
+      if (replyAttemptSequence.current === attempt) {
         setSending(false);
       }
     }
@@ -140,7 +192,7 @@ export default function MessagerieScreen() {
     setContactsLoading(true);
 
     try {
-      const data = await getContacts();
+      const data = await getContacts(sessionToken);
       setContacts(data);
     } catch (contactsError) {
       setComposeError(
@@ -180,20 +232,22 @@ export default function MessagerieScreen() {
     composeRequestId.current ??= createRequestId("conversation");
 
     try {
-      const created = await createConversation({
-        sujet: subject.trim(),
-        destinataireId: selectedRecipientId,
-        contenu: newMessage.trim(),
-        clientRequestId: composeRequestId.current,
-      });
+      const created = await createConversation(
+        {
+          sujet: subject.trim(),
+          destinataireId: selectedRecipientId,
+          contenu: newMessage.trim(),
+          clientRequestId: composeRequestId.current,
+        },
+        sessionToken,
+      );
 
       composeRequestId.current = null;
       setComposeOpen(false);
       setSelectedRecipientId("");
       setSubject("");
       setNewMessage("");
-      setSelectedId(created.id);
-      setConversation(created);
+      selectConversation(created.id, created);
       await loadConversations(true);
     } catch (createError) {
       setComposeError(
@@ -207,20 +261,22 @@ export default function MessagerieScreen() {
   }
 
   async function openConversation(conversationId: string) {
-    selectedIdRef.current = conversationId;
-    setSending(false);
-    setSelectedId(conversationId);
-    setReply(replyDrafts.current[conversationId] ?? "");
-    setReplyError(null);
+    const requestSequence = selectConversation(conversationId);
     setDetailLoading(true);
 
     try {
-      const data = await getConversation(conversationId);
-      if (selectedIdRef.current === conversationId) {
+      const data = await getConversation(conversationId, sessionToken);
+      if (
+        selectedIdRef.current === conversationId &&
+        detailRequestSequence.current === requestSequence
+      ) {
         setConversation(data);
       }
     } catch (detailError) {
-      if (selectedIdRef.current === conversationId) {
+      if (
+        selectedIdRef.current === conversationId &&
+        detailRequestSequence.current === requestSequence
+      ) {
         setError(
           detailError instanceof Error
             ? detailError.message
@@ -228,7 +284,10 @@ export default function MessagerieScreen() {
         );
       }
     } finally {
-      if (selectedIdRef.current === conversationId) {
+      if (
+        selectedIdRef.current === conversationId &&
+        detailRequestSequence.current === requestSequence
+      ) {
         setDetailLoading(false);
       }
     }
@@ -236,8 +295,49 @@ export default function MessagerieScreen() {
 
   useEffect(() => {
     loadConversations();
-    getUserId().then(setCurrentUserId);
   }, [loadConversations]);
+
+  const onViewableItemsChanged = useRef(
+    ({
+      viewableItems,
+    }: {
+      viewableItems: Array<{ isViewable: boolean; item: unknown }>;
+    }) => {
+      const conversationId = selectedIdRef.current;
+      if (!conversationId) return;
+
+      const visibleMessages = viewableItems
+        .filter(
+          (token) =>
+            token.isViewable &&
+            typeof token.item === "object" &&
+            token.item !== null &&
+            (token.item as ConversationDetail["messages"][number])
+              .senderId !== currentUserId,
+        )
+        .map((token) => token.item as ConversationDetail["messages"][number])
+        .filter((message) => message.senderId !== currentUserId)
+        .sort(
+          (left, right) =>
+            new Date(left.createdAt).getTime() -
+            new Date(right.createdAt).getTime(),
+        );
+      const latestVisibleMessage = visibleMessages.at(-1);
+      if (!latestVisibleMessage) return;
+
+      const readKey = `${conversationId}:${latestVisibleMessage.id}`;
+      if (acknowledgedReads.current.has(readKey)) return;
+      acknowledgedReads.current.add(readKey);
+
+      markConversationRead(
+        conversationId,
+        latestVisibleMessage.id,
+        sessionToken,
+      ).catch(() => {
+        acknowledgedReads.current.delete(readKey);
+      });
+    },
+  ).current;
 
   if (loading) {
     return (
@@ -265,12 +365,7 @@ export default function MessagerieScreen() {
           <Pressable
             accessibilityRole="button"
             onPress={() => {
-              selectedIdRef.current = null;
-              setSelectedId(null);
-              setConversation(null);
-              setReply("");
-              setReplyError(null);
-              setSending(false);
+              selectConversation(null);
             }}
           >
             <Text style={styles.preview}>Retour</Text>
@@ -291,6 +386,8 @@ export default function MessagerieScreen() {
               data={conversation?.messages ?? []}
               keyExtractor={(message) => message.id}
               contentContainerStyle={styles.list}
+              viewabilityConfig={MESSAGE_VIEWABILITY_CONFIG}
+              onViewableItemsChanged={onViewableItemsChanged}
               renderItem={({ item }) => {
                 const isMine = item.senderId === currentUserId;
 
