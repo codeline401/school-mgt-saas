@@ -12,7 +12,7 @@ import authRoutes from "./routes/authRoutes.js"; // Importation des routes d'aut
 import schoolRoutes from "./routes/schoolRoute.js"; // Importation des routes pour les écoles
 import classesRoutes from "./routes/classesRoute.js"; // Importation des routes pour les classes
 import profilsRoutes from "./routes/profilsRoute.js"; // Importation des routes pour les profils
-import notificationRoutes from "./routes/notificationRoute.js";
+import notificationRoutes from "./modules/communication/notifications/notification.routes.js";
 import communicationRoute from "./modules/communication/communication.routes.js"; // Importation des routes pour la communication
 import { authenticate } from "./middlewares/authMiddleware.js"; // Importation du middleware d'authentification
 

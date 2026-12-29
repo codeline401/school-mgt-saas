@@ -37,6 +37,7 @@ import ReunionsTab from "./modules/communication/ReunionsTab";
 import DocumentsTab from "./modules/communication/DocumentsTab";
 import CirculairesTab from "./modules/communication/CirculairesTab";
 import LandingPage from "./pages/LandingPage";
+import NotificationsPage from "./modules/communication/notifications/pages/NotificationsPage";
 
 const DashboardTemp = () => (
   <div>
@@ -53,7 +54,8 @@ function App() {
       <Toaster
         position="bottom-center"
         toastOptions={{
-          className: "border border-border bg-base-100 text-text-main shadow-sm",
+          className:
+            "border border-border bg-base-100 text-text-main shadow-sm",
           success: {
             className: "border border-success bg-base-100 text-text-main",
           },
@@ -70,6 +72,7 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
             <Route path="/" element={<DashboardTemp />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
 
             <Route
               element={
@@ -84,11 +87,17 @@ function App() {
                 path="/eleves/informations/:id"
                 element={<GestionElevesPage />}
               />
-              <Route path="/eleves/informations" element={<GestionElevesPage />} />
+              <Route
+                path="/eleves/informations"
+                element={<GestionElevesPage />}
+              />
               <Route path="/eleves/ecolage" element={<GestionElevesPage />} />
               <Route path="/eleves/absences" element={<GestionElevesPage />} />
               <Route path="/eleves/parcours" element={<GestionElevesPage />} />
-              <Route path="/eleves/vie-scolaire" element={<GestionElevesPage />} />
+              <Route
+                path="/eleves/vie-scolaire"
+                element={<GestionElevesPage />}
+              />
               <Route path="/eleves/documents" element={<GestionElevesPage />} />
               <Route
                 path="/professeurs/:id"

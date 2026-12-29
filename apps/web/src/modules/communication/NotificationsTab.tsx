@@ -2,10 +2,12 @@ import { useState } from "react";
 import { Bell, Megaphone, Smartphone, History, Settings } from "lucide-react";
 import DevelopmentPlaceholder from "../../components/common/DevelopmentPlaceholder";
 
-type SubTab = "actuelles" | "push" | "historique" | "parametres";
+import NotificationsList from "./notifications/components/NotificationsList"; //
+
+type SubTab = "mes" | "actuelles" | "push" | "historique" | "parametres";
 
 function NotificationsTab() {
-  const [activeSubTab, setActiveSubTab] = useState<SubTab>("actuelles");
+  const [activeSubTab, setActiveSubTab] = useState<SubTab>("mes"); // Default to "mes" notifications tab
 
   return (
     <div>
@@ -32,6 +34,14 @@ function NotificationsTab() {
       </div>
 
       <div role="tablist" className="tabs tabs-bordered mb-6">
+        <button
+          role="tab"
+          className={`tab ${activeSubTab === "mes" ? "tab-active" : ""}`}
+          onClick={() => setActiveSubTab("mes")}
+        >
+          <Bell size={16} className="mr-2" />
+          Mes notifications
+        </button>
         <button
           role="tab"
           className={`tab ${activeSubTab === "actuelles" ? "tab-active" : ""}`}
@@ -65,6 +75,8 @@ function NotificationsTab() {
           Paramètres
         </button>
       </div>
+
+      {activeSubTab === "mes" && <NotificationsList />}
 
       {activeSubTab === "actuelles" && (
         <DevelopmentPlaceholder

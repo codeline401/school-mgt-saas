@@ -1,38 +1,26 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { api } from "../lib/api";
-import type { Notification } from "@school-mgt/types";
+import { Link, useNavigate } from "react-router-dom";
 import { Bell } from "lucide-react";
+
+import {
+  useMarkAllAsRead,
+  useMarkAsRead,
+  useNotifications,
+  useUnreadCount,
+} from "../modules/communication/notifications/hooks/useNotifications";
+import type { NotificationItem } from "../modules/communication/notifications/types/notification.types";
+import { formatNotificationDate } from "../modules/communication/notifications/utils/notification.format";
 
 export default function NotificationBell() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
 
-  const { data: notifications = [] } = useQuery<Notification[]>({
-    queryKey: ["notifications"],
-    queryFn: async () => {
-      const { data } = await api.get("/api/notifications");
-      return data;
-    },
-    refetchInterval: 30_000, // polling toutes les 30s
-  });
-
-  const unread = notifications.filter((n) => !n.lu).length;
-
-  const markOne = useMutation({
-    mutationFn: (id: string) => api.patch(`/api/notifications/${id}/read`),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["notifications"] }), // Invalide le cache pour forcer le rafraîchissement des notifications après la mutation
-  });
-
-  const markAll = useMutation({
-    mutationFn: () => api.patch("/api/notifications/read-all"),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["notifications"] }), // Invalide le cache pour forcer le rafraîchissement des notifications après la mutation
-  });
+  const { data: unread = 0 } = useUnreadCount();
+  // La liste n'est chargée que lorsque le menu est ouvert
+  const { data: notifications = [] } = useNotifications({ limit: 10 }, open);
+  const markOne = useMarkAsRead();
+  const markAll = useMarkAllAsRead();
 
   // Fermer le dropdown si clic extérieur
   useEffect(() => {
@@ -47,13 +35,13 @@ export default function NotificationBell() {
     };
   }, []);
 
-  function handleClick(notif: Notification) {
+  function handleClick(notif: NotificationItem) {
     if (!notif.lu) {
-      markOne.mutate(notif.id); // Marque la notification comme lue si elle ne l'était pas déjà
+      markOne.mutate(notif.id);
     }
     if (notif.lien) {
-      navigate(notif.lien); // Navigue vers le lien associé à la notification si celui-ci existe
-      setOpen(false); // Ferme le dropdown après la navigation
+      navigate(notif.lien);
+      setOpen(false);
     }
   }
 
@@ -62,7 +50,9 @@ export default function NotificationBell() {
       <button
         className="btn btn-ghost btn-sm btn-circle relative"
         onClick={() => setOpen((o) => !o)}
-        aria-label="Notifications"
+        aria-label={
+          unread > 0 ? `Notifications (${unread} non lues)` : "Notifications"
+        }
       >
         <Bell size={20} />
         {unread > 0 && (
@@ -74,20 +64,19 @@ export default function NotificationBell() {
 
       {open && (
         <div className="absolute right-0 mt-2 w-80 bg-base-100 rounded-xl shadow-xl border border-base-200 z-50">
-          {/* En-tête */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-base-200">
             <span className="font-semibold text-sm">Notifications</span>
             {unread > 0 && (
               <button
                 className="text-xs text-primary hover:underline"
                 onClick={() => markAll.mutate()}
+                disabled={markAll.isPending}
               >
                 Tout marquer lu
               </button>
             )}
           </div>
 
-          {/* Liste */}
           <ul className="max-h-80 overflow-y-auto divide-y divide-base-200">
             {notifications.length === 0 && (
               <li className="px-4 py-6 text-center text-sm text-base-content/40">
@@ -103,17 +92,22 @@ export default function NotificationBell() {
                 >
                   <p className="leading-snug">{n.message}</p>
                   <p className="text-xs text-base-content/40 mt-0.5">
-                    {new Date(n.createdAt).toLocaleString("fr-FR", {
-                      day: "2-digit",
-                      month: "short",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
+                    {formatNotificationDate(n.createdAt)}
                   </p>
                 </button>
               </li>
             ))}
           </ul>
+
+          <div className="border-t border-base-200 px-4 py-2 text-center">
+            <Link
+              to="/notifications"
+              className="text-xs text-primary hover:underline"
+              onClick={() => setOpen(false)}
+            >
+              Voir toutes les notifications
+            </Link>
+          </div>
         </div>
       )}
     </div>
