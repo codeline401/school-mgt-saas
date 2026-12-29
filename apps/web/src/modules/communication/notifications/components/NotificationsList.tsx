@@ -26,6 +26,7 @@ export default function NotificationsList() {
     data: notifications = [],
     isLoading,
     isError,
+    isPlaceholderData,
   } = useNotifications({
     lu: filter === "unread" ? false : undefined,
     page,
@@ -168,7 +169,7 @@ export default function NotificationsList() {
             </span>
             <button
               className="btn btn-sm"
-              disabled={!hasMore}
+              disabled={!hasMore || isPlaceholderData}
               onClick={() => setPage((p) => p + 1)}
             >
               Suivant

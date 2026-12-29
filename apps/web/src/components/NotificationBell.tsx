@@ -18,7 +18,12 @@ export default function NotificationBell() {
 
   const { data: unread = 0 } = useUnreadCount();
   // La liste n'est chargée que lorsque le menu est ouvert
-  const { data: notifications = [] } = useNotifications({ limit: 10 }, open);
+  const {
+    data: notifications = [],
+    isPending,
+    isError,
+    isSuccess,
+  } = useNotifications({ limit: 10 }, open);
   const markOne = useMarkAsRead();
   const markAll = useMarkAllAsRead();
 
@@ -78,7 +83,21 @@ export default function NotificationBell() {
           </div>
 
           <ul className="max-h-80 overflow-y-auto divide-y divide-base-200">
-            {notifications.length === 0 && (
+            {isPending && (
+              <li className="flex justify-center px-4 py-6">
+                <span
+                  className="loading loading-spinner loading-sm"
+                  role="status"
+                  aria-label="Chargement des notifications"
+                />
+              </li>
+            )}
+            {isError && notifications.length === 0 && (
+              <li className="px-4 py-6 text-center text-sm text-error">
+                Impossible de charger les notifications.
+              </li>
+            )}
+            {isSuccess && notifications.length === 0 && (
               <li className="px-4 py-6 text-center text-sm text-base-content/40">
                 Aucune notification
               </li>
