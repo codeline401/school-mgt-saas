@@ -63,13 +63,24 @@ export default function NotificationsScreen({
   const [markingAll, setMarkingAll] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const requestSequence = useRef(0); // Ignore les réponses d'une requête devenue obsolète
+  const requestInFlight = useRef(false);
+  const filterRef = useRef<Filter>(filter);
 
   const loadPage = useCallback(
     async (nextPage: number, nextFilter: Filter, mode: LoadMode) => {
       const sequence = ++requestSequence.current;
+      requestInFlight.current = true;
 
+      if (mode === "silent") setLoading(true);
+      setRefreshing(false);
+      setLoadingMore(false);
       if (mode === "refresh") setRefreshing(true);
       if (mode === "more") setLoadingMore(true);
+      if (nextPage === 1) {
+        setPage(1);
+        setHasMore(false);
+        if (mode === "silent") setItems([]);
+      }
       setError(null);
 
       try {
@@ -101,6 +112,7 @@ export default function NotificationsScreen({
         );
       } finally {
         if (sequence === requestSequence.current) {
+          requestInFlight.current = false;
           setLoading(false);
           setRefreshing(false);
           setLoadingMore(false);
@@ -113,10 +125,17 @@ export default function NotificationsScreen({
   useEffect(() => {
     if (!active) return;
     void loadPage(1, filter, "silent");
+    return () => {
+      requestSequence.current += 1;
+      requestInFlight.current = true;
+    };
   }, [active, filter, loadPage]);
 
   function changeFilter(next: Filter) {
-    if (next === filter) return;
+    if (next === filterRef.current) return;
+    filterRef.current = next;
+    requestSequence.current += 1;
+    requestInFlight.current = true;
     setItems([]);
     setHasMore(false);
     setPage(1);
@@ -127,15 +146,23 @@ export default function NotificationsScreen({
   async function handleOpen(item: NotificationItem) {
     if (item.lu) return;
 
+    const initialFilter = filterRef.current;
     try {
       await markNotificationRead(item.id, sessionToken);
-      setItems((previous) =>
-        filter === "unread"
-          ? previous.filter((current) => current.id !== item.id)
-          : previous.map((current) =>
-              current.id === item.id ? { ...current, lu: true } : current,
-            ),
-      );
+      const currentFilter = filterRef.current;
+      if (
+        currentFilter === "unread" ||
+        currentFilter !== initialFilter ||
+        requestInFlight.current
+      ) {
+        void loadPage(1, currentFilter, "silent");
+      } else {
+        setItems((previous) =>
+          previous.map((current) =>
+            current.id === item.id ? { ...current, lu: true } : current,
+          ),
+        );
+      }
       onUnreadChange();
     } catch (markError) {
       showError(markError, "Impossible de marquer la notification comme lue.");
@@ -146,14 +173,21 @@ export default function NotificationsScreen({
     if (markingAll) return;
     setMarkingAll(true);
 
+    const initialFilter = filterRef.current;
     try {
       await markAllNotificationsRead(sessionToken);
-      setItems((previous) =>
-        filter === "unread"
-          ? []
-          : previous.map((current) => ({ ...current, lu: true })),
-      );
-      if (filter === "unread") setHasMore(false);
+      const currentFilter = filterRef.current;
+      if (
+        currentFilter === "unread" ||
+        currentFilter !== initialFilter ||
+        requestInFlight.current
+      ) {
+        void loadPage(1, currentFilter, "silent");
+      } else {
+        setItems((previous) =>
+          previous.map((current) => ({ ...current, lu: true })),
+        );
+      }
       onUnreadChange();
     } catch (markError) {
       showError(
@@ -168,9 +202,7 @@ export default function NotificationsScreen({
   async function handleDelete(item: NotificationItem) {
     try {
       await deleteNotification(item.id, sessionToken);
-      setItems((previous) =>
-        previous.filter((current) => current.id !== item.id),
-      );
+      void loadPage(1, filterRef.current, "silent");
       onUnreadChange();
     } catch (deleteError) {
       showError(deleteError, "Impossible de supprimer la notification.");
@@ -271,7 +303,13 @@ export default function NotificationsScreen({
           }
           onEndReachedThreshold={0.4}
           onEndReached={() => {
-            if (hasMore && !loadingMore && !refreshing && !error) {
+            if (
+              hasMore &&
+              !requestInFlight.current &&
+              !loadingMore &&
+              !refreshing &&
+              !error
+            ) {
               void loadPage(page + 1, filter, "more");
             }
           }}
