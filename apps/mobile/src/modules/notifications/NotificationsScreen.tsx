@@ -29,6 +29,7 @@ type NotificationsScreenProps = {
   active: boolean; // L'écran reste monté en arrière-plan : on ne charge que lorsqu'il est visible
   unreadCount: number;
   onUnreadChange: () => void;
+  onOpenAnnonce: (id: string) => void;
 };
 
 function formatDate(value: string): string {
@@ -52,6 +53,7 @@ export default function NotificationsScreen({
   active,
   unreadCount,
   onUnreadChange,
+  onOpenAnnonce,
 }: NotificationsScreenProps) {
   const [items, setItems] = useState<NotificationItem[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
@@ -144,6 +146,14 @@ export default function NotificationsScreen({
   }
 
   async function handleOpen(item: NotificationItem) {
+    const annonceId = item.lien?.match(
+      /^\/annonces\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i,
+    )?.[1];
+    if (annonceId) {
+      onOpenAnnonce(annonceId);
+      return;
+    }
+
     if (item.lu) return;
 
     const initialFilter = filterRef.current;
