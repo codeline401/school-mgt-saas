@@ -8,23 +8,42 @@ import {
 } from "react-native";
 
 import LoginScreen from "./src/modules/auth/LoginScreen";
-import { deleteToken, getToken } from "./src/modules/auth/sessionStorage";
+import {
+  deleteToken,
+  getToken,
+  getUserId,
+  hasInvalidatedSession,
+} from "./src/modules/auth/sessionStorage";
 import { validateToken } from "./src/modules/auth/authServices";
+import MessagerieScreen from "./src/modules/messagerie/MessagerieScreen";
 
 export default function App() {
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutCleanupBlocked, setLogoutCleanupBlocked] = useState(false);
+  const [sessionToken, setSessionToken] = useState<string | null>(null);
+  const [sessionUserId, setSessionUserId] = useState<string | null>(null);
 
   useEffect(() => {
     async function restoreSession() {
       try {
-        const token = await getToken();
-
-        if (token && (await validateToken(token))) {
-          setIsAuthenticated(true);
-        } else if (token) {
+        if (await hasInvalidatedSession()) {
           await deleteToken();
+          return;
         }
+
+        const [token, userId] = await Promise.all([getToken(), getUserId()]);
+
+        if (token && userId && (await validateToken(token))) {
+          setSessionToken(token);
+          setSessionUserId(userId);
+          setIsAuthenticated(true);
+        } else {
+          await deleteToken().catch(() => undefined);
+        }
+      } catch {
+        await deleteToken().catch(() => undefined);
       } finally {
         setIsCheckingSession(false);
       }
@@ -34,8 +53,13 @@ export default function App() {
   }, []);
 
   async function logout() {
-    await deleteToken();
+    setIsLoggingOut(true);
     setIsAuthenticated(false);
+    setSessionToken(null);
+    setSessionUserId(null);
+    const result = await deleteToken();
+    setLogoutCleanupBlocked(!result.logoutSafe);
+    setIsLoggingOut(false);
   }
 
   if (isCheckingSession) {
@@ -54,33 +78,72 @@ export default function App() {
   }
 
   if (!isAuthenticated) {
+    if (isLoggingOut || logoutCleanupBlocked) {
+      return (
+        <View
+          style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <StatusBar barStyle="dark-content" />
+          {isLoggingOut ? (
+            <ActivityIndicator size="large" />
+          ) : (
+            <>
+              <Text style={{ color: "#182b25", marginBottom: 16 }}>
+                Déconnexion incomplète. Réessaie avant de te reconnecter.
+              </Text>
+              <Pressable
+                onPress={() => void logout()}
+                style={{
+                  backgroundColor: "#28725c",
+                  minHeight: 48,
+                  justifyContent: "center",
+                  paddingHorizontal: 18,
+                  borderRadius: 8,
+                }}
+              >
+                <Text style={{ color: "#ffffff", fontWeight: "700" }}>
+                  Réessayer
+                </Text>
+              </Pressable>
+            </>
+          )}
+        </View>
+      );
+    }
+
     return (
       <>
         <StatusBar barStyle="dark-content" />
-        <LoginScreen onAuthenticated={() => setIsAuthenticated(true)} />
+        <LoginScreen
+          onAuthenticated={(token, userId) => {
+            setSessionToken(token);
+            setSessionUserId(userId);
+            setIsAuthenticated(true);
+          }}
+        />
       </>
     );
   }
 
   return (
-    <View
-      style={{
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 24,
-      }}
-    >
+    <View style={{ flex: 1, backgroundColor: "#f4f7f5" }}>
       <StatusBar barStyle="dark-content" />
-      <Text style={{ fontSize: 20, fontWeight: "700" }}>Session active</Text>
+      {sessionToken && sessionUserId && (
+        <MessagerieScreen
+          sessionToken={sessionToken}
+          currentUserId={sessionUserId}
+        />
+      )}
 
       <Pressable
         onPress={logout}
         style={{
           backgroundColor: "#28725c",
-          borderRadius: 6,
           minHeight: 52,
-          minWidth: 180,
           alignItems: "center",
           justifyContent: "center",
         }}

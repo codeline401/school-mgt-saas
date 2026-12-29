@@ -12,12 +12,12 @@ import {
 
 import { styles } from "./LoginScreen.style";
 
-import { saveToken } from "./sessionStorage"; // Fonction pour enregistrer le jeton de manière sécurisée
+import { saveSession } from "./sessionStorage";
 
 import { login } from "./authServices"; // Fonction pour effectuer la connexion de l'utilisateur
 
 type LoginScreenProps = {
-  onAuthenticated: () => void; // Fonction appelée lorsque l'utilisateur est authentifié
+  onAuthenticated: (token: string, userId: string) => void;
 };
 
 export default function LoginScreen({ onAuthenticated }: LoginScreenProps) {
@@ -39,8 +39,8 @@ export default function LoginScreen({ onAuthenticated }: LoginScreenProps) {
     try {
       const result = await login({ email, password });
 
-      await saveToken(result.token); // Enregistre le jeton de manière sécurisée
-      onAuthenticated(); // Appelle la fonction lorsque l'utilisateur est authentifié
+      await saveSession(result.token, result.user.id);
+      onAuthenticated(result.token, result.user.id);
       setPassword(""); // Réinitialise le champ du mot de passe après la connexion réussie
       Alert.alert("Connexion vérifiée", `Bienvenue ${result.user.prenom}.`);
     } catch (error) {

@@ -35,6 +35,13 @@ cd school-mgt-saas
 npm install
 ```
 
+Pour le Compose local, définissez `POSTGRES_DATA_PATH=./postgres_data` dans
+votre `.env` local (ce dossier est ignoré par Git et Docker). Sur un serveur, cette variable doit pointer vers un
+répertoire persistant situé hors du checkout du dépôt (par exemple
+`/var/lib/school-mgt-saas/postgres`). Les workflows de déploiement refusent un
+chemin relatif ou situé dans `APP_PATH` et migrent l'ancien dossier suivi vers
+ce chemin externe avant le reset Git.
+
 ### Prisma : génération et migration
 
 Depuis `apps/api`, Prisma charge d'abord `apps/api/.env`, puis complète les
@@ -72,6 +79,7 @@ Le dépôt utilise 3 workflows :
 - `STAGING_VPS_SSH_KEY` (clé privée SSH)
 - `STAGING_VPS_SSH_FINGERPRINT` (empreinte hôte SSH, recommandé)
 - `STAGING_APP_PATH` (ex: `/var/www/school-mgt-saas-staging`)
+- `STAGING_POSTGRES_DATA_PATH` (chemin absolu persistant, hors de `STAGING_APP_PATH`)
 - `STAGING_RESTART_COMMAND` (ex: `docker compose up -d --build` ou `sudo systemctl restart school-saas-staging`)
 
 **Production (`main`)**
@@ -82,7 +90,12 @@ Le dépôt utilise 3 workflows :
 - `PROD_VPS_SSH_KEY` (clé privée SSH)
 - `PROD_VPS_SSH_FINGERPRINT` (empreinte hôte SSH, recommandé)
 - `PROD_APP_PATH` (ex: `/var/www/school-mgt-saas-production`)
+- `PROD_POSTGRES_DATA_PATH` (chemin absolu persistant, hors de `PROD_APP_PATH`)
 - `PROD_RESTART_COMMAND` (ex: `docker compose up -d --build` ou `sudo systemctl restart school-saas`)
+
+Les builds APK Expo utilisent les environnements EAS `preview` et `production`.
+Configurez `EXPO_PUBLIC_API_URL` séparément dans chacun. Le build refuse une
+URL absente ou non HTTPS; ne réutilisez l'URL de production dans `preview`.
 
 ### Migrations avant activation de l'import
 

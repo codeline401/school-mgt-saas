@@ -17,12 +17,7 @@ export class MessagerieError extends Error {
   }
 }
 
-const WRITING_ROLES: Role[] = [
-  Role.ADMIN,
-  Role.PARENT,
-  Role.PROF,
-  Role.USER,
-]; // Roles allowed to create and receive conversations
+const WRITING_ROLES: Role[] = [Role.ADMIN, Role.PARENT, Role.PROF, Role.USER]; // Roles allowed to create and receive conversations
 
 export class MessagerieService {
   /**
@@ -182,23 +177,52 @@ export class MessagerieService {
       throw new MessagerieError("Conversation non trouvée", 404);
     }
 
-    // Marque uniquement les messages réellement retournés comme lus.
-    const lastReturnedMessage = conversation.messages.at(-1);
-    if (lastReturnedMessage) {
-      await prisma.conversationParticipant.updateMany({
-        where: {
-          conversationId,
-          userId: user.userId,
-          OR: [
-            { lastReadAt: null },
-            { lastReadAt: { lt: lastReturnedMessage.createdAt } },
-          ],
+    return conversation;
+  }
+
+  static async markConversationRead(
+    conversationId: string,
+    messageId: string,
+    user: UserContext,
+  ) {
+    this.requireSchool(user);
+
+    const message = await prisma.message.findFirst({
+      where: {
+        id: messageId,
+        conversationId,
+        conversation: {
+          schoolId: user.schoolId,
+          participants: { some: { userId: user.userId } },
         },
-        data: { lastReadAt: lastReturnedMessage.createdAt },
-      });
+      },
+      select: { createdAt: true, senderId: true },
+    });
+
+    if (!message) {
+      throw new MessagerieError(
+        "Message non trouvé dans cette conversation",
+        404,
+      );
     }
 
-    return conversation;
+    if (message.senderId === user.userId) {
+      throw new MessagerieError(
+        "Un message envoyé ne peut pas être acquitté comme reçu.",
+        400,
+      );
+    }
+
+    await prisma.conversationParticipant.updateMany({
+      where: {
+        conversationId,
+        userId: user.userId,
+        OR: [{ lastReadAt: null }, { lastReadAt: { lt: message.createdAt } }],
+      },
+      data: { lastReadAt: message.createdAt },
+    });
+
+    return { success: true };
   }
 
   /**

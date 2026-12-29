@@ -11,7 +11,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./postgres_data:/var/lib/postgresql/data
+      - ${POSTGRES_DATA_PATH:?Set POSTGRES_DATA_PATH to a persistent directory outside the repository}:/var/lib/postgresql/data
 
   # ---------------- REDIS ----------------
   redis:
@@ -37,15 +37,15 @@ services:
   # ---------------- API (NODE + TYPESCRIPT + PRISMA) ----------------
   api:
     build:
-      context: .                          # 👈 IMPORTANT (monorepo complet)
-      dockerfile: apps/api/Dockerfile    # 👈 chemin du Dockerfile
+      context: . # 👈 IMPORTANT (monorepo complet)
+      dockerfile: apps/api/Dockerfile # 👈 chemin du Dockerfile
     container_name: school_api
     restart: always
     depends_on:
       - db
       - redis
         #env_file:
-      #  - ./apps/api/.env    
+      #  - ./apps/api/.env
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379
@@ -69,5 +69,3 @@ services:
     depends_on:
       - api
     restart: always
-volumes:
-  postgres_data:

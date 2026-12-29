@@ -10,6 +10,7 @@ import {
   getContact,
   getConversation,
   getConversations,
+  markConversationRead,
   sendMessage,
 } from "./messagerie.controller.js";
 
@@ -45,6 +46,11 @@ router.post(
   "/conversations/:id/messages",
   authorizeRoles(...allInternalRoles),
   sendMessage,
+);
+router.patch(
+  "/conversations/:id/read",
+  authorizeRoles(...allInternalRoles),
+  markConversationRead,
 );
 router.patch(
   "/conversations/:id/archive",
