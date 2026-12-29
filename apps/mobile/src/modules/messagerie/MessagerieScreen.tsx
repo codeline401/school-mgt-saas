@@ -312,8 +312,8 @@ export default function MessagerieScreen({
             token.isViewable &&
             typeof token.item === "object" &&
             token.item !== null &&
-            (token.item as ConversationDetail["messages"][number])
-              .senderId !== currentUserId,
+            (token.item as ConversationDetail["messages"][number]).senderId !==
+              currentUserId,
         )
         .map((token) => token.item as ConversationDetail["messages"][number])
         .filter((message) => message.senderId !== currentUserId)
@@ -537,18 +537,22 @@ export default function MessagerieScreen({
                 style={styles.card}
                 onPress={() => openConversation(item.id)}
               >
-                <Text style={styles.subject}>{item.sujet}</Text>
+                <View style={styles.cardHeader}>
+                  <Text numberOfLines={1} style={styles.cardSubject}>
+                    {item.sujet}
+                  </Text>
+
+                  {item.unreadCount > 0 && (
+                    <View style={styles.badge}>
+                      <Text style={styles.badgeText}>{item.unreadCount}</Text>
+                    </View>
+                  )}
+                </View>
 
                 {lastMessage && (
                   <Text numberOfLines={2} style={styles.preview}>
                     {lastMessage.contenu}
                   </Text>
-                )}
-
-                {item.unreadCount > 0 && (
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{item.unreadCount}</Text>
-                  </View>
                 )}
               </Pressable>
             );
@@ -602,7 +606,7 @@ export default function MessagerieScreen({
                         selected && styles.contactItemSelected,
                       ]}
                     >
-                      <Text style={styles.subject}>
+                      <Text style={styles.cardSubject}>
                         {contact.prenom} {contact.nom}
                       </Text>
                       <Text style={styles.preview}>{contact.role}</Text>

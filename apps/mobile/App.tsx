@@ -15,7 +15,8 @@ import {
   hasInvalidatedSession,
 } from "./src/modules/auth/sessionStorage";
 import { validateToken } from "./src/modules/auth/authServices";
-import MessagerieScreen from "./src/modules/messagerie/MessagerieScreen";
+
+import AppShell from "./src/modules/shell/AppShell"; //
 
 export default function App() {
   const [isCheckingSession, setIsCheckingSession] = useState(true);
@@ -133,25 +134,12 @@ export default function App() {
     <View style={{ flex: 1, backgroundColor: "#f4f7f5" }}>
       <StatusBar barStyle="dark-content" />
       {sessionToken && sessionUserId && (
-        <MessagerieScreen
+        <AppShell
           sessionToken={sessionToken}
           currentUserId={sessionUserId}
+          onLogout={() => void logout()}
         />
       )}
-
-      <Pressable
-        onPress={logout}
-        style={{
-          backgroundColor: "#28725c",
-          minHeight: 52,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Text style={{ color: "#ffffff", fontWeight: "700" }}>
-          Se déconnecter
-        </Text>
-      </Pressable>
     </View>
   );
 }

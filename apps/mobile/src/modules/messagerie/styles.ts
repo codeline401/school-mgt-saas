@@ -27,7 +27,14 @@ export const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
   },
-  subject: {
+  cardHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  cardSubject: {
+    flex: 1,
     color: "#182b25",
     fontSize: 16,
     fontWeight: "700",
