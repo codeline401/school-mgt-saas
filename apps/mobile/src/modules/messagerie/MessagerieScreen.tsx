@@ -48,7 +48,8 @@ export default function MessagerieScreen({
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [listError, setListError] = useState<string | null>(null);
+  const [detailError, setDetailError] = useState<string | null>(null);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [conversation, setConversation] = useState<ConversationDetail | null>(
@@ -88,6 +89,7 @@ export default function MessagerieScreen({
         conversationId ? (replyDrafts.current[conversationId] ?? "") : "",
       );
       setReplyError(null);
+      setDetailError(null);
       setDetailLoading(false);
       setSending(false);
       return detailRequestSequence.current;
@@ -100,13 +102,13 @@ export default function MessagerieScreen({
       if (refresh) setRefreshing(true);
       else setLoading(true);
 
-      setError(null);
+      setListError(null);
 
       try {
         const data = await getConversations(sessionToken);
         setConversations(data);
       } catch (loadError) {
-        setError(
+        setListError(
           loadError instanceof Error
             ? loadError.message
             : "Impossible de charger les conversations.",
@@ -270,17 +272,16 @@ export default function MessagerieScreen({
       const isCurrent = () =>
         selectedIdRef.current === conversationId &&
         detailRequestSequence.current === requestSequence;
-      setError(null);
       setDetailLoading(true);
 
       try {
         const data = await getConversation(conversationId, sessionToken);
         if (isCurrent()) setConversation(data);
-      } catch (detailError) {
+      } catch (loadError) {
         if (isCurrent()) {
-          setError(
-            detailError instanceof Error
-              ? detailError.message
+          setDetailError(
+            loadError instanceof Error
+              ? loadError.message
               : "Impossible de charger cette conversation.",
           );
         }
@@ -290,6 +291,10 @@ export default function MessagerieScreen({
     },
     [selectConversation, sessionToken],
   );
+
+  useEffect(() => {
+    void loadConversations();
+  }, [loadConversations]);
 
   useEffect(() => {
     if (!conversationDemandee) return;
@@ -339,7 +344,8 @@ export default function MessagerieScreen({
     },
   ).current;
 
-  if (loading) {
+  // La liste ne doit jamais masquer une conversation ouverte
+  if (loading && !selectedId) {
     return (
       <View style={styles.stateContainer}>
         <ActivityIndicator size="large" />
@@ -347,17 +353,15 @@ export default function MessagerieScreen({
     );
   }
 
-  if (error) {
+  if (listError && !selectedId && conversations.length === 0) {
     return (
       <View style={styles.stateContainer}>
-        <Text style={styles.stateText}>{error}</Text>
+        <Text style={styles.stateText}>{listError}</Text>
         <Pressable
           accessibilityRole="button"
-          onPress={() => {
-            selectConversation(null);
-          }}
+          onPress={() => void loadConversations()}
         >
-          <Text style={styles.preview}>Retour</Text>
+          <Text style={styles.preview}>Réessayer</Text>
         </Pressable>
       </View>
     );
@@ -388,6 +392,16 @@ export default function MessagerieScreen({
         {detailLoading ? (
           <View style={styles.stateContainer}>
             <ActivityIndicator size="large" />
+          </View>
+        ) : detailError ? (
+          <View style={styles.stateContainer}>
+            <Text style={styles.stateText}>{detailError}</Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => void openConversation(selectedId)}
+            >
+              <Text style={styles.preview}>Réessayer</Text>
+            </Pressable>
           </View>
         ) : (
           <>
@@ -532,6 +546,11 @@ export default function MessagerieScreen({
               refreshing={refreshing}
               onRefresh={() => loadConversations(true)}
             />
+          }
+          ListHeaderComponent={
+            listError ? (
+              <Text style={styles.stateText}>{listError}</Text>
+            ) : undefined
           }
           ListEmptyComponent={
             <View style={styles.stateContainer}>

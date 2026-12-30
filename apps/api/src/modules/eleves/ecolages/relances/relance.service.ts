@@ -474,8 +474,12 @@ export class RelanceService {
         tx.user.findFirst({
           where: {
             id: createdById,
-            schoolId,
-            role: { in: ["ADMIN", "USER", "PROF"] },
+            OR: [
+              { schoolId, role: { in: ["ADMIN", "USER", "PROF"] } },
+              // L'école de la relance vient de celle choisie à la connexion,
+              // pas de celle enregistrée sur le compte SUDO_ADMIN
+              { role: "SUDO_ADMIN" },
+            ],
           },
           select: { id: true },
         }),

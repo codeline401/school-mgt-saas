@@ -18,8 +18,9 @@ import {
 
 const router = Router();
 
-// Route pour activer le compte d'un responsable
-router.post("/responsables/activation", activerCompteResponsable);
+// Route publique d'activation : à monter avant les routeurs authentifiés
+export const activationRouter = Router();
+activationRouter.post("/responsables/activation", activerCompteResponsable);
 
 router.use(authenticate);
 

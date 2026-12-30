@@ -190,7 +190,7 @@ export class ResponsableService {
     const responsable = await prisma.$transaction(async (tx) => {
       await validateElevesForAffiliation(tx, data.eleveIds, schoolId);
 
-      const compteExistant = await prisma.user.findFirst({
+      const compteExistant = await tx.user.findFirst({
         where: { email: { equals: email, mode: "insensitive" } },
         select: { id: true },
       }); // Check if an account with the same email already exists
@@ -288,7 +288,7 @@ export class ResponsableService {
   ) {
     const exisitingResponsable = await prisma.parent.findUnique({
       where: { id: responsableId },
-      select: { schoolId: true },
+      select: { schoolId: true, email: true },
     });
 
     if (!exisitingResponsable) {
@@ -297,16 +297,29 @@ export class ResponsableService {
 
     assertUserSchoolAccess(user, exisitingResponsable.schoolId); // Ensure the user has access to the school of the responsable
 
-    return prisma.parent.update({
-      where: { id: responsableId },
-      data: {
-        ...(data.nom !== undefined && { nom: data.nom }),
-        ...(data.prenom !== undefined && { prenom: data.prenom }),
-        ...(data.type !== undefined && { type: data.type }),
-        ...(data.email !== undefined && { email: data.email }),
-        ...(data.telephone !== undefined && { telephone: data.telephone }),
-        ...(data.adresse !== undefined && { adresse: data.adresse }),
-      },
+    const emailModifie =
+      data.email !== undefined &&
+      data.email !== exisitingResponsable.email?.trim().toLowerCase();
+
+    return prisma.$transaction(async (tx) => {
+      // Le lien envoyé à l'ancienne adresse ne doit plus permettre d'activer le compte
+      if (emailModifie) {
+        await tx.parentInvitation.deleteMany({
+          where: { parentId: responsableId, usedAt: null },
+        });
+      }
+
+      return tx.parent.update({
+        where: { id: responsableId },
+        data: {
+          ...(data.nom !== undefined && { nom: data.nom }),
+          ...(data.prenom !== undefined && { prenom: data.prenom }),
+          ...(data.type !== undefined && { type: data.type }),
+          ...(data.email !== undefined && { email: data.email }),
+          ...(data.telephone !== undefined && { telephone: data.telephone }),
+          ...(data.adresse !== undefined && { adresse: data.adresse }),
+        },
+      });
     });
   }
 
@@ -381,6 +394,10 @@ export class ResponsableService {
 
     // Retire l'affiliation de l'élève pour ce responsable et met à jour le parent principal si nécessaire
     await prisma.$transaction(async (tx) => {
+      // Verrouille l'élève : une affiliation concurrente attend (clé étrangère),
+      // et la recherche du successeur voit celles déjà validées
+      await tx.$queryRaw`SELECT "id" FROM "Eleve" WHERE "id" = ${eleveId} FOR UPDATE`;
+
       await tx.responsableEleve.deleteMany({
         where: { responsableId, eleveId },
       });

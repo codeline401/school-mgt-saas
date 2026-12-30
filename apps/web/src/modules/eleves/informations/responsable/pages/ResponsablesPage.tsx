@@ -171,7 +171,10 @@ export default function ResponsablesPage() {
           nom: payload.nom,
           prenom: payload.prenom,
           type: payload.type,
-          email: payload.email,
+          // Ancien responsable sans email : ne pas envoyer null, refusé par l'API
+          ...(payload.email || selectedResponsable.email
+            ? { email: payload.email }
+            : {}),
           telephone: payload.telephone,
           adresse: payload.adresse,
         },
@@ -604,6 +607,9 @@ export default function ResponsablesPage() {
                   <input
                     type="email"
                     className="input w-full"
+                    required={
+                      !selectedResponsable || Boolean(selectedResponsable.email)
+                    }
                     value={form.email}
                     onChange={(event) =>
                       setForm((current) => ({

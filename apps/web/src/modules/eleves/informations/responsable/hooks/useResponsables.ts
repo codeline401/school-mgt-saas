@@ -241,11 +241,14 @@ export function useRenvoyerInvitationResponsable() {
       );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["responsables"] });
       toast.success("Invitation envoyée par email.");
     },
     onError: (error) => {
       toast.error(getApiError(error, "Impossible de renvoyer l'invitation."));
+    },
+    // Un échec d'envoi remplace aussi l'invitation côté serveur
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["responsables"] });
     },
   });
 }
