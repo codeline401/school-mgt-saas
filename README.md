@@ -42,6 +42,21 @@ répertoire persistant situé hors du checkout du dépôt (par exemple
 chemin relatif ou situé dans `APP_PATH` et migrent l'ancien dossier suivi vers
 ce chemin externe avant le reset Git.
 
+### Emails d'invitation des parents (Resend)
+
+L'API envoie les liens d'activation des comptes parents via [Resend](https://resend.com).
+Définissez ces variables dans `apps/api/.env` (développement) ou dans le `.env`
+à la racine utilisé par Docker Compose (serveur) :
+
+| Variable         | Valeur attendue                                                              |
+| ---------------- | ---------------------------------------------------------------------------- |
+| `RESEND_API_KEY` | Clé API Resend (secrète, ne jamais la committer)                             |
+| `RESEND_FROM`    | Expéditeur sur un domaine vérifié, ex. `INTSA <no-reply@exemple.com>`        |
+| `WEB_APP_URL`    | URL publique de l'application web, ex. `https://app.exemple.com`             |
+
+Sans ces trois variables, le responsable est créé mais l'invitation n'est pas
+envoyée ; elle peut être renvoyée depuis la page Responsables.
+
 ### Prisma : génération et migration
 
 Depuis `apps/api`, Prisma charge d'abord `apps/api/.env`, puis complète les

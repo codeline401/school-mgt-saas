@@ -432,3 +432,8 @@ export type Annonce = Prisma.AnnonceModel
  * 
  */
 export type AnnonceDestinataire = Prisma.AnnonceDestinataireModel
+/**
+ * Model ParentInvitation
+ * 
+ */
+export type ParentInvitation = Prisma.ParentInvitationModel

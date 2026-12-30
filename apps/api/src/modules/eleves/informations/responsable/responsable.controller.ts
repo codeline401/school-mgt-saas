@@ -1,11 +1,16 @@
 import { Response, Request } from "express";
 import { ZodError } from "zod";
-import { ResponsableService } from "./responsable.service.js";
 import {
+  ResponsableService,
+  ResponsableServiceError,
+} from "./responsable.service.js";
+import {
+  activationResponsableSchema,
   affilierEleveSchema,
   createResponsableSchema,
   updateResponsableSchema,
 } from "./responsable.schema.js";
+
 const sendResponsableError = (
   res: Response,
   error: unknown,
@@ -15,6 +20,10 @@ const sendResponsableError = (
     return res
       .status(400)
       .json({ message: "Données invalides", details: error.issues });
+  }
+
+  if (error instanceof ResponsableServiceError) {
+    return res.status(error.status).json({ message: error.message });
   }
 
   if (error instanceof Error) {
@@ -243,6 +252,54 @@ export const deleteResponsable = async (req: Request, res: Response) => {
       res,
       error,
       "Erreur interne du serveur lors de la suppression du responsable",
+    );
+  }
+};
+
+/**
+ * POST /api/eleves/informations/responsables/activer
+ * Active le compte d'un responsable à partir d'un token d'activation et d'un mot de passe
+ */
+export const activerCompteResponsable = async (req: Request, res: Response) => {
+  try {
+    const { token, password } = activationResponsableSchema.parse(req.body);
+    const compte = await ResponsableService.activerCompte(token, password);
+    return res.status(200).json(compte);
+  } catch (error) {
+    return sendResponsableError(
+      res,
+      error,
+      "Impossible d'activer le compte responsable.",
+    );
+  }
+};
+
+/**
+ * POST /api/eleves/informations/responsables/:id/renvoyer-invitation
+ * Renvoyer l'invitation pour un responsable donné.
+ */
+export const renvoyerInvitationResponsable = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    if (!req.user) {
+      return res.status(401).json({ message: "Utilisateur non authentifié" });
+    }
+
+    const { id } = req.params as { id: string };
+
+    const result = await ResponsableService.renvoyerInvitation(id, {
+      schoolId: req.user.schoolId,
+      role: req.user.role,
+    });
+
+    return res.status(200).json(result);
+  } catch (error) {
+    return sendResponsableError(
+      res,
+      error,
+      "Impossible de renvoyer l'invitation.",
     );
   }
 };

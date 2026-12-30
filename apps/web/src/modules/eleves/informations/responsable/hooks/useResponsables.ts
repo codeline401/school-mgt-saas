@@ -34,6 +34,13 @@ export interface Responsable {
   createdAt: string;
   updatedAt: string;
   affiliations: ResponsableAffiliation[];
+  // Informations sur l'utilisateur associé au responsable et l'invitation parentale
+  userId: string | null;
+  parentInvitation: {
+    emailSentAt: string | null;
+    expiredAt: string;
+    usedAt: string | null;
+  } | null;
 }
 
 export interface CreateResponsableInput {
@@ -55,6 +62,10 @@ export interface UpdateResponsableInput {
   adresse?: string | null;
 }
 
+/**
+ *
+ * @returns Un objet contenant les données des responsables et l'état de la requête (loading, error, etc.)
+ */
 export function useResponsable() {
   // Hook pour récupérer la liste des responsables
   return useQuery<Responsable[]>({
@@ -198,6 +209,7 @@ export function useRetirerAffiliationEleve() {
   });
 }
 
+// Hook pour supprimer un responsable existant
 export function useDeleteResponsable() {
   const queryClient = useQueryClient();
 
@@ -214,6 +226,29 @@ export function useDeleteResponsable() {
       toast.error(
         getApiError(error, "Erreur lors de la suppression du responsable"),
       );
+    },
+  });
+}
+
+// Hook pour renvoyer l'invitation à un responsable par email
+export function useRenvoyerInvitationResponsable() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (responsableId: string) => {
+      await api.post(
+        `${RESPONSABLES_URL}/${responsableId}/renvoyer-invitation`,
+      );
+    },
+    onSuccess: () => {
+      toast.success("Invitation envoyée par email.");
+    },
+    onError: (error) => {
+      toast.error(getApiError(error, "Impossible de renvoyer l'invitation."));
+    },
+    // Un échec d'envoi remplace aussi l'invitation côté serveur
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["responsables"] });
     },
   });
 }

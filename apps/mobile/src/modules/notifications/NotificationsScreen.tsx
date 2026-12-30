@@ -31,6 +31,7 @@ type NotificationsScreenProps = {
   onUnreadChange: () => void;
   onOpenAnnonce: (id: string) => Promise<"opened" | "unavailable" | "ignored">;
   openingAnnonce: boolean;
+  onOpenConversation: (id: string) => void; // Ouvre la conversation correspondante à l'ID donné
 };
 
 function formatDate(value: string): string {
@@ -56,6 +57,7 @@ export default function NotificationsScreen({
   onUnreadChange,
   onOpenAnnonce,
   openingAnnonce,
+  onOpenConversation,
 }: NotificationsScreenProps) {
   const [items, setItems] = useState<NotificationItem[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
@@ -171,6 +173,11 @@ export default function NotificationsScreen({
       }
       return;
     }
+
+    const conversationId = item.lien?.match(
+      /^\/communication\/messagerie\?conversation=([0-9a-f-]{36})$/i, // Correspond au lien de conversation dans la messagerie
+    )?.[1]; // Extrait l'ID de la conversation depuis le lien de notification
+    if (conversationId) onOpenConversation(conversationId);
 
     if (item.lu) return;
 

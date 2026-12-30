@@ -3,7 +3,9 @@ import progressionRoutes from "./parcours/progression/progression.routes.js";
 
 import sanctionRoutes from "./absences/sanctions/sanction.routes.js";
 import ficheRoutes from "./informations/fiche/fiche.routes.js";
-import responsableRoutes from "./informations/responsable/responsable.routes.js";
+import responsableRoutes, {
+  activationRouter,
+} from "./informations/responsable/responsable.routes.js";
 import emergencyContactRoutes from "./informations/emergencyContact/emergencyContact.routes.js";
 import historiqueRoutes from "./informations/historique/historique.routes.js";
 import paiementRoutes from "./ecolages/paiement/paiement.routes.js";
@@ -49,6 +51,7 @@ router.post(
  * - /api/eleves/viescolaire : suivi de comportement, activite, récompense, sante & sécurité, transport & cantine
  */
 
+router.use("/informations", activationRouter); // public : avant toute authentification
 router.use("/informations", ficheRoutes);
 router.use("/informations", responsableRoutes);
 router.use("/informations", emergencyContactRoutes);

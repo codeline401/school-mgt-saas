@@ -9,6 +9,9 @@ import {
   ListeRelancesQuery,
 } from "./relance.schema.js";
 
+import { Prisma } from "../../../../generated/prisma/client.js";
+import { NotificationService } from "../../../communication/notifications/notification.service.js";
+
 type UserContext = {
   id: string;
   role: string;
@@ -51,6 +54,12 @@ export type Destinataire = {
   parentNom: string;
   montantDu: number;
   mois: number[];
+  echeances: {
+    mois: number;
+    anneeScolaire: string;
+    montantDu: number;
+    dateEcheance: Date;
+  }[];
 };
 
 // Exige que l'utilisateur ait un identifiant d'école associé, sinon lance une erreur
@@ -66,7 +75,7 @@ function formatMontant(value: number): string {
   return new Intl.NumberFormat("fr-FR", {
     style: "currency",
     currency: "MGA",
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2, // Affiche jusqu'à deux chiffres après la virgule pour le montant en devise locale
   }).format(value);
 }
 
@@ -86,6 +95,35 @@ export function rendreMessage(
   // Remplace les placeholders dans le modèle par les valeurs correspondantes du destinataire
   // review The pattern \s+ before \}\} needs at least one space. {{ nom_parent }} matches, but {{nom_parent}} and {{ nom_parent}} do not. Those placeholders stay in the message that parents receive. Use \s* on both sides.
   return modele.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, cle) => valeurs[cle] ?? m);
+}
+
+/**
+ * Détaille les impayés d'un destinataire
+ * @param destinataire Le destinataire pour lequel générer le détail des impayés
+ * @returns Une chaîne de caractères contenant le détail des impayés du destinataire
+ */
+function detailImpayes(destinataire: Destinataire): string {
+  const formatDate = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Indian/Antananarivo",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
+  const lignes = [...destinataire.echeances]
+    .sort((a, b) => a.dateEcheance.getTime() - b.dateEcheance.getTime())
+    .map(
+      (echeance) =>
+        `- ${MOIS_LABEL[echeance.mois - 1]} ${echeance.anneeScolaire}` +
+        ` : ${formatMontant(echeance.montantDu)}` +
+        ` — échéance : ${formatDate.format(echeance.dateEcheance)}`,
+    );
+
+  return [
+    `Détail des impayés de ${destinataire.eleveNom} :`,
+    ...lignes,
+    `Total restant dû : ${formatMontant(destinataire.montantDu)}`,
+  ].join("\n");
 }
 
 /**
@@ -181,10 +219,15 @@ export class RelanceService {
 
     const parEleve = new Map<string, Destinataire>();
     for (const ecolage of ecolages) {
-      const reste =
-        Number(ecolage.montant) -
-        ecolage.paiementEcolages.reduce((t, p) => t + Number(p.montant), 0); // Calcule le montant restant à payer pour cet écolage
-      if (reste <= 0) continue; // Si le reste à payer est nul ou négatif, passe à l'écolage suivant
+      const reste = ecolage.montant.minus(
+        ecolage.paiementEcolages.reduce(
+          (total, paiement) => total.plus(paiement.montant),
+          new Prisma.Decimal(0),
+        ),
+      );
+
+      if (reste.lte(0)) continue; // Si le reste à payer est nul ou négatif, passe à l'écolage suivant
+      // if (reste <= 0) continue; // Si le reste à payer est nul ou négatif, passe à l'écolage suivant
 
       const echeance =
         ecolage.dateEcheanceAJournee ??
@@ -196,21 +239,37 @@ export class RelanceService {
 
       if (!echeance || echeance > now) continue; // Si la date d'échéance n'est pas définie ou est dans le futur, passe à l'écolage suivant
 
-      const existant = parEleve.get(ecolage.eleve.id); // Récupère l'entrée existante pour cet élève, s'il y en a une
+      const ligne = {
+        mois: ecolage.mois,
+        anneeScolaire: ecolage.anneeScolaire,
+        montantDu: reste.toNumber(),
+        dateEcheance: echeance,
+      }; // Crée un objet représentant une ligne d'échéance pour l'élève courant
+
+      const existant = parEleve.get(ecolage.eleve.id); // Vérifie si un enregistrement pour cet élève existe déjà dans la map
+
       if (existant) {
-        existant.montantDu += reste; // Ajoute le montant restant à payer à l'entrée existante pour cet élève
-        existant.mois.push(ecolage.mois); // Ajoute le mois correspondant à l'échéance à l'entrée existante pour cet élève
-        continue; // Passe à l'écolage suivant après avoir mis à jour l'entrée existante pour cet élève
+        // Si un enregistrement pour cet élève existe déjà, met à jour les montants et les échéances
+        existant.montantDu = new Prisma.Decimal(existant.montantDu)
+          .plus(reste)
+          .toNumber();
+        existant.mois.push(ecolage.mois);
+        existant.echeances.push(ligne);
+        continue; // Passe à l'écolage suivant après avoir mis à jour l'enregistrement existant
       }
-      const p = ecolage.eleve.responsable;
+
+      const parent = ecolage.eleve.responsable; // Récupère le parent responsable de l'élève courant
+
       parEleve.set(ecolage.eleve.id, {
+        // Crée un nouvel enregistrement pour cet élève dans la map
         eleveId: ecolage.eleve.id,
         eleveNom: `${ecolage.eleve.prenom} ${ecolage.eleve.nom}`,
-        parentId: p?.id ?? null,
-        parentUserId: p?.userId ?? null,
-        parentNom: p ? `${p.prenom} ${p.nom}` : "Parent",
-        montantDu: reste,
-        mois: [ecolage.mois], // Initialise le tableau des mois avec le mois correspondant à l'échéance
+        parentId: parent?.id ?? null,
+        parentUserId: parent?.userId ?? null,
+        parentNom: parent ? `${parent.prenom} ${parent.nom}` : "Parent",
+        montantDu: reste.toNumber(),
+        mois: [ecolage.mois],
+        echeances: [ligne],
       });
     }
 
@@ -306,14 +365,23 @@ export class RelanceService {
 
       for (const destinataire of destinataires) {
         try {
-          await this.envoyer(
-            relance.canal,
-            relance.schoolId,
+          await this.envoyer({
+            canal: relance.canal,
+            schoolId: relance.schoolId,
+            relanceId: relance.id,
+            createdById: relance.createdById,
+            dateProgrammee: relance.dateProgrammee,
             destinataire,
-            rendreMessage(relance.message, destinataire),
+            message: rendreMessage(relance.message, destinataire),
+          });
+        } catch (error) {
+          nbEchecs++;
+
+          console.error(
+            "Échec de l'envoi de la relance",
+            { relanceId: relance.id, eleveId: destinataire.eleveId },
+            error,
           );
-        } catch {
-          nbEchecs++; // Incrémente le compteur d'échecs si l'envoi échoue
         }
       }
     } catch (error) {
@@ -349,28 +417,162 @@ export class RelanceService {
    * Envoie une relance au destinataire via le canal spécifié.
    * @param canal Le canal de relance (ex: NOTIFICATION)
    * @param schoolId L'identifiant de l'école
+   * @param relanceId L'identifiant de la relance
+   * @param createdById L'identifiant de l'utilisateur créateur
+   * @param dateProgrammee La date programmée de la relance
    * @param destinataire Le destinataire de la relance
    * @param message Le message à envoyer
    */
-  private static async envoyer(
-    canal: CanalRelance,
-    schoolId: string,
-    destinataire: Destinataire,
-    message: string,
-  ): Promise<void> {
+  private static async envoyer({
+    canal,
+    schoolId,
+    relanceId,
+    createdById,
+    dateProgrammee,
+    destinataire,
+    message,
+  }: {
+    canal: CanalRelance;
+    schoolId: string;
+    relanceId: string;
+    createdById: string;
+    dateProgrammee: Date | null;
+    destinataire: Destinataire;
+    message: string;
+  }): Promise<void> {
     if (canal !== "NOTIFICATION") {
       throw new RelanceError(400, "Canal non supporté");
     }
-    if (!destinataire.parentUserId) {
-      throw new RelanceError(422, "Le parent n'a pas de compte utilisateur");
+
+    const parentUserId = destinataire.parentUserId;
+
+    if (!parentUserId) {
+      throw new RelanceError(
+        422,
+        "Le responsable n'a pas de compte utilisateur",
+      );
     }
-    await prisma.notification.create({
-      data: {
-        userId: destinataire.parentUserId,
-        schoolId,
-        message,
-        lien: "/ajournements",
-      },
+
+    if (parentUserId === createdById) {
+      throw new RelanceError(
+        422,
+        "Le créateur ne peut pas être le destinataire de sa propre relance",
+      );
+    }
+
+    const contenu = `${message}\n\n${detailImpayes(destinataire)}`;
+
+    // Une clé différente pour chaque élève et chaque occurrence programmée.
+    const clientRequestId = [
+      relanceId,
+      destinataire.eleveId,
+      dateProgrammee?.toISOString() ?? "manuelle",
+    ].join(":");
+
+    await prisma.$transaction(async (tx) => {
+      const [createur, responsable, eleve] = await Promise.all([
+        tx.user.findFirst({
+          where: {
+            id: createdById,
+            OR: [
+              { schoolId, role: { in: ["ADMIN", "USER", "PROF"] } },
+              // L'école de la relance vient de celle choisie à la connexion,
+              // pas de celle enregistrée sur le compte SUDO_ADMIN
+              { role: "SUDO_ADMIN" },
+            ],
+          },
+          select: { id: true },
+        }),
+        tx.user.findFirst({
+          where: {
+            id: parentUserId,
+            schoolId,
+            role: { in: ["ADMIN", "PARENT", "USER", "PROF"] },
+          },
+          select: { id: true },
+        }),
+        tx.eleve.findFirst({
+          where: {
+            id: destinataire.eleveId,
+            schoolId,
+            deletedAt: null,
+            responsable: { userId: parentUserId },
+          },
+          select: { id: true },
+        }),
+      ]);
+
+      if (!createur) {
+        throw new RelanceError(
+          422,
+          "Le créateur ne peut plus envoyer de messages dans cette école",
+        );
+      }
+
+      if (!responsable || !eleve) {
+        throw new RelanceError(
+          422,
+          "Le compte du responsable n'est plus disponible pour cet élève",
+        );
+      }
+
+      const existante = await tx.conversation.findFirst({
+        where: {
+          schoolId,
+          createdById,
+          clientRequestId,
+        },
+        select: {
+          id: true,
+          participants: {
+            select: { userId: true },
+          },
+        },
+      });
+
+      if (existante) {
+        if (!existante.participants.some((p) => p.userId === parentUserId)) {
+          throw new RelanceError(
+            409,
+            "Cette relance a déjà été envoyée à un autre responsable",
+          );
+        }
+
+        return;
+      }
+
+      const conversation = await tx.conversation.create({
+        data: {
+          sujet: `Relance d'écolage — ${destinataire.eleveNom}`,
+          schoolId,
+          createdById,
+          clientRequestId,
+          participants: {
+            create: [
+              { userId: createdById, lastReadAt: new Date() },
+              { userId: parentUserId },
+            ],
+          },
+        },
+      });
+
+      await tx.message.create({
+        data: {
+          conversationId: conversation.id,
+          senderId: createdById,
+          contenu,
+        },
+      });
+
+      await NotificationService.notify(
+        {
+          userId: parentUserId,
+          schoolId,
+          message: contenu,
+          lien: `/communication/messagerie?conversation=${encodeURIComponent(conversation.id)}`, // Lien vers la conversation spécifique dans la messagerie
+        },
+        tx,
+      );
     });
   }
 
