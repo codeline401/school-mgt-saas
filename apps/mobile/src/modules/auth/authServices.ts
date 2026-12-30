@@ -96,7 +96,7 @@ export async function login(input: LoginInput): Promise<LoginResult> {
  */
 export async function validateToken(token: string): Promise<boolean> {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/notifications`, {
+    const response = await fetch(`${API_BASE_URL}/api/communication/notifications`, {
       headers: {
         Authorization: `Bearer ${token}`, // Ajoute le token d'authentification dans l'en-tête
       },

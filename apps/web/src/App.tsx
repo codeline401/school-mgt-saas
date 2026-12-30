@@ -31,11 +31,7 @@ import ContratsTab from "./modules/rh/ContratsTab";
 import FormationsTab from "./modules/rh/FormationsTab";
 import EvaluationsTab from "./modules/rh/EvaluationsTab";
 import MessagerieTab from "./modules/communication/MessagerieTab";
-import NotificationsTab from "./modules/communication/NotificationsTab";
 import SmsTab from "./modules/communication/SmsTab";
-import ReunionsTab from "./modules/communication/ReunionsTab";
-import DocumentsTab from "./modules/communication/DocumentsTab";
-import CirculairesTab from "./modules/communication/CirculairesTab";
 import LandingPage from "./pages/LandingPage";
 import NotificationsPage from "./modules/communication/notifications/pages/NotificationsPage";
 
@@ -210,22 +206,12 @@ function App() {
               path="/communication/messagerie"
               element={<MessagerieTab />}
             />
-            <Route path="/communication/reunions" element={<ReunionsTab />} />
-            <Route path="/communication/documents" element={<DocumentsTab />} />
             <Route
               element={
                 <ProtectedRoute allowedRoles={["ADMIN", "SUDO_ADMIN"]} />
               }
             >
-              <Route
-                path="/communication/notifications"
-                element={<NotificationsTab />}
-              />
               <Route path="/communication/sms" element={<SmsTab />} />
-              <Route
-                path="/communication/circulaires"
-                element={<CirculairesTab />}
-              />
             </Route>
 
             {/* Paramètres : ADMIN et SUDO_ADMIN uniquement */}
