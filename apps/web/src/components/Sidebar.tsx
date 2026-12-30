@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   Award,
   Banknote,
-  Bell,
   BookOpen,
   Briefcase,
   Building2,
@@ -292,33 +291,9 @@ const MENU: MenuEntry[] = [
         roles: null,
       },
       {
-        icon: Bell,
-        label: "Notifications",
-        path: "/communication/notifications",
-        roles: ["ADMIN", "SUDO_ADMIN"],
-      },
-      {
         icon: MessageCircle,
         label: "SMS Parents",
         path: "/communication/sms",
-        roles: ["ADMIN", "SUDO_ADMIN"],
-      },
-      {
-        icon: Calendar,
-        label: "Réunions",
-        path: "/communication/reunions",
-        roles: null,
-      },
-      {
-        icon: FileText,
-        label: "Documents",
-        path: "/communication/documents",
-        roles: null,
-      },
-      {
-        icon: ClipboardList,
-        label: "Circulaires",
-        path: "/communication/circulaires",
         roles: ["ADMIN", "SUDO_ADMIN"],
       },
     ],

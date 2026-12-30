@@ -12,7 +12,6 @@ import authRoutes from "./routes/authRoutes.js"; // Importation des routes d'aut
 import schoolRoutes from "./routes/schoolRoute.js"; // Importation des routes pour les écoles
 import classesRoutes from "./routes/classesRoute.js"; // Importation des routes pour les classes
 import profilsRoutes from "./routes/profilsRoute.js"; // Importation des routes pour les profils
-import notificationRoutes from "./modules/communication/notifications/notification.routes.js";
 import communicationRoute from "./modules/communication/communication.routes.js"; // Importation des routes pour la communication
 import { authenticate } from "./middlewares/authMiddleware.js"; // Importation du middleware d'authentification
 
@@ -148,7 +147,6 @@ app.use("/api/periodes", periodeRoute);
 app.use("/api/signature", signatureRoute);
 app.use("/api", inscriptionRoutes); // Ajout des routes pour l'inscription et la réinscription (doit être après les routes spécifiques)
 
-app.use("/api/notifications", notificationRoutes);
 app.use("/api/bulletin-template", bulletinTemplateRoute);
 app.use("/api/communication", communicationRoute);
 
