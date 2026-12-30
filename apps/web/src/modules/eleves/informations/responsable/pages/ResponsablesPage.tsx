@@ -5,6 +5,7 @@ import {
   Phone,
   Plus,
   Search,
+  Send,
   Trash2,
   UserRound,
   Users,
@@ -23,6 +24,7 @@ import {
   useResponsable,
   useRetirerAffiliationEleve,
   useUpdateResponsable,
+  useRenvoyerInvitationResponsable,
 } from "../hooks/useResponsables";
 
 type FormState = {
@@ -71,7 +73,12 @@ export default function ResponsablesPage() {
   const [showDelete, setShowDelete] = useState(false);
   const [form, setForm] = useState<FormState>(emptyForm);
 
-  const { data: responsables = [], isLoading, isError } = useResponsable();
+  const {
+    data: responsables = [],
+    dataUpdatedAt,
+    isLoading,
+    isError,
+  } = useResponsable(); // Fetch responsables and track last update time
   const { data: eleves = [] } = useElevesPourResponsable();
 
   const createMutation = useCreateResponsable();
@@ -79,6 +86,7 @@ export default function ResponsablesPage() {
   const deleteMutation = useDeleteResponsable();
   const affilierMutation = useAffilierElevesAuResponsable();
   const retirerMutation = useRetirerAffiliationEleve();
+  const renvoyerInvitation = useRenvoyerInvitationResponsable();
 
   const canManage = user?.role === "ADMIN" || user?.role === "SUDO_ADMIN";
 
@@ -452,6 +460,47 @@ export default function ResponsablesPage() {
                 </button>
               </div>
             )}
+
+            {(() => {
+              const invitation = selectedResponsable.parentInvitation;
+              const expired =
+                invitation &&
+                new Date(invitation.expiredAt).getTime() <= dataUpdatedAt;
+
+              const status = selectedResponsable.userId
+                ? "Compte activé"
+                : !invitation
+                  ? "Invitation à envoyer"
+                  : expired
+                    ? "Lien expiré"
+                    : invitation.emailSentAt
+                      ? "En attente d’activation"
+                      : "Invitation non envoyée";
+
+              return (
+                <div className="space-y-2">
+                  <p className="text-sm">
+                    État du compte : <strong>{status}</strong>
+                  </p>
+
+                  {!selectedResponsable.userId && selectedResponsable.email && (
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      disabled={renvoyerInvitation.isPending}
+                      onClick={() =>
+                        renvoyerInvitation.mutate(selectedResponsable.id)
+                      }
+                    >
+                      <Send size={16} />
+                      {renvoyerInvitation.isPending
+                        ? "Envoi..."
+                        : "Renvoyer l'invitation"}
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         ) : (
           <div className="flex min-h-72 flex-col items-center justify-center text-center text-base-content/60">

@@ -2303,7 +2303,8 @@ model Parent {
   ajournements        Ajournement[]
 
   // Affiliations explicites (un responsable peut être lié à plusieurs élèves)
-  affiliations ResponsableEleve[]
+  affiliations     ResponsableEleve[]
+  parentInvitation ParentInvitation?
 
   @@index([schoolId])
 }
@@ -2859,4 +2860,18 @@ model AnnonceDestinataire {
   @@unique([annonceId, userId])
   @@index([userId, luAt])
   @@index([annonceId])
+}
+
+// POUR INVITATION PARENT A CREER UN COMPTE
+model ParentInvitation {
+  id          String    @id @default(uuid())
+  parentId    String    @unique
+  parent      Parent    @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  tokenHash   String    @unique
+  expiredAt   DateTime
+  emailSentAt DateTime?
+  usedAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([expiredAt])
 }

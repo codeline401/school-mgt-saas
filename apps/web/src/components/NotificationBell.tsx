@@ -109,7 +109,9 @@ export default function NotificationBell() {
                   className={`w-full text-left px-4 py-3 text-sm hover:bg-base-200 transition-colors ${!n.lu ? "bg-primary/5 font-medium" : ""}`}
                   onClick={() => handleClick(n)}
                 >
-                  <p className="leading-snug">{n.message}</p>
+                  <p className="whitespace-pre-wrap break-words-word leading-snug">
+                    {n.message}
+                  </p>
                   <p className="text-xs text-base-content/40 mt-0.5">
                     {formatNotificationDate(n.createdAt)}
                   </p>

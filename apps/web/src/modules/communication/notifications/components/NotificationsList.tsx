@@ -115,7 +115,7 @@ export default function NotificationsList() {
               />
               <div className="flex-1 min-w-0">
                 <p
-                  className={`text-sm leading-snug ${!n.lu ? "font-medium" : ""}`}
+                  className={`whitespace-pre-wrap break-words-word text-sm leading-snug ${!n.lu ? "font-medium" : ""}`}
                 >
                   {n.message}
                 </p>

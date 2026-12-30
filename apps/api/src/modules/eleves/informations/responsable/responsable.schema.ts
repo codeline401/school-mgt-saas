@@ -19,7 +19,7 @@ export const createResponsableSchema = z.object({
     .min(1, "Le prénom est requis")
     .max(100, "Le prénom ne peut pas dépasser 100 caractères"),
   type: typeResponsableEnum.default("PARENT"),
-  email: z.string().trim().email("Email invalide").nullish(),
+  email: z.string().trim().toLowerCase().email("Un email valide est requis"), // L'email doit être valide et est requis
   telephone: z.string().trim().max(30).nullish(),
   adresse: z.string().trim().max(250).nullish(),
   eleveIds: z
@@ -36,6 +36,14 @@ export const affilierEleveSchema = z.object({
   eleveIds: z
     .array(z.string().uuid("ID élève invalide"))
     .min(1, "Au moins un élève doit être associé au responsable"),
+});
+
+export const activationResponsableSchema = z.object({
+  token: z.string().min(1),
+  password: z
+    .string()
+    .min(12, "Le mot de passe doit contenir au moins 12 caractères")
+    .max(72),
 });
 
 export type CreateResponsableInput = z.infer<typeof createResponsableSchema>;

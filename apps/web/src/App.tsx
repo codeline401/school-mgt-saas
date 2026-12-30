@@ -42,6 +42,8 @@ import NotificationsPage from "./modules/communication/notifications/pages/Notif
 import AnnoncesPage from "./modules/communication/annonces/pages/AnnoncesPage";
 import AnnonceDetailPage from "./modules/communication/annonces/pages/AnnoncesDetailPage";
 
+import ParentActivationPage from "./modules/eleves/informations/responsable/pages/ParentActivationPage";
+
 const DashboardTemp = () => (
   <div>
     <p className="text-2xl font-bold">Bienvenu(e) sur School Management</p>
@@ -71,7 +73,10 @@ function App() {
         <Route path="/accueil" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-
+        <Route
+          path="/activer-compte-parent"
+          element={<ParentActivationPage />}
+        />
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
             <Route path="/" element={<DashboardTemp />} />

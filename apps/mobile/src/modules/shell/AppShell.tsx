@@ -60,6 +60,11 @@ function ShellContent({
     sequence: number;
     annonce: MonAnnonce;
   } | null>(null);
+
+  const [conversationDemandee, setConversationDemandee] = useState<{
+    sequence: number;
+    id: string;
+  } | null>(null); // Contient la conversation demandée à ouvrir, si applicable
   const [openingAnnonce, setOpeningAnnonce] = useState(false);
   const navigationSequence = useRef(0);
   const { count: unreadCount, refresh: refreshUnreadCount } =
@@ -72,10 +77,19 @@ function ShellContent({
     };
   }, []);
 
+  // Change l'onglet actif et annule toute ouverture d'annonce en cours
   function changeTab(tab: TabKey) {
     navigationSequence.current += 1;
     setOpeningAnnonce(false);
     setActiveTab(tab);
+  }
+
+  // Ouvre la conversation spécifiée et annule toute annonce en cours
+  function ouvrirConversation(id: string) {
+    const sequence = ++navigationSequence.current; // annule une annonce en cours d'ouverture
+    setOpeningAnnonce(false);
+    setConversationDemandee({ sequence, id });
+    setActiveTab("messagerie");
   }
 
   async function ouvrirAnnonce(
@@ -115,10 +129,13 @@ function ShellContent({
           <MessagerieScreen
             sessionToken={sessionToken}
             currentUserId={currentUserId}
+            conversationDemandee={conversationDemandee}
           />
         </View>
 
-        <View style={[styles.screen, activeTab !== "annonces" && styles.hidden]}>
+        <View
+          style={[styles.screen, activeTab !== "annonces" && styles.hidden]}
+        >
           <AnnoncesScreen
             sessionToken={sessionToken}
             active={activeTab === "annonces"}
@@ -140,6 +157,7 @@ function ShellContent({
             onUnreadChange={() => void refreshUnreadCount()}
             onOpenAnnonce={ouvrirAnnonce}
             openingAnnonce={openingAnnonce}
+            onOpenConversation={ouvrirConversation}
           />
         </View>
 

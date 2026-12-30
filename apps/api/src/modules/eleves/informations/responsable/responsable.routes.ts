@@ -12,9 +12,14 @@ import {
   affilierElevesAuResponsable,
   retirerAffiliationEleve,
   deleteResponsable,
+  activerCompteResponsable,
+  renvoyerInvitationResponsable,
 } from "./responsable.controller.js";
 
 const router = Router();
+
+// Route pour activer le compte d'un responsable
+router.post("/responsables/activation", activerCompteResponsable);
 
 router.use(authenticate);
 
@@ -86,6 +91,16 @@ router.delete(
   "/responsables/:id",
   authorizeRoles(Role.ADMIN, Role.SUDO_ADMIN),
   deleteResponsable,
+);
+
+/**
+ * POST /api/eleves/informations/responsables/:id/renvoyer-invitation
+ * Accessible par: ADMIN, SUDO_ADMIN
+ */
+router.post(
+  "/responsables/:id/renvoyer-invitation",
+  authorizeRoles(Role.ADMIN, Role.SUDO_ADMIN),
+  renvoyerInvitationResponsable,
 );
 
 export default router;

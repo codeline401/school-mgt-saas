@@ -479,7 +479,8 @@ export const ModelName = {
   ConversationParticipant: 'ConversationParticipant',
   Message: 'Message',
   Annonce: 'Annonce',
-  AnnonceDestinataire: 'AnnonceDestinataire'
+  AnnonceDestinataire: 'AnnonceDestinataire',
+  ParentInvitation: 'ParentInvitation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -495,7 +496,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "school" | "classe" | "professeur" | "dossierAdmission" | "contrat" | "remplacement" | "matiere" | "periode" | "note" | "document" | "r2OrphanCleanup" | "creneauHoraire" | "appel" | "presence" | "justificationAbsence" | "billetEntree" | "notification" | "cahierTexte" | "devoir" | "quiz" | "question" | "soumission" | "reponse" | "bulletinTemplate" | "deliberationSession" | "deliberationDecision" | "examenSalle" | "examenSession" | "examenSurveillance" | "examenIncident" | "signature" | "chapitre" | "sousChapitre" | "batiment" | "salle" | "reservationSalle" | "articleStock" | "mouvementStock" | "equipement" | "pretEquipement" | "ticketMaintenance" | "interventionMaintenance" | "vehicule" | "chauffeur" | "route" | "affectationTransport" | "sortieScolaire" | "participantSortie" | "autorisationParent" | "eleve" | "historiqueClasse" | "adresse" | "professionEleve" | "droitInscription" | "ecolage" | "paiementEcolage" | "ecolageConfig" | "ecolageEcheance" | "ajournement" | "ajournementLigne" | "relancePaiement" | "parent" | "responsableEleve" | "niveau" | "section" | "option" | "affectationClasse" | "regleAlerte" | "palierAlerte" | "alerteDeclenchee" | "sanctionEleve" | "suiviSante" | "offreCantine" | "affectationCantine" | "eleveAttachement" | "configAttestationScolarite" | "attestationScolarite" | "conversation" | "conversationParticipant" | "message" | "annonce" | "annonceDestinataire"
+    modelProps: "user" | "school" | "classe" | "professeur" | "dossierAdmission" | "contrat" | "remplacement" | "matiere" | "periode" | "note" | "document" | "r2OrphanCleanup" | "creneauHoraire" | "appel" | "presence" | "justificationAbsence" | "billetEntree" | "notification" | "cahierTexte" | "devoir" | "quiz" | "question" | "soumission" | "reponse" | "bulletinTemplate" | "deliberationSession" | "deliberationDecision" | "examenSalle" | "examenSession" | "examenSurveillance" | "examenIncident" | "signature" | "chapitre" | "sousChapitre" | "batiment" | "salle" | "reservationSalle" | "articleStock" | "mouvementStock" | "equipement" | "pretEquipement" | "ticketMaintenance" | "interventionMaintenance" | "vehicule" | "chauffeur" | "route" | "affectationTransport" | "sortieScolaire" | "participantSortie" | "autorisationParent" | "eleve" | "historiqueClasse" | "adresse" | "professionEleve" | "droitInscription" | "ecolage" | "paiementEcolage" | "ecolageConfig" | "ecolageEcheance" | "ajournement" | "ajournementLigne" | "relancePaiement" | "parent" | "responsableEleve" | "niveau" | "section" | "option" | "affectationClasse" | "regleAlerte" | "palierAlerte" | "alerteDeclenchee" | "sanctionEleve" | "suiviSante" | "offreCantine" | "affectationCantine" | "eleveAttachement" | "configAttestationScolarite" | "attestationScolarite" | "conversation" | "conversationParticipant" | "message" | "annonce" | "annonceDestinataire" | "parentInvitation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6641,6 +6642,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ParentInvitation: {
+      payload: Prisma.$ParentInvitationPayload<ExtArgs>
+      fields: Prisma.ParentInvitationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ParentInvitationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ParentInvitationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>
+        }
+        findFirst: {
+          args: Prisma.ParentInvitationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ParentInvitationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>
+        }
+        findMany: {
+          args: Prisma.ParentInvitationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>[]
+        }
+        create: {
+          args: Prisma.ParentInvitationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>
+        }
+        createMany: {
+          args: Prisma.ParentInvitationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ParentInvitationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>[]
+        }
+        delete: {
+          args: Prisma.ParentInvitationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>
+        }
+        update: {
+          args: Prisma.ParentInvitationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>
+        }
+        deleteMany: {
+          args: Prisma.ParentInvitationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ParentInvitationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ParentInvitationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>[]
+        }
+        upsert: {
+          args: Prisma.ParentInvitationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParentInvitationPayload>
+        }
+        aggregate: {
+          args: Prisma.ParentInvitationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateParentInvitation>
+        }
+        groupBy: {
+          args: Prisma.ParentInvitationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ParentInvitationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ParentInvitationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ParentInvitationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -8048,6 +8123,19 @@ export const AnnonceDestinataireScalarFieldEnum = {
 export type AnnonceDestinataireScalarFieldEnum = (typeof AnnonceDestinataireScalarFieldEnum)[keyof typeof AnnonceDestinataireScalarFieldEnum]
 
 
+export const ParentInvitationScalarFieldEnum = {
+  id: 'id',
+  parentId: 'parentId',
+  tokenHash: 'tokenHash',
+  expiredAt: 'expiredAt',
+  emailSentAt: 'emailSentAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ParentInvitationScalarFieldEnum = (typeof ParentInvitationScalarFieldEnum)[keyof typeof ParentInvitationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -9364,6 +9452,7 @@ export type GlobalOmitConfig = {
   message?: Prisma.MessageOmit
   annonce?: Prisma.AnnonceOmit
   annonceDestinataire?: Prisma.AnnonceDestinataireOmit
+  parentInvitation?: Prisma.ParentInvitationOmit
 }
 
 /* Types for Logging */

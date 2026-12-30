@@ -133,7 +133,8 @@ export const ModelName = {
   ConversationParticipant: 'ConversationParticipant',
   Message: 'Message',
   Annonce: 'Annonce',
-  AnnonceDestinataire: 'AnnonceDestinataire'
+  AnnonceDestinataire: 'AnnonceDestinataire',
+  ParentInvitation: 'ParentInvitation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1518,6 +1519,19 @@ export const AnnonceDestinataireScalarFieldEnum = {
 } as const
 
 export type AnnonceDestinataireScalarFieldEnum = (typeof AnnonceDestinataireScalarFieldEnum)[keyof typeof AnnonceDestinataireScalarFieldEnum]
+
+
+export const ParentInvitationScalarFieldEnum = {
+  id: 'id',
+  parentId: 'parentId',
+  tokenHash: 'tokenHash',
+  expiredAt: 'expiredAt',
+  emailSentAt: 'emailSentAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ParentInvitationScalarFieldEnum = (typeof ParentInvitationScalarFieldEnum)[keyof typeof ParentInvitationScalarFieldEnum]
 
 
 export const SortOrder = {

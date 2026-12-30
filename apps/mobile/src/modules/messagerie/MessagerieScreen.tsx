@@ -38,11 +38,12 @@ const MESSAGE_VIEWABILITY_CONFIG = { itemVisiblePercentThreshold: 60 };
 type MessagerieScreenProps = {
   sessionToken: string;
   currentUserId: string;
+  conversationDemandee: { sequence: number; id: string } | null;
 };
-
 export default function MessagerieScreen({
   sessionToken,
   currentUserId,
+  conversationDemandee,
 }: MessagerieScreenProps) {
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -260,42 +261,41 @@ export default function MessagerieScreen({
     }
   }
 
-  async function openConversation(conversationId: string) {
-    const requestSequence = selectConversation(conversationId);
-    setDetailLoading(true);
+  // Ouvre une conversation et charge ses détails si elle est sélectionnée
+  // conversationId : l'ID de la conversation à ouvrir
+  // Retourne une promesse qui se résout lorsque les détails de la conversation sont chargés ou en cas d'erreur
+  const openConversation = useCallback(
+    async (conversationId: string) => {
+      const requestSequence = selectConversation(conversationId);
+      const isCurrent = () =>
+        selectedIdRef.current === conversationId &&
+        detailRequestSequence.current === requestSequence;
+      setError(null);
+      setDetailLoading(true);
 
-    try {
-      const data = await getConversation(conversationId, sessionToken);
-      if (
-        selectedIdRef.current === conversationId &&
-        detailRequestSequence.current === requestSequence
-      ) {
-        setConversation(data);
+      try {
+        const data = await getConversation(conversationId, sessionToken);
+        if (isCurrent()) setConversation(data);
+      } catch (detailError) {
+        if (isCurrent()) {
+          setError(
+            detailError instanceof Error
+              ? detailError.message
+              : "Impossible de charger cette conversation.",
+          );
+        }
+      } finally {
+        if (isCurrent()) setDetailLoading(false);
       }
-    } catch (detailError) {
-      if (
-        selectedIdRef.current === conversationId &&
-        detailRequestSequence.current === requestSequence
-      ) {
-        setError(
-          detailError instanceof Error
-            ? detailError.message
-            : "Impossible de charger cette conversation.",
-        );
-      }
-    } finally {
-      if (
-        selectedIdRef.current === conversationId &&
-        detailRequestSequence.current === requestSequence
-      ) {
-        setDetailLoading(false);
-      }
-    }
-  }
+    },
+    [selectConversation, sessionToken],
+  );
 
   useEffect(() => {
-    loadConversations();
-  }, [loadConversations]);
+    if (!conversationDemandee) return;
+    void loadConversations(true); // la conversation de relance est peut-être nouvelle
+    void openConversation(conversationDemandee.id);
+  }, [conversationDemandee, loadConversations, openConversation]);
 
   const onViewableItemsChanged = useRef(
     ({
@@ -351,6 +351,14 @@ export default function MessagerieScreen({
     return (
       <View style={styles.stateContainer}>
         <Text style={styles.stateText}>{error}</Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            selectConversation(null);
+          }}
+        >
+          <Text style={styles.preview}>Retour</Text>
+        </Pressable>
       </View>
     );
   }
@@ -366,9 +374,10 @@ export default function MessagerieScreen({
             accessibilityRole="button"
             onPress={() => {
               selectConversation(null);
+              void loadConversations();
             }}
           >
-            <Text style={styles.preview}>Retour</Text>
+            <Text style={styles.preview}>Retour aux conversations</Text>
           </Pressable>
 
           <Text style={styles.title}>

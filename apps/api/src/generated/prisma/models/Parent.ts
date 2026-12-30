@@ -238,6 +238,7 @@ export type ParentWhereInput = {
   eleves?: Prisma.EleveListRelationFilter
   ajournements?: Prisma.AjournementListRelationFilter
   affiliations?: Prisma.ResponsableEleveListRelationFilter
+  parentInvitation?: Prisma.XOR<Prisma.ParentInvitationNullableScalarRelationFilter, Prisma.ParentInvitationWhereInput> | null
 }
 
 export type ParentOrderByWithRelationInput = {
@@ -260,6 +261,7 @@ export type ParentOrderByWithRelationInput = {
   eleves?: Prisma.EleveOrderByRelationAggregateInput
   ajournements?: Prisma.AjournementOrderByRelationAggregateInput
   affiliations?: Prisma.ResponsableEleveOrderByRelationAggregateInput
+  parentInvitation?: Prisma.ParentInvitationOrderByWithRelationInput
 }
 
 export type ParentWhereUniqueInput = Prisma.AtLeast<{
@@ -285,6 +287,7 @@ export type ParentWhereUniqueInput = Prisma.AtLeast<{
   eleves?: Prisma.EleveListRelationFilter
   ajournements?: Prisma.AjournementListRelationFilter
   affiliations?: Prisma.ResponsableEleveListRelationFilter
+  parentInvitation?: Prisma.XOR<Prisma.ParentInvitationNullableScalarRelationFilter, Prisma.ParentInvitationWhereInput> | null
 }, "id" | "userId">
 
 export type ParentOrderByWithAggregationInput = {
@@ -339,6 +342,7 @@ export type ParentCreateInput = {
   eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateInput = {
@@ -359,6 +363,7 @@ export type ParentUncheckedCreateInput = {
   eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentUpdateInput = {
@@ -379,6 +384,7 @@ export type ParentUpdateInput = {
   eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateInput = {
@@ -399,6 +405,7 @@ export type ParentUncheckedUpdateInput = {
   eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
 }
 
 export type ParentCreateManyInput = {
@@ -671,6 +678,20 @@ export type ParentUpdateOneRequiredWithoutAffiliationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ParentUpdateToOneWithWhereWithoutAffiliationsInput, Prisma.ParentUpdateWithoutAffiliationsInput>, Prisma.ParentUncheckedUpdateWithoutAffiliationsInput>
 }
 
+export type ParentCreateNestedOneWithoutParentInvitationInput = {
+  create?: Prisma.XOR<Prisma.ParentCreateWithoutParentInvitationInput, Prisma.ParentUncheckedCreateWithoutParentInvitationInput>
+  connectOrCreate?: Prisma.ParentCreateOrConnectWithoutParentInvitationInput
+  connect?: Prisma.ParentWhereUniqueInput
+}
+
+export type ParentUpdateOneRequiredWithoutParentInvitationNestedInput = {
+  create?: Prisma.XOR<Prisma.ParentCreateWithoutParentInvitationInput, Prisma.ParentUncheckedCreateWithoutParentInvitationInput>
+  connectOrCreate?: Prisma.ParentCreateOrConnectWithoutParentInvitationInput
+  upsert?: Prisma.ParentUpsertWithoutParentInvitationInput
+  connect?: Prisma.ParentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ParentUpdateToOneWithWhereWithoutParentInvitationInput, Prisma.ParentUpdateWithoutParentInvitationInput>, Prisma.ParentUncheckedUpdateWithoutParentInvitationInput>
+}
+
 export type ParentCreateWithoutUserInput = {
   id?: string
   nom: string
@@ -688,6 +709,7 @@ export type ParentCreateWithoutUserInput = {
   eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutUserInput = {
@@ -707,6 +729,7 @@ export type ParentUncheckedCreateWithoutUserInput = {
   eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutUserInput = {
@@ -742,6 +765,7 @@ export type ParentUpdateWithoutUserInput = {
   eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutUserInput = {
@@ -761,6 +785,7 @@ export type ParentUncheckedUpdateWithoutUserInput = {
   eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
 }
 
 export type ParentCreateWithoutSchoolInput = {
@@ -780,6 +805,7 @@ export type ParentCreateWithoutSchoolInput = {
   eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutSchoolInput = {
@@ -799,6 +825,7 @@ export type ParentUncheckedCreateWithoutSchoolInput = {
   eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutSchoolInput = {
@@ -861,6 +888,7 @@ export type ParentCreateWithoutAutorisationParentsInput = {
   eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutAutorisationParentsInput = {
@@ -880,6 +908,7 @@ export type ParentUncheckedCreateWithoutAutorisationParentsInput = {
   eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutAutorisationParentsInput = {
@@ -915,6 +944,7 @@ export type ParentUpdateWithoutAutorisationParentsInput = {
   eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutAutorisationParentsInput = {
@@ -934,6 +964,7 @@ export type ParentUncheckedUpdateWithoutAutorisationParentsInput = {
   eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
 }
 
 export type ParentCreateWithoutElevesInput = {
@@ -953,6 +984,7 @@ export type ParentCreateWithoutElevesInput = {
   adresses?: Prisma.AdresseCreateNestedManyWithoutParentInput
   ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutElevesInput = {
@@ -972,6 +1004,7 @@ export type ParentUncheckedCreateWithoutElevesInput = {
   adresses?: Prisma.AdresseUncheckedCreateNestedManyWithoutParentInput
   ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutElevesInput = {
@@ -996,6 +1029,7 @@ export type ParentCreateWithoutElevesEnfantsInput = {
   eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutElevesEnfantsInput = {
@@ -1015,6 +1049,7 @@ export type ParentUncheckedCreateWithoutElevesEnfantsInput = {
   eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutElevesEnfantsInput = {
@@ -1050,6 +1085,7 @@ export type ParentUpdateWithoutElevesInput = {
   adresses?: Prisma.AdresseUpdateManyWithoutParentNestedInput
   ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutElevesInput = {
@@ -1069,6 +1105,7 @@ export type ParentUncheckedUpdateWithoutElevesInput = {
   adresses?: Prisma.AdresseUncheckedUpdateManyWithoutParentNestedInput
   ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUpsertWithoutElevesEnfantsInput = {
@@ -1099,6 +1136,7 @@ export type ParentUpdateWithoutElevesEnfantsInput = {
   eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutElevesEnfantsInput = {
@@ -1118,6 +1156,7 @@ export type ParentUncheckedUpdateWithoutElevesEnfantsInput = {
   eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
 }
 
 export type ParentCreateWithoutAdressesInput = {
@@ -1137,6 +1176,7 @@ export type ParentCreateWithoutAdressesInput = {
   eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutAdressesInput = {
@@ -1156,6 +1196,7 @@ export type ParentUncheckedCreateWithoutAdressesInput = {
   eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
   affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutAdressesInput = {
@@ -1191,6 +1232,7 @@ export type ParentUpdateWithoutAdressesInput = {
   eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutAdressesInput = {
@@ -1210,6 +1252,7 @@ export type ParentUncheckedUpdateWithoutAdressesInput = {
   eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
 }
 
 export type ParentCreateWithoutAjournementsInput = {
@@ -1229,6 +1272,7 @@ export type ParentCreateWithoutAjournementsInput = {
   adresses?: Prisma.AdresseCreateNestedManyWithoutParentInput
   eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
   affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutAjournementsInput = {
@@ -1248,6 +1292,7 @@ export type ParentUncheckedCreateWithoutAjournementsInput = {
   adresses?: Prisma.AdresseUncheckedCreateNestedManyWithoutParentInput
   eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
   affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutAjournementsInput = {
@@ -1283,6 +1328,7 @@ export type ParentUpdateWithoutAjournementsInput = {
   adresses?: Prisma.AdresseUpdateManyWithoutParentNestedInput
   eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
   affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutAjournementsInput = {
@@ -1302,6 +1348,7 @@ export type ParentUncheckedUpdateWithoutAjournementsInput = {
   adresses?: Prisma.AdresseUncheckedUpdateManyWithoutParentNestedInput
   eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
   affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
 }
 
 export type ParentCreateWithoutAffiliationsInput = {
@@ -1321,6 +1368,7 @@ export type ParentCreateWithoutAffiliationsInput = {
   adresses?: Prisma.AdresseCreateNestedManyWithoutParentInput
   eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
+  parentInvitation?: Prisma.ParentInvitationCreateNestedOneWithoutParentInput
 }
 
 export type ParentUncheckedCreateWithoutAffiliationsInput = {
@@ -1340,6 +1388,7 @@ export type ParentUncheckedCreateWithoutAffiliationsInput = {
   adresses?: Prisma.AdresseUncheckedCreateNestedManyWithoutParentInput
   eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
   ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedCreateNestedOneWithoutParentInput
 }
 
 export type ParentCreateOrConnectWithoutAffiliationsInput = {
@@ -1375,6 +1424,7 @@ export type ParentUpdateWithoutAffiliationsInput = {
   adresses?: Prisma.AdresseUpdateManyWithoutParentNestedInput
   eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutAffiliationsInput = {
@@ -1394,6 +1444,103 @@ export type ParentUncheckedUpdateWithoutAffiliationsInput = {
   adresses?: Prisma.AdresseUncheckedUpdateManyWithoutParentNestedInput
   eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
+}
+
+export type ParentCreateWithoutParentInvitationInput = {
+  id?: string
+  nom: string
+  prenom: string
+  email?: string | null
+  telephone?: string | null
+  adresse?: string | null
+  type?: $Enums.TypeResponsable
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutParentsInput
+  elevesEnfants?: Prisma.EleveCreateNestedManyWithoutParentInput
+  user?: Prisma.UserCreateNestedOneWithoutParentInput
+  autorisationParents?: Prisma.AutorisationParentCreateNestedManyWithoutParentInput
+  adresses?: Prisma.AdresseCreateNestedManyWithoutParentInput
+  eleves?: Prisma.EleveCreateNestedManyWithoutResponsableInput
+  ajournements?: Prisma.AjournementCreateNestedManyWithoutParentInput
+  affiliations?: Prisma.ResponsableEleveCreateNestedManyWithoutResponsableInput
+}
+
+export type ParentUncheckedCreateWithoutParentInvitationInput = {
+  id?: string
+  nom: string
+  prenom: string
+  email?: string | null
+  telephone?: string | null
+  adresse?: string | null
+  schoolId: string
+  type?: $Enums.TypeResponsable
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId?: string | null
+  elevesEnfants?: Prisma.EleveUncheckedCreateNestedManyWithoutParentInput
+  autorisationParents?: Prisma.AutorisationParentUncheckedCreateNestedManyWithoutParentInput
+  adresses?: Prisma.AdresseUncheckedCreateNestedManyWithoutParentInput
+  eleves?: Prisma.EleveUncheckedCreateNestedManyWithoutResponsableInput
+  ajournements?: Prisma.AjournementUncheckedCreateNestedManyWithoutParentInput
+  affiliations?: Prisma.ResponsableEleveUncheckedCreateNestedManyWithoutResponsableInput
+}
+
+export type ParentCreateOrConnectWithoutParentInvitationInput = {
+  where: Prisma.ParentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ParentCreateWithoutParentInvitationInput, Prisma.ParentUncheckedCreateWithoutParentInvitationInput>
+}
+
+export type ParentUpsertWithoutParentInvitationInput = {
+  update: Prisma.XOR<Prisma.ParentUpdateWithoutParentInvitationInput, Prisma.ParentUncheckedUpdateWithoutParentInvitationInput>
+  create: Prisma.XOR<Prisma.ParentCreateWithoutParentInvitationInput, Prisma.ParentUncheckedCreateWithoutParentInvitationInput>
+  where?: Prisma.ParentWhereInput
+}
+
+export type ParentUpdateToOneWithWhereWithoutParentInvitationInput = {
+  where?: Prisma.ParentWhereInput
+  data: Prisma.XOR<Prisma.ParentUpdateWithoutParentInvitationInput, Prisma.ParentUncheckedUpdateWithoutParentInvitationInput>
+}
+
+export type ParentUpdateWithoutParentInvitationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumTypeResponsableFieldUpdateOperationsInput | $Enums.TypeResponsable
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutParentsNestedInput
+  elevesEnfants?: Prisma.EleveUpdateManyWithoutParentNestedInput
+  user?: Prisma.UserUpdateOneWithoutParentNestedInput
+  autorisationParents?: Prisma.AutorisationParentUpdateManyWithoutParentNestedInput
+  adresses?: Prisma.AdresseUpdateManyWithoutParentNestedInput
+  eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
+  ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
+  affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+}
+
+export type ParentUncheckedUpdateWithoutParentInvitationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nom?: Prisma.StringFieldUpdateOperationsInput | string
+  prenom?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumTypeResponsableFieldUpdateOperationsInput | $Enums.TypeResponsable
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  elevesEnfants?: Prisma.EleveUncheckedUpdateManyWithoutParentNestedInput
+  autorisationParents?: Prisma.AutorisationParentUncheckedUpdateManyWithoutParentNestedInput
+  adresses?: Prisma.AdresseUncheckedUpdateManyWithoutParentNestedInput
+  eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
+  ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
+  affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
 }
 
 export type ParentCreateManySchoolInput = {
@@ -1426,6 +1573,7 @@ export type ParentUpdateWithoutSchoolInput = {
   eleves?: Prisma.EleveUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateWithoutSchoolInput = {
@@ -1445,6 +1593,7 @@ export type ParentUncheckedUpdateWithoutSchoolInput = {
   eleves?: Prisma.EleveUncheckedUpdateManyWithoutResponsableNestedInput
   ajournements?: Prisma.AjournementUncheckedUpdateManyWithoutParentNestedInput
   affiliations?: Prisma.ResponsableEleveUncheckedUpdateManyWithoutResponsableNestedInput
+  parentInvitation?: Prisma.ParentInvitationUncheckedUpdateOneWithoutParentNestedInput
 }
 
 export type ParentUncheckedUpdateManyWithoutSchoolInput = {
@@ -1556,6 +1705,7 @@ export type ParentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   eleves?: boolean | Prisma.Parent$elevesArgs<ExtArgs>
   ajournements?: boolean | Prisma.Parent$ajournementsArgs<ExtArgs>
   affiliations?: boolean | Prisma.Parent$affiliationsArgs<ExtArgs>
+  parentInvitation?: boolean | Prisma.Parent$parentInvitationArgs<ExtArgs>
   _count?: boolean | Prisma.ParentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["parent"]>
 
@@ -1615,6 +1765,7 @@ export type ParentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   eleves?: boolean | Prisma.Parent$elevesArgs<ExtArgs>
   ajournements?: boolean | Prisma.Parent$ajournementsArgs<ExtArgs>
   affiliations?: boolean | Prisma.Parent$affiliationsArgs<ExtArgs>
+  parentInvitation?: boolean | Prisma.Parent$parentInvitationArgs<ExtArgs>
   _count?: boolean | Prisma.ParentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ParentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1637,6 +1788,7 @@ export type $ParentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     eleves: Prisma.$ElevePayload<ExtArgs>[]
     ajournements: Prisma.$AjournementPayload<ExtArgs>[]
     affiliations: Prisma.$ResponsableElevePayload<ExtArgs>[]
+    parentInvitation: Prisma.$ParentInvitationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2052,6 +2204,7 @@ export interface Prisma__ParentClient<T, Null = never, ExtArgs extends runtime.T
   eleves<T extends Prisma.Parent$elevesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$elevesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ElevePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ajournements<T extends Prisma.Parent$ajournementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$ajournementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AjournementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   affiliations<T extends Prisma.Parent$affiliationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$affiliationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResponsableElevePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  parentInvitation<T extends Prisma.Parent$parentInvitationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Parent$parentInvitationArgs<ExtArgs>>): Prisma.Prisma__ParentInvitationClient<runtime.Types.Result.GetResult<Prisma.$ParentInvitationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2653,6 +2806,25 @@ export type Parent$affiliationsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ResponsableEleveScalarFieldEnum | Prisma.ResponsableEleveScalarFieldEnum[]
+}
+
+/**
+ * Parent.parentInvitation
+ */
+export type Parent$parentInvitationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ParentInvitation
+   */
+  select?: Prisma.ParentInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ParentInvitation
+   */
+  omit?: Prisma.ParentInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ParentInvitationInclude<ExtArgs> | null
+  where?: Prisma.ParentInvitationWhereInput
 }
 
 /**

@@ -19,16 +19,23 @@ import ConversationList from "../components/ConversationList";
 import NouvelleConversationModal from "../components/NouvelleConversationModal";
 import VisibleMessage from "../components/VisibleMessage";
 
+import { useSearchParams } from "react-router-dom"; // Hook pour accéder aux paramètres de recherche dans l'URL
+
 export default function MessageriePage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const conversationDemandee = searchParams.get("conversation");
+
   const user = useAuthStore((state) => state.user);
   const conversations = useConversations();
   const archiveConversation = useArchiveConversation();
 
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(
+    () => conversationDemandee,
+  ); // Initialise la conversation sélectionnée avec celle demandée dans l'URL, si présente
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const replyRequestIds = useRef<Record<string, string>>({});
-  const initialSelectionCaptured = useRef(false);
+  const initialSelectionCaptured = useRef(false); // Indique si la sélection initiale de conversation a été effectuée
   const { mutateAsync: markConversationRead } = useMarkConversationRead();
   const acknowledgedMessageIds = useRef(new Set<string>());
   const pendingMessageIds = useRef(new Set<string>());
@@ -73,9 +80,25 @@ export default function MessageriePage() {
   );
 
   const handleSelectConversation = (conversationId: string) => {
-    setSelectedId(conversationId);
-  };
+    setSelectedId(conversationId); // Met à jour la conversation sélectionnée avec l'ID fourni
+    initialSelectionCaptured.current = true; // Indique que la sélection initiale de conversation a été effectuée
 
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current); // Crée une nouvelle instance de URLSearchParams à partir des paramètres actuels
+      next.set("conversation", conversationId); // Met à jour le paramètre "conversation" dans l'URL avec l'ID de la conversation sélectionnée
+      return next; // Retourne les nouveaux paramètres de recherche pour mettre à jour l'URL
+    });
+  };
+  // Effet pour gérer la sélection initiale de conversation en fonction de l'URL
+  useEffect(() => {
+    if (conversationDemandee) {
+      initialSelectionCaptured.current = true;
+    }
+
+    setSelectedId(conversationDemandee);
+  }, [conversationDemandee]);
+
+  // Effet pour sélectionner automatiquement la première conversation si aucune n'est sélectionnée et qu'aucune sélection initiale n'a été capturée
   useEffect(() => {
     if (
       !initialSelectionCaptured.current &&
@@ -111,11 +134,25 @@ export default function MessageriePage() {
   };
 
   const handleArchive = (conversationId: string) => {
+    // Archive la conversation spécifiée et met à jour l'état local et les paramètres de recherche en conséquence
     archiveConversation.mutate(conversationId, {
       onSuccess: () => {
-        if (activeConversationId === conversationId) {
-          setSelectedId(null);
-        }
+        setSelectedId((current) =>
+          current === conversationId ? null : current,
+        ); // Met à jour l'état local pour désélectionner la conversation si elle a été archivée
+
+        setSearchParams(
+          (current) => {
+            const next = new URLSearchParams(current);
+
+            if (next.get("conversation") === conversationId) {
+              next.delete("conversation");
+            }
+
+            return next;
+          },
+          { replace: true },
+        ); // Met à jour les paramètres de recherche pour supprimer la conversation archivée de l'URL
       },
     });
   };
