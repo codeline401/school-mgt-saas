@@ -29,6 +29,8 @@ type NotificationsScreenProps = {
   active: boolean; // L'écran reste monté en arrière-plan : on ne charge que lorsqu'il est visible
   unreadCount: number;
   onUnreadChange: () => void;
+  onOpenAnnonce: (id: string) => Promise<"opened" | "unavailable" | "ignored">;
+  openingAnnonce: boolean;
 };
 
 function formatDate(value: string): string {
@@ -52,6 +54,8 @@ export default function NotificationsScreen({
   active,
   unreadCount,
   onUnreadChange,
+  onOpenAnnonce,
+  openingAnnonce,
 }: NotificationsScreenProps) {
   const [items, setItems] = useState<NotificationItem[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
@@ -65,6 +69,8 @@ export default function NotificationsScreen({
   const requestSequence = useRef(0); // Ignore les réponses d'une requête devenue obsolète
   const requestInFlight = useRef(false);
   const filterRef = useRef<Filter>(filter);
+  const activeRef = useRef(active);
+  activeRef.current = active;
 
   const loadPage = useCallback(
     async (nextPage: number, nextFilter: Filter, mode: LoadMode) => {
@@ -144,6 +150,28 @@ export default function NotificationsScreen({
   }
 
   async function handleOpen(item: NotificationItem) {
+    const annonceId = item.lien?.match(
+      /^\/annonces\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i,
+    )?.[1];
+    if (annonceId) {
+      const result = await onOpenAnnonce(annonceId);
+      if (result === "unavailable" && !item.lu) {
+        try {
+          await markNotificationRead(item.id, sessionToken);
+          onUnreadChange();
+          if (activeRef.current) {
+            void loadPage(1, filterRef.current, "silent");
+          }
+        } catch (markError) {
+          showError(
+            markError,
+            "Impossible de marquer la notification comme lue.",
+          );
+        }
+      }
+      return;
+    }
+
     if (item.lu) return;
 
     const initialFilter = filterRef.current;
@@ -239,6 +267,13 @@ export default function NotificationsScreen({
           <Text style={styles.markAllText}>Tout marquer lu</Text>
         </Pressable>
       </View>
+
+      {openingAnnonce && (
+        <View style={styles.openingAnnonce}>
+          <ActivityIndicator size="small" />
+          <Text style={styles.stateText}>Chargement de l'annonce...</Text>
+        </View>
+      )}
 
       <View style={styles.filters}>
         <Pressable

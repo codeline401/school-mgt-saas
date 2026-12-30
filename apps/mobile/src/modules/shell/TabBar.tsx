@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { styles } from "./styles";
 
-export type TabKey = "messagerie" | "notifications" | "compte";
+export type TabKey = "messagerie" | "annonces" | "notifications" | "compte";
 
 const TABS = [
   {
@@ -12,6 +12,12 @@ const TABS = [
     label: "Messagerie",
     icon: "chatbubbles-outline",
     iconActive: "chatbubbles",
+  },
+  {
+    key: "annonces",
+    label: "Annonces",
+    icon: "megaphone-outline",
+    iconActive: "megaphone",
   },
   {
     key: "notifications",

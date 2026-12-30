@@ -35,6 +35,13 @@ export const styles = StyleSheet.create({
   disabledButton: {
     opacity: 0.45,
   },
+  openingAnnonce: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+  },
   filters: {
     flexDirection: "row",
     gap: 8,
