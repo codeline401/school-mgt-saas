@@ -12,7 +12,10 @@ import { useUnreadCount } from "../notifications/useUnreadCount";
 import { styles } from "./styles";
 import TabBar, { type TabKey } from "./TabBar";
 import AnnoncesScreen from "../annonces/AnnonceScreen";
-import { getAnnonce } from "../annonces/annonceService";
+import {
+  AnnonceUnavailableError,
+  getAnnonce,
+} from "../annonces/annonceService";
 import type { MonAnnonce } from "../annonces/types";
 
 type AppShellProps = {
@@ -57,6 +60,7 @@ function ShellContent({
     sequence: number;
     annonce: MonAnnonce;
   } | null>(null);
+  const [openingAnnonce, setOpeningAnnonce] = useState(false);
   const navigationSequence = useRef(0);
   const { count: unreadCount, refresh: refreshUnreadCount } =
     useUnreadCount(sessionToken);
@@ -70,22 +74,35 @@ function ShellContent({
 
   function changeTab(tab: TabKey) {
     navigationSequence.current += 1;
+    setOpeningAnnonce(false);
     setActiveTab(tab);
   }
 
-  async function ouvrirAnnonce(id: string) {
+  async function ouvrirAnnonce(
+    id: string,
+  ): Promise<"opened" | "unavailable" | "ignored"> {
     const sequence = ++navigationSequence.current;
+    setOpeningAnnonce(true);
     try {
       const annonce = await getAnnonce(sessionToken, id);
-      if (sequence !== navigationSequence.current) return;
+      if (sequence !== navigationSequence.current) return "ignored";
       setAnnonceDemandee({ sequence, annonce });
       setActiveTab("annonces");
+      return "opened";
     } catch (error) {
-      if (sequence !== navigationSequence.current) return;
-      Alert.alert(
-        "Annonce",
-        error instanceof Error ? error.message : "Impossible de charger l'annonce.",
-      );
+      if (sequence === navigationSequence.current) {
+        Alert.alert(
+          "Annonce",
+          error instanceof Error
+            ? error.message
+            : "Impossible de charger l'annonce.",
+        );
+      }
+      return error instanceof AnnonceUnavailableError
+        ? "unavailable"
+        : "ignored";
+    } finally {
+      if (sequence === navigationSequence.current) setOpeningAnnonce(false);
     }
   }
 
@@ -121,7 +138,8 @@ function ShellContent({
             active={activeTab === "notifications"}
             unreadCount={unreadCount}
             onUnreadChange={() => void refreshUnreadCount()}
-            onOpenAnnonce={(id) => void ouvrirAnnonce(id)}
+            onOpenAnnonce={ouvrirAnnonce}
+            openingAnnonce={openingAnnonce}
           />
         </View>
 

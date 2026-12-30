@@ -82,9 +82,9 @@ export default function AnnoncesScreen({
       const sequence = ++requestSequence.current;
       requestInFlight.current = true;
 
-      if (mode === "initial") setLoading(true);
-      if (mode === "refresh") setRefreshing(true);
-      if (mode === "more") setLoadingMore(true);
+      setLoading(mode === "initial");
+      setRefreshing(mode === "refresh");
+      setLoadingMore(mode === "more");
 
       if (nextPage === 1) {
         setPage(1);
@@ -143,17 +143,21 @@ export default function AnnoncesScreen({
     };
   }, [active, typeFilter, readFilter, loadPage]);
 
-  const filterAnnonces = useCallback(
-    (next: { typeFilter: TypeFilter; readFilter: ReadFilter }) => {
-      setItems([]);
-      setPage(1);
-      setHasMore(false);
-      setLoading(true);
-      setError(null);
-      void loadPage(1, next, "initial");
-    },
-    [loadPage],
-  );
+  function filterAnnonces(next: {
+    typeFilter: TypeFilter;
+    readFilter: ReadFilter;
+  }) {
+    filterRef.current = next;
+    requestSequence.current += 1;
+    requestInFlight.current = true;
+    setItems([]);
+    setPage(1);
+    setHasMore(false);
+    setLoading(true);
+    setRefreshing(false);
+    setLoadingMore(false);
+    setError(null);
+  }
 
   function changeTypeFilter(next: TypeFilter) {
     if (next === typeFilter) return;
@@ -184,21 +188,11 @@ export default function AnnoncesScreen({
     setMarkingRead(true);
     setActionError(null);
 
-    const filterAtStart = filterRef.current;
-
     try {
       const updated = await markAnnonceRead(sessionToken, annonce.id);
       updateLocalAnnonce(updated);
       onUnreadChange();
-
-      const currentFilter = filterRef.current;
-      if (
-        currentFilter.readFilter === "NON_LUES" ||
-        currentFilter.typeFilter !== filterAtStart.typeFilter ||
-        currentFilter.readFilter !== filterAtStart.readFilter
-      ) {
-        void loadPage(1, currentFilter, "refresh");
-      }
+      void loadPage(1, filterRef.current, "refresh");
     } catch (readError) {
       if (selectedId.current === annonce.id) {
         setActionError(
@@ -258,9 +252,7 @@ export default function AnnoncesScreen({
       const updated = await accuserAnnonce(sessionToken, id);
       updateLocalAnnonce(updated);
       onUnreadChange();
-      if (filterRef.current.readFilter === "NON_LUES") {
-        void loadPage(1, filterRef.current, "refresh");
-      }
+      void loadPage(1, filterRef.current, "refresh");
     } catch (ackError) {
       if (selectedId.current === id) {
         setActionError(

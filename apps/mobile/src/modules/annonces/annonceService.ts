@@ -3,6 +3,13 @@ import type { AnnonceFilters, AnnoncesResponse, MonAnnonce } from "./types";
 
 const BASE_URL = `${API_BASE_URL}/api/communication/annonces`;
 
+export class AnnonceUnavailableError extends Error {
+  constructor() {
+    super("Cette annonce n'est plus disponible.");
+    this.name = "AnnonceUnavailableError";
+  }
+}
+
 /**
  * Requête générique vers l'API des annonces.
  * @param sessionToken Le token de session de l'utilisateur.
@@ -47,7 +54,7 @@ async function request<T>(
   }
 
   if (response.status === 404) {
-    throw new Error("Cette annonce n'est plus disponible.");
+    throw new AnnonceUnavailableError();
   }
 
   if (!response.ok) {
